@@ -1,11 +1,15 @@
 # sprint 1- RETRO
 
+
 Feedback : 
 
 de elevator pitch was heel goed 
 de informatie was er allemaal wel maar niet overzichtelijk en ook niet op de juiste plek in git 
 maak het wat simpeler 
 focus op kwaliteit en niet kwantiteit 
+
+![alt text](./images/Image%20(3).jpg)
+
 
 1. Voorbereiding
 We hebben de actiepunten uit de vorige retro doorgenomen en het whiteboard opgezet met de vijf gebieden: Wind, Anchor, Rocks, Sun en Island.
