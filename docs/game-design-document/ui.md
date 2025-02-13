@@ -3,7 +3,7 @@ title: UI
 ---
 # UI Wireframes
 
-[Figma](https://www.figma.com/design/NiFvxXnqcbhNAmgXcAzxZH/Untitled?node-id=0-1&p=f&t=piNmIz08t9jdeEk0-0).
+[Figma](https://www.figma.com/design/NiFvxXnqcbhNAmgXcAzxZH/Untitled?node-id=0-1&p=f&t=piNmIz08t9jdeEk0-0)
  
 
 De algemene toon en sfeer van het spel kunnen als volgt worden omschreven:
