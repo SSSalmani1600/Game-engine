@@ -10,5 +10,5 @@ Los levensgevaarlijke puzzels op, ontrafel sinistere mysteries en ontwijk sadist
 
 Een duistere, pixel-art horrorervaring waar spanning en strategie je enige uitweg zijn. De countdown is begonnen.
 
-![alt text](image.png)
+![Game](./images/image.png)
 
