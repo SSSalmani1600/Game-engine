@@ -1,6 +1,5 @@
 # sprint 1- RETRO
 
-
 Feedback : 
 
 de elevator pitch was heel goed 

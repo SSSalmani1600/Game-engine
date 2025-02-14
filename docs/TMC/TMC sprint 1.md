@@ -90,3 +90,10 @@ verbetering en ontwikkelingen:
 + game design document correct op volgorde verwerkt 
 + in git gedocumenteerd                                             
 + kracht verdelen over de to do's
+
+
+Wail heeft game design document uitgewerkt en ingevuld en de wireflow gemaakt
+Ramazan heeft characters en items gemaakt 
+Berdj heeft de flowchart gemaakt
+
+Voor de rest heef iedereen ieder 2 kamers bedacht. 

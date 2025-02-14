@@ -87,3 +87,17 @@ Wireflow rooms                                  wail ramazan
 - Wireflow kamer route 
 - Rooms information
 - Game design document 
+
+
+# 14-02-2025 
+- Wat gaan we vandaag doen? 
+Berdj maakt de flowchart 
+Ramazan maakt de items en characters 
+Wail maakt de wireflow
+
+- Wat hebben we vandaag gedaan? 
+We hebben de flowchart en wireflow en items en characters afgerond, we hebben een workshop gehad waarbij 
+we ons kennis hebben verbreed in OOP.
+
+- Waar liepen we tegen aan? 
+Afwezigheid  
