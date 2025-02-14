@@ -10,6 +10,8 @@ Uitwerken van een verhaallijn en het ontwerpen van de eerste kamers.
 Definiëren van rollen binnen het team en stellen van SMART-doelen.
 Opzetten van documentatie en een backlog met user stories.
 Starten met wireframes en flowcharts om de game-structuur te visualiseren.
+
+
 Planning & Takenverdeling
 📌 4-02-2025:
 
@@ -47,6 +49,8 @@ Foto’s en stijl bepalen.
 Starten met wireframes, flowcharts en de game design documentatie.
 Sprint review en retrospective houden.
 
+
+
 # Make (Uitvoeren & Bouwen)
 ✅ Sprint 1 Resultaten
 
@@ -58,27 +62,41 @@ User stories opgesteld en backlog gevuld.
 Wireframes en flowcharts gestart.
 Feedback verzameld en verwerkt in de volgende sprintplanning.
 Uitdagingen en Belemmeringen
+
+
 ❌ Moeilijkheden bij het bedenken van puzzels en verhaallijn (oplossing: brainstormsessies en referentieonderzoek).
 ❌ Afwezigheid van teamleden zorgde voor vertraging (oplossing: taken verdelen en focussen op prioriteiten).
 ❌ Onduidelijkheid over documentatie en workflow (oplossing: structuur opzetten in Figma en Git).
 
+
 # Check (Evalueren & Verbeteren)
 Wat ging goed?
 ✅ Duidelijke deliverables gedefinieerd.
+
 ✅ Goede samenwerking en taakverdeling.
-✅ De basis van het project staat nu stevig.
+
+✅ De basis van het project staat nu stevig
+.
 ✅ Creatieve input bij het bedenken van de kamers en puzzels.
+
 
 Wat kan beter?
 🔹 Meer structuur aanbrengen in documentatie en projectmanagement.
+
 🔹 Taakverdeling strakker handhaven om achterstanden te voorkomen.
+
 🔹 User stories specifieker maken met concrete stappen per kamer.
+
 🔹 Kwaliteit boven kwantiteit: eerst een selectie van kamers volledig uitwerken.
 
 Actiepunten voor Sprint 2
+
 📌 Taakverdeling verder verbeteren (minder overlap en efficiënter samenwerken).
+
 📌 Documentatie centraliseren in Git en beter structureren.
+
 📌 User stories specifieker maken en high-priority stories selecteren.
+
 📌 Focus op wireflows en game design document uitwerken.
 
 Conclusie:
