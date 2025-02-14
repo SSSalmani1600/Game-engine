@@ -6,5 +6,4 @@ title: Game flow
 
 \* Aangeraden omdat het goed overweg kan met (zeer) grote diagrammen. Plaats zowel de code als de geëxporteerde SVG's op deze pagina.
 
-
-![](gameFlow.png)
+![](images/gameFlow.png)
