@@ -90,3 +90,21 @@ Door dit contract te ondertekenen, verklaren de teamleden akkoord te gaan met de
 | Wail Hegazy            |      WAIL      | 04-02-2025  |
 
 
+
+
+sterke zwakke punten: wat is de bedoeling met dit, waarom dit overzicht?
+"Werk tijdig afronden en bijdragen aan de gezamenlijk afgesproken deadlines". Wat betekent tijdig?
+"Open communicatie onderhouden met teamleden over voortgang, problemen en eventuele vragen". What if you're dealing with someone who's super closed and not communicating properly?
+"Indien een teamlid zijn/haar deadline niet kan halen, wordt dit zo snel mogelijk aan de groep gecommuniceerd". Wat betekent zsm?
+"Issueboeard inrichten". Hoe vaak is ie bijgehouden?
+"Documentatie op tijd af". Wat betekent dat precies?
+Sanctie van 20$ is prima maar wat als het echt niet goed gaat? Wanneer wordt de docent ingeschakeld?
+
+
+dit is om elkaars vaardigheden te kennen en hier ook rekening mee te houden indien iemand ergens vastloopt 
+2. tijdig betekent op de afgesproken afspraken op de maandag 
+3.  iedereen heeft aangegeven dat ze open staan voor open communicatie en op zn minst  bericht sturen over de status 
+4. zsm betekent in principe zodra diegene hiervan op de hoogte is. 
+5. Issueboard wordt elke maandag naar gekeken 
+6 documentatie en code moeten beide eigg minimaaal telkens een week voor deadline af zijn 
+7 de docent wordt ingeschakeld als het voor problemen orgt bij anderen en het niet haalbaar meer is 
