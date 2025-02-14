@@ -92,8 +92,8 @@ verbetering en ontwikkelingen:
 + kracht verdelen over de to do's
 
 
-Wail heeft game design document uitgewerkt en ingevuld en de wireflow gemaakt
-Ramazan heeft characters en items gemaakt 
-Berdj heeft de flowchart gemaakt
+Wail heeft game design document uitgewerkt en ingevuld en de wireflow gemaakt + tmc
+Ramazan heeft characters en items gemaakt + tmc 
+Berdj heeft de flowchart gemaakt + tmc 
 
 Voor de rest heef iedereen ieder 2 kamers bedacht. 
