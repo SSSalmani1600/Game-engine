@@ -33,6 +33,7 @@ Victor heeft zijn vrouw, dochter, en zakenpartners verloren door zijn keuzes, en
 ---
 ### Komen voor in de flashbacks:
 
+
 ### 1. **Eva De Vries**
 **Relatie:** Ex-vrouw van Victor  
 **Leeftijd:** 36  
@@ -44,3 +45,85 @@ Victor heeft zijn vrouw, dochter, en zakenpartners verloren door zijn keuzes, en
 **Leeftijd:** 10  
 **Rol:** Het slachtoffer van Victor's fouten  
 **Beschrijving:** Lucy is een meisje dat te jong is om volledig te begrijpen waarom haar ouders uit elkaar zijn gegaan, maar oud genoeg om de pijn en afstand tussen haar vader en haar moeder te voelen. Ze is stil en verlegen, maar heeft een diepe behoefte om te begrijpen waarom alles veranderde. Haar karakter weerspiegelt de onschuld en het verlies dat Victor heeft veroorzaakt, wat hem eraan herinnert dat er dingen zijn die hij nooit terug kan krijgen.
+
+--- 
+title: Characters & Items
+---
+
+# **Overzicht van Kamers, Personages en Items**
+
+## **Kamer 1: Nachtmerrie Begins**
+
+### **Personages**
+- 🤴 **Protagonist** – Ontwaakt verward in een vervallen kamer.
+- ✉️ **Onbekende Afzender (Brief)** – Een mysterieus figuur die de speler instrueert over de test.
+- ⏳ **Onzichtbare Dreiging** – Een onheilspellende kracht die op de achtergrond aanwezig is.
+
+### **Items**
+| Item | Beschrijving | Functie |
+|------|-------------|---------|
+| 📝 Nachttafel | Een klein kastje naast het bed met een enkele lade. | Bevat een cryptische brief met een waarschuwing en hint. |
+| ⏰ Oude wekker | Een wekker waarvan de wijzers niet bewegen. | Kan later gebruikt worden voor extra tijd. |
+| 🛏️ Oud bed | Een versleten bed met scheuren in het matras. | Onder het matras ligt een verborgen aanwijzing. |
+| 🖼️ Foto van het verleden | Verkregen na het vinden van de juiste hint. | Moet op het einde van het spel worden gebruikt. |
+
+## **Kamer 2: De Mistige Gang**
+
+### **Personages**
+- 🤴 **Protagonist** – Navigeert door een mysterieuze gang.
+- 💀 **Schaduwfiguur** – Een vage gestalte in de mist, mogelijk een herinnering.
+- 🔮 **Stem in het duister** – Geeft cryptische hints over de woordpuzzel.
+
+### **Items**
+| Item | Beschrijving | Functie |
+|------|-------------|---------|
+| 🔠 Vervaagde woorden op de muur | Letters die oplichten bij aanraking. | Vormt een hint of code voor een puzzel. |
+| 🔦 Zaklamp | Een flikkerende zaklamp. | Zorgt ervoor dat de speler verder kan zien. |
+| 🏴 Woordpuzzel-bord | Een krijtbord met een onafgemaakte galg. | Speler moet het juiste woord raden. |
+| 🚪 Deur met cijferslot | Vergrendelde uitgang. | Opent bij juiste oplossing van de woordpuzzel. |
+| 🖼️ Foto van het verleden | Verkregen na het oplossen van de puzzel. | Moet op het einde van het spel worden gebruikt. |
+
+## **Kamer 3: De Geheime Boekenplank**
+
+### **Personages**
+- 🤴 **Protagonist** – Probeert de juiste keuze te maken.
+- 📚 **De Stem van Kennis** – Een mysterieuze stem die cryptische aanwijzingen geeft.
+
+### **Items**
+| Item | Beschrijving | Functie |
+|------|-------------|---------|
+| 📂 Versleten dossiermap | Oude documenten met achtergrondinformatie. | Bevat details over het verleden van de hoofdpersoon. |
+| 📚 Enorme Boekenplank | Een grote boekenplank vol mysterieuze boeken. | Speler moet het juiste boek kiezen. |
+| 📖 "De Verloren Sleutel" | Een boek met een gouden sleutelsymbool. | Bevat een sleutel voor de volgende deur. |
+| 🔍 Vergrootglas | Een kapot vergrootglas. | Onthult verborgen inscripties op boeken. |
+| 🔐 Gesloten koffer | Kist met slot. | Bevat een extra aanwijzing en een foto van het verleden. |
+| 🖼️ Foto van het verleden | Verkregen na het openen van de koffer. | Moet op het einde van het spel worden gebruikt. |
+
+## **Kamer 4: De Rekensom**
+
+### **Personages**
+- 🤴 **Protagonist** – Moet een rekensom oplossen om verder te gaan.
+- ✒️ **Echo van het Verleden** – Stemmen in zijn hoofd die twijfels veroorzaken.
+
+### **Items**
+| Item | Beschrijving | Functie |
+|------|-------------|---------|
+| 📝 Kladpapier met berekeningen | Oude papieren met doorgestreepte sommen. | Bevat hints, maar sommige cijfers zijn misleidend. |
+| ➕➖ Rekensom-tafel | Houten tafel met een ingewikkelde rekensom. | De speler moet de juiste oplossing vinden. |
+| 🔐 Kist met cijferslot | Een kist met een combinatieslot. | Opent bij het juiste antwoord. |
+| 🖼️ Foto van het verleden | Verkregen na het oplossen van de rekensom. | Moet op het einde van het spel worden gebruikt. |
+
+## **Kamer 5: De Herinneringskamer**
+
+### **Personages**
+- 🤴 **Protagonist** – Stelt de puzzel van zijn herinneringen samen.
+- 👨‍👩‍👦 **Familiefiguren (Herinneringen)** – Vervagen als ze verkeerd worden geplaatst.
+
+### **Items**
+| Item | Beschrijving | Functie |
+|------|-------------|---------|
+| 🖼️ Foto's aan de muur | Foto’s van een vrouw en een kind. | Moeten in de juiste volgorde worden geplaatst. |
+| 📖 Dagboek van de vrouw | Een oud dagboek met handgeschreven notities. | Bevat passages over het gezin en keuzes van de hoofdpersoon. |
+| 🧘‍♂️ Speelgoedbeer | Versleten knuffelbeer. | Speelt een geluidsfragment af als hij wordt ingedrukt. |
+| 🖼️ Foto van het verleden | Alle verzamelde foto’s. | Cruciaal voor de ontknoping van het verhaal. |
+
