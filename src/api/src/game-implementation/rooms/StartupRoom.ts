@@ -46,7 +46,7 @@ export class StartupRoom extends Room implements Simple {
      * @inheritdoc
      */
     public examine(): ActionResult | undefined {
-        return new TextActionResult(["Je wordt wakker in een onbekende, vervallen kamer. De muren fluisteren geheimen, de klok tikt onverbiddelijk door. Voor je liggen gesloten deuren, elk met een nieuwe uitdaging. Los puzzels op, ontrafel verborgen boodschappen en ontdek waarom je hier bent. Maar wees gewaarschuwd… niet elke keuze leidt naar de uitgang. "]);
+        return new TextActionResult([""]);
     }
 
     /**
