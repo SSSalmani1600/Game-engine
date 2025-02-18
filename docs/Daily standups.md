@@ -101,3 +101,15 @@ we ons kennis hebben verbreed in OOP.
 
 - Waar liepen we tegen aan? 
 Afwezigheid  
+
+
+
+# 17-02-2025 
+- Wat gaan we vandaag doen? 
+Sprint planning bespreken
+
+- Wat hebben we vandaag gedaan? 
+Besproken dat iederen een kamer afmaakt en templates voor de andere afrond 
+
+- Waar liepen we tegen aan? 
+Afwezigheid  
