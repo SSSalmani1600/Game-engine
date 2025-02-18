@@ -10,10 +10,10 @@ export abstract class RefuseContract {
 export class RefuseContractAction extends Action {
     public static readonly Alias: string = "Refuse Contract";
     public constructor() {
-        super(RefuseContractAction.Alias, false);
+        super(RefuseContractAction.Alias, true);
     }
     public name(): string {
-        return "Refuse Contract";
+        return "Refuse";
     }
     public execute(_alias: string, _gameobjcects: GameObject[]): ActionResult | undefined {
         return undefined;

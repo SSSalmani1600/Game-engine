@@ -13,7 +13,7 @@ export class SignContractAction extends Action {
         super(SignContractAction.Alias, true);
     }
     public name(): string {
-        return "sign Contract";
+        return "sign";
     }
     public execute(_alias: string, _gameobjcects: GameObject[]): ActionResult | undefined {
         return undefined;
