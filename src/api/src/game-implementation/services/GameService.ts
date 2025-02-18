@@ -3,6 +3,9 @@ import { GameObject } from "../../game-base/gameObjects/GameObject";
 import { StartupRoom } from "../rooms/StartupRoom";
 import { PlayerSession } from "../types";
 import { FlashbackRoom2 } from "../rooms/2-Flashback";
+import { ShadowmanCharacter } from "../characters/shadowman";
+import { SignContractAction } from "../actions/SignContract";
+import { ContractItem } from "../items/contract";
 
 /**
  * Implementation of the game service used to operate the game engine
@@ -16,7 +19,17 @@ export class GameService extends BaseGameService<PlayerSession> {
 
         // Rooms
         this.registerGameObject(StartupRoom);
-        this.registerGameObject(FlashbackRoom2);    }
+        this.registerGameObject(FlashbackRoom2);
+        // Items
+        this.registerGameObject(ContractItem);
+
+        // Characters
+        this.registerGameObject(ShadowmanCharacter);
+
+        // Actions
+        this.registerAction(SignContractAction);
+
+       }
 
     /**
      * @inheritdoc
