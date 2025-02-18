@@ -7,6 +7,7 @@ import { ShadowmanCharacter } from "../characters/shadowman";
 import { SignContractAction } from "../actions/SignContract";
 import { ContractItem } from "../items/contract";
 import { PenItem } from "../items/pen";
+import { RefuseContractAction } from "../actions/refuseContract";
 
 export class FlashbackRoom2 extends Room {
     public static readonly Alias: string = "Flashback_2";
@@ -36,7 +37,8 @@ export class FlashbackRoom2 extends Room {
     public actions(): Action[] {
         return [
             new ExamineAction(),  
-            new SignContractAction()
+            new SignContractAction(), 
+            new RefuseContractAction()
         ];
     }
 }

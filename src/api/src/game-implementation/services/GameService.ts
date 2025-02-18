@@ -7,6 +7,7 @@ import { ShadowmanCharacter } from "../characters/shadowman";
 import { SignContractAction } from "../actions/SignContract";
 import { ContractItem } from "../items/contract";
 import { PenItem } from "../items/pen";
+import { RefuseContractAction } from "../actions/refuseContract";
 
 /**
  * Implementation of the game service used to operate the game engine
@@ -30,6 +31,7 @@ export class GameService extends BaseGameService<PlayerSession> {
 
         // Actions
         this.registerAction(SignContractAction);
+        this.registerAction(RefuseContractAction);
 
        }
 
