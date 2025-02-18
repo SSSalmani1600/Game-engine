@@ -6,6 +6,7 @@ import { FlashbackRoom2 } from "../rooms/2-Flashback";
 import { ShadowmanCharacter } from "../characters/shadowman";
 import { SignContractAction } from "../actions/SignContract";
 import { ContractItem } from "../items/contract";
+import { PenItem } from "../items/pen";
 
 /**
  * Implementation of the game service used to operate the game engine
@@ -22,6 +23,7 @@ export class GameService extends BaseGameService<PlayerSession> {
         this.registerGameObject(FlashbackRoom2);
         // Items
         this.registerGameObject(ContractItem);
+        this.registerGameObject(PenItem);
 
         // Characters
         this.registerGameObject(ShadowmanCharacter);

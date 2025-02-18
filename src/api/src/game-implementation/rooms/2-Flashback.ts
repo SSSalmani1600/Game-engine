@@ -6,6 +6,7 @@ import { GameObject } from "../../game-base/gameObjects/GameObject";
 import { ShadowmanCharacter } from "../characters/shadowman";
 import { SignContractAction } from "../actions/SignContract";
 import { ContractItem } from "../items/contract";
+import { PenItem } from "../items/pen";
 
 export class FlashbackRoom2 extends Room {
     public static readonly Alias: string = "Flashback_2";
@@ -22,7 +23,8 @@ export class FlashbackRoom2 extends Room {
     public objects(): GameObject[] {
         return [
             new ShadowmanCharacter(),
-            new ContractItem()
+            new ContractItem(), 
+            new PenItem()
         ]
     }
     public examine(): ActionResult | undefined {
