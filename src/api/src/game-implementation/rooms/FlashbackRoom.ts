@@ -19,7 +19,7 @@ export class FlashbackRoom extends Room {
 
     public examine(): ActionResult | undefined {
         return new TextActionResult([
-            "Beelden flitsen voor mijn ogen, onsamenhangend maar beklemmend. Een luxueus kantoor, mijn naam gegraveerd op de deur. Geschreeuw—mijn zakenpartner, zijn gezicht vertrokken van woede. Mijn hand, trillend, een pen die over papier glijdt. Een contract. Mijn handtekening. Waarom voelt het alsof ik iets onomkeerbaars heb gedaan? Alsof ik iets belangrijks ben kwijtgeraakt… maar wat?",
+            "Beelden flisen voor mijn ogen, onsamenhangend maar beklemmend. Een luxueus kantoor, mijn naam gegraveerd op de deur. Geschreeuw—mijn zakenpartner, zijn gezicht vertrokken van woede. Mijn hand, trillend, een pen die over papier glijdt. Een contract. Mijn handtekening. Waarom voelt het alsof ik iets onomkeerbaars heb gedaan? Alsof ik iets belangrijks ben kwijtgeraakt… maar wat?",
         ]);
     }
 }
