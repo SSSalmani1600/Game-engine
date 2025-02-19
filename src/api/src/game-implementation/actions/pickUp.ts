@@ -3,17 +3,17 @@ import { GameObject } from "../../game-base/gameObjects/GameObject";
 import { ActionResult } from "../../game-base/actionResults/ActionResult";
 
 @Interface
-export abstract class RefuseContract {
-    public abstract refuseContract(): ActionResult | undefined;
+export abstract class PickUp {
+    public abstract PickUp(): ActionResult | undefined;
 }
 
-export class RefuseContractAction extends Action {
-    public static readonly Alias: string = "Refuse Contract";
+export class PickUpAction extends Action {
+    public static readonly Alias: string = "Pick Up";
     public constructor() {
-        super(RefuseContractAction.Alias, true);
+        super(PickUpAction.Alias, true);
     }
     public name(): string {
-        return "Refuse";
+        return "Pick Up";
     }
     public execute(_alias: string, _gameobjcects: GameObject[]): ActionResult | undefined {
         return undefined;
