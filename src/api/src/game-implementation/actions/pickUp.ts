@@ -4,7 +4,7 @@ import { ActionResult } from "../../game-base/actionResults/ActionResult";
 
 @Interface
 export abstract class PickUp {
-    public abstract PickUp(): ActionResult | undefined;
+    public abstract pickUp(): ActionResult | undefined;
 }
 
 export class PickUpAction extends Action {
@@ -17,7 +17,12 @@ export class PickUpAction extends Action {
         return "Pick Up";
     }
 
-    public execute(_alias: string, _gameobjcects: GameObject[]): ActionResult | undefined {
+    public execute(_alias: string, gameobjcects: GameObject[]): ActionResult | undefined {
+        const gameObject: GameObject = gameobjcects[0];
+
+        if (gameObject.instanceOf(PickUp)) {
+            return gameObject.pickUp();
+        }
         return undefined;
     }
 }
