@@ -224,7 +224,7 @@ export class GameService extends BaseGameService<PlayerSession> {
         this.registerGameObject(StartupRoom);
         this.registerGameObject(FlashbackRoom2);
         // Items
-        // 
+        //
     }
 
     /**

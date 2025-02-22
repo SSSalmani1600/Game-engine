@@ -42,7 +42,6 @@ export class StartupRoom extends Room implements Simple {
     public actions(): Action[] {
         return [new SimpleAction("start-game", "Start Game")];
     }
-    
 
     /**
      * @inheritdoc

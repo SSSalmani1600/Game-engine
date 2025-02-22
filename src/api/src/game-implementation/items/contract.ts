@@ -7,7 +7,7 @@ export class ContractItem extends Item {
         super(ContractItem.Alias);
     }
 
-    public name(): string { 
+    public name(): string {
         return "Contract";
     }
 }

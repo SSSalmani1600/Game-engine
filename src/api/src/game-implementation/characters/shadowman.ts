@@ -36,7 +36,7 @@ export class ShadowmanCharacter extends Character {
                 [
                     new TalkChoice(4, "Teken het contract"),
                     new TalkChoice(5, "Lees het contract"),
-                    new TalkChoice(6, "Weiger het contract")
+                    new TalkChoice(6, "Weiger het contract"),
                 ]
             );
         }
@@ -50,8 +50,8 @@ export class ShadowmanCharacter extends Character {
                 ],
                 [
                     new TalkChoice(7, "Schud zijn hand"),
-                    new TalkChoice(8, `"Dit voelt niet goed..."`),
-                    new TalkChoice(17, "-naar volgende hoofdstuk-")
+                    new TalkChoice(8, "\"Dit voelt niet goed...\""),
+                    new TalkChoice(17, "-naar volgende hoofdstuk-"),
                 ]
             );
         }
@@ -61,10 +61,10 @@ export class ShadowmanCharacter extends Character {
                 this,
                 [
                     "Overeenkomst ter financiële overname: " +
-                        "Dit document bevestigt dat de ondergetekende, hierna te noemen 'De Ondernemer', akkoord gaat met de volledige overdracht van alle bedrijfsactiva aan een geassocieerde entiteit, hierna te noemen 'De Investeerder'." +
-                        "De Ondernemer erkent dat het bedrijf zich in een ernstige neerwaartse spiraal bevindt, waarbij financiële middelen zijn uitgeput en schuldeisers steeds dwingender optreden. Gezien de omstandigheden is deze transactie de enige reële optie om verdere juridische en persoonlijke gevolgen te vermijden." +
-                        "De Ondernemer begrijpt en accepteert dat deze overeenkomst onomkeerbaar is. Binnen 30 dagen zal alle operationele controle worden overgedragen. Elke poging tot annulering of contractbreuk kan leiden tot juridische stappen en financiële sancties." +
-                        " Door ondertekening verklaart De Ondernemer dat hij uit vrije wil handelt en volledig op de hoogte is van de implicaties van deze transactie.",
+                    "Dit document bevestigt dat de ondergetekende, hierna te noemen 'De Ondernemer', akkoord gaat met de volledige overdracht van alle bedrijfsactiva aan een geassocieerde entiteit, hierna te noemen 'De Investeerder'." +
+                    "De Ondernemer erkent dat het bedrijf zich in een ernstige neerwaartse spiraal bevindt, waarbij financiële middelen zijn uitgeput en schuldeisers steeds dwingender optreden. Gezien de omstandigheden is deze transactie de enige reële optie om verdere juridische en persoonlijke gevolgen te vermijden." +
+                    "De Ondernemer begrijpt en accepteert dat deze overeenkomst onomkeerbaar is. Binnen 30 dagen zal alle operationele controle worden overgedragen. Elke poging tot annulering of contractbreuk kan leiden tot juridische stappen en financiële sancties." +
+                    " Door ondertekening verklaart De Ondernemer dat hij uit vrije wil handelt en volledig op de hoogte is van de implicaties van deze transactie.",
                     "-[Ruimte voor handtekening [Leeg] ]-",
                     "-De letters lijken even te bewegen... een spel van licht of... iets anders?-",
                 ],
@@ -174,16 +174,16 @@ export class ShadowmanCharacter extends Character {
                 [
                     "'Waarom zou ik je vertrouwen?' vraag je, terwijl je de man strak aankijkt.",
                     "'Omdat ik je iets bied dat je anders nooit zult krijgen,' antwoordt de schaduwman met een kille glimlach.",
-                    "'De keuze is simpel. Vertrouw je me, of verlies je alles?'"
+                    "'De keuze is simpel. Vertrouw je me, of verlies je alles?'",
                 ],
                 [
                     new TalkChoice(4, "Teken het contract"),
                     new TalkChoice(5, "Lees het contract"),
-                    new TalkChoice(6, "Weiger het contract")
+                    new TalkChoice(6, "Weiger het contract"),
                 ]
             );
         }
-        
+
         return new TalkActionResult(
             this,
             [

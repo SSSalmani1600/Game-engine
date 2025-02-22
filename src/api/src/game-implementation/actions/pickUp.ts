@@ -12,9 +12,11 @@ export class PickUpAction extends Action {
     public constructor() {
         super(PickUpAction.Alias, true);
     }
+
     public name(): string {
         return "Pick Up";
     }
+
     public execute(_alias: string, _gameobjcects: GameObject[]): ActionResult | undefined {
         return undefined;
     }

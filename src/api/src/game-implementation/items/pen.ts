@@ -7,7 +7,7 @@ export class PenItem extends Item {
         super(PenItem.Alias);
     }
 
-    public name(): string { 
+    public name(): string {
         return "Pen";
     }
 }
