@@ -31,7 +31,18 @@ export class ShadowmanCharacter extends Character {
         if (_choiceId === 3) {
             gameService.getPlayerSession().knowsAboutcontract = true;
 
-            return new TextActionResult(["bla,blab,bsaldasdlsdald hier is het contract"]);
+            return new TextActionResult([
+                "Een eenvoudige overeenkomst. Jij zet je handtekening, en ik breng je terug naar de top." +
+                " -Hij laat een subtiele glimlach zien, nauwelijks merkbaar onder de schaduw van zijn hoed.-" +
+                "  Je krijgt alles terug wat je verloren hebt… macht, geld, respect. Maar alles heeft zijn prijs." + " Een contract dat je lot zal bepalen. Hier, ik leg het voor je neer. Neem je tijd… en bekijk het goed",
+            ]);
+        }
+        if (_choiceId === 2) {
+            gameService.getPlayerSession().knowsAboutcontract = true;
+
+            return new TextActionResult([
+                "Ik houd een contract in mijn handen—een contract dat je lot zal bepalen. Hier, ik leg het voor je neer. Neem je tijd… en bekijk het goed.",
+            ]);
         }
         if (_choiceId === 3) {
             return new TalkActionResult(
