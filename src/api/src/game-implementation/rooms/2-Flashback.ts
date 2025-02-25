@@ -11,6 +11,7 @@ import { TextActionResult } from "../../game-base/actionResults/TextActionResult
 import { PickUpAction } from "../actions/pickUp";
 import { gameService } from "../../global";
 import { PlayerSession } from "../types";
+import { SignAction } from "../actions/signContract";
 
 export class FlashbackRoom2 extends Room {
     public static readonly Alias: string = "Flashback_2";
@@ -38,7 +39,7 @@ export class FlashbackRoom2 extends Room {
     }
 
     public actions(): Action[] {
-        const actions: Action[] = [new ExamineAction(), new TalkAction()];
+        const actions: Action[] = [new ExamineAction(), new TalkAction(), new SignAction()];
         const playerSession: PlayerSession = gameService.getPlayerSession();
         if (playerSession.knowsAboutcontract) {
             actions.push(new PickUpAction());

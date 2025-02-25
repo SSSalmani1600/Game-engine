@@ -7,6 +7,7 @@ import { ShadowmanCharacter } from "../characters/shadowman";
 import { ContractItem } from "../items/contract";
 import { PenItem } from "../items/pen";
 import { PickUpAction } from "../actions/pickUp";
+import { SignAction } from "../actions/signContract";
 
 /**
  * Implementation of the game service used to operate the game engine
@@ -30,8 +31,8 @@ export class GameService extends BaseGameService<PlayerSession> {
 
         // Actions
         this.registerAction(PickUpAction);
-
-       }
+        this.registerAction(SignAction);
+    }
 
     /**
      * @inheritdoc
@@ -40,6 +41,8 @@ export class GameService extends BaseGameService<PlayerSession> {
         return {
             currentRoom: StartupRoom.Alias,
             inventory: [],
+            contractPicked: false,
+            knowsAboutcontract: false,
         };
     }
 
