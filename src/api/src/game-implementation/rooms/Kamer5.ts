@@ -5,17 +5,16 @@ import { ExamineAction } from "../../game-base/actions/ExamineAction";
 import { TalkAction } from "../../game-base/actions/TalkAction";
 import { GameObject } from "../../game-base/gameObjects/GameObject";
 import { Room } from "../../game-base/gameObjects/Room";
-import { gameService } from "../../global";
-import { nextRoomAction } from "../actions/NextRoomAction";
 import { OpenAction } from "../actions/OpenAction";
 import { RenCharacter } from "../characters/RenCharacter";
 import { DoorItem } from "../items/DoorItem";
+import { TVItem } from "../items/TvItem";
 
-export class kamer3 extends Room {
-    public static readonly Alias: string = "kamer3";
+export class kamer5 extends Room {
+    public static readonly Alias: string = "kamer5";
 
     public constructor() {
-        super(kamer3.Alias);
+        super(kamer5.Alias);
     }
 
     public name(): string {
@@ -23,17 +22,15 @@ export class kamer3 extends Room {
     }
 
     public images(): string[] {
-        const result: string[] = ["kamer3"];
+        const result: string[] = ["kamer3-door-open"];
 
-        if (gameService.getPlayerSession().doorOpen) {
-            result.push("kamer3-door-open");
-        }
         return result;
     }
 
     public objects(): GameObject[] {
         return [
             new DoorItem(),
+            new TVItem(),
             new RenCharacter(),
         ];
     }
@@ -43,7 +40,6 @@ export class kamer3 extends Room {
             new ExamineAction(),
             new OpenAction(),
             new TalkAction(),
-            new nextRoomAction(),
         ];
     }
 
@@ -51,6 +47,7 @@ export class kamer3 extends Room {
         return new TextActionResult([
             "Er is een deur naar het noorden.",
             "Er is een deur naar het westen.",
+            "Er is een tv in het middel.",
 
         ]);
     }
