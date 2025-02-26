@@ -3,8 +3,11 @@ import { TextActionResult } from "../../game-base/actionResults/TextActionResult
 import { Examine } from "../../game-base/actions/ExamineAction";
 import { Item } from "../../game-base/gameObjects/Item";
 import { gameService } from "../../global";
+import { nextRoom } from "../actions/NextRoomAction";
+import { Open } from "../actions/OpenAction";
+import { PlayerSession } from "../types";
 
-export class TVItem extends Item implements Examine {
+export class TVItem extends Item implements Examine, Open, nextRoom {
     public static readonly Alias: string = "tv";
 
     public constructor() {
@@ -20,11 +23,26 @@ export class TVItem extends Item implements Examine {
     }
 
     public examine(): ActionResult | undefined {
-        if (gameService.getPlayerSession().doorOpen) {
+        if (gameService.getPlayerSession().tvaan) {
             return new TextActionResult([("tv is aan")]);
         }
         else {
             return new TextActionResult([("De tv is uit je moet met ren praten om de tv aan te zetten.")]);
+        }
+    }
+
+    public open(): ActionResult | undefined {
+        const playerSession: PlayerSession = gameService.getPlayerSession();
+        if (playerSession.tvaan) {
+            return new TextActionResult(["De tv is al aan."]);
+        }
+        if (gameService.getPlayerSession().knowsAboutTV) {
+            playerSession.tvaan = true;
+            gameService.nextroom("tvkamer");
+            return new TextActionResult([]);
+        }
+        else {
+            return new TextActionResult([]);
         }
     }
 }
