@@ -32,16 +32,21 @@ export class ContractItem extends Item implements Examine, PickUp {
         }
 
         if (playerSession.contractPicked) {
-            return new TextActionResult([`De contract: Overeenkomst ter Overdracht
-De ondergetekende, hierna "De Ondernemer", draagt hierbij alle rechten en eigendommen over aan "De Investeerder".
-Vanwege de huidige omstandigheden is deze overeenkomst de enige uitweg. Ontbinding is niet mogelijk. Niet-naleving heeft gevolgen.
-Door te tekenen bevestigt De Ondernemer volledig begrip en vrijwillige instemming.Door te tekenen erken ik ook mijn schuld en geef ik wat verschuldigd is.
--[Ruimte voor handtekening: [Leeg]]-`]);
+            return new TextActionResult([`
+De contract: Overeenkomst ter Overdracht\n
+\nDe ondergetekende, hierna "De Ondernemer", draagt hierbij alle rechten en eigendommen over aan "De Investeerder".\n
+Vanwege de huidige omstandigheden is deze overeenkomst de enige uitweg. Ontbinding is niet mogelijk. Niet-naleving heeft gevolgen.\n
+Door te tekenen bevestigt De Ondernemer volledig begrip en vrijwillige instemming.\n
+Door te tekenen erken ik ook mijn schuld en geef ik wat verschuldigd is.\n
+\n\t-[Ruimte voor handtekening: [Leeg]]-\n (pak eerst de pen)
+`]);
         }
 
         playerSession.contractPicked = true;
+        playerSession.knowsAboutPen = true;
         playerSession.inventory.push(ContractItem.Alias);
         console.log("Contract toegevoegd aan inventaris.");
+        console.log("knowsAboutPen staat nu op:", playerSession.knowsAboutPen);
 
         return new TextActionResult([`De contract: Overeenkomst ter Overdracht
 De ondergetekende, hierna "De Ondernemer", draagt hierbij alle rechten en eigendommen over aan "De Investeerder".

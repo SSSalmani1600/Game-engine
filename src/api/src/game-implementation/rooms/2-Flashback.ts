@@ -39,8 +39,11 @@ export class FlashbackRoom2 extends Room {
     }
 
     public actions(): Action[] {
-        const actions: Action[] = [new ExamineAction(), new TalkAction(), new SignAction()];
+        const actions: Action[] = [new ExamineAction(), new TalkAction()];
         const playerSession: PlayerSession = gameService.getPlayerSession();
+        if (playerSession.penPicked) {
+            actions.push(new SignAction());
+        }
         if (playerSession.knowsAboutcontract) {
             actions.push(new PickUpAction());
         }
