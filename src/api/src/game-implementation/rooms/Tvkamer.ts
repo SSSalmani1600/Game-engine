@@ -1,10 +1,15 @@
 import { ActionResult } from "../../game-base/actionResults/ActionResult";
 import { TextActionResult } from "../../game-base/actionResults/TextActionResult";
+import { Action } from "../../game-base/actions/Action";
 import { Room } from "../../game-base/gameObjects/Room";
+import { RemoteItem } from "../items/RemoteItem";
+import { GameObject } from "../../game-base/gameObjects/GameObject";
+import { OpenAction } from "../actions/OpenAction";
+import { ExamineAction } from "../../game-base/actions/ExamineAction";
 
 export class Tvkamer extends Room {
     public static readonly Alias: string = "tvkamer";
-    public previousRoom: Room | undefined;
+    public previousRoom: Room | undefined; // Store the previous room
 
     public constructor(previousRoom?: Room) {
         super(Tvkamer.Alias);
@@ -17,6 +22,20 @@ export class Tvkamer extends Room {
 
     public images(): string[] {
         return ["tvkamer"];
+    }
+
+    public objects(): GameObject[] {
+        return [
+            new RemoteItem(),
+        ];
+    }
+
+    public actions(): Action[] {
+        return [
+            new ExamineAction(),
+            new OpenAction(),
+
+        ];
     }
 
     public examine(): ActionResult | undefined {
