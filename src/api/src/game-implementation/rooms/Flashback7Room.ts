@@ -2,7 +2,10 @@ import { ActionResult } from "../../game-base/actionResults/ActionResult";
 import { TextActionResult } from "../../game-base/actionResults/TextActionResult";
 import { Action } from "../../game-base/actions/Action";
 import { ExamineAction } from "../../game-base/actions/ExamineAction";
+import { TalkAction } from "../../game-base/actions/TalkAction";
+import { GameObject } from "../../game-base/gameObjects/GameObject";
 import { Room } from "../../game-base/gameObjects/Room";
+import { MysteriousMan } from "../characters/mysteriousman";
 export class Flashback7Room extends Room {
     public static readonly Alias: string = "Flashback7";
     public constructor() {
@@ -25,9 +28,16 @@ export class Flashback7Room extends Room {
         ]);
     }
 
+    public objects(): GameObject[] {
+        return [
+            new MysteriousMan(),
+        ];
+    }
+
     public actions(): Action[] {
         return [
             new ExamineAction(),
+            new TalkAction(),
         ];
     }
 }
