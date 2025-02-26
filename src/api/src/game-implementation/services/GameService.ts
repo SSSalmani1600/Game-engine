@@ -43,6 +43,8 @@ export class GameService extends BaseGameService<PlayerSession> {
             inventory: [],
             contractPicked: false,
             knowsAboutcontract: false,
+            penPicked: false,
+            knowsAboutPen: false,
         };
     }
 

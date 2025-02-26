@@ -10,4 +10,6 @@ export type PlayerSession = {
     inventory: string[];
     knowsAboutcontract: boolean;
     contractPicked: boolean;
+    penPicked: boolean;
+    knowsAboutPen: boolean;
 };
