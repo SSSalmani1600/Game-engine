@@ -28,6 +28,6 @@ Wat kan beter?
 🔹 De acceptatiecriteria duidelijker definiëren.
 🔹 De Definition of Done toevoegen.
 
-Ontwikkeling
+# Ontwikkeling
 Wat hebben we gedaan/veranderd?
 We hebben taken, acceptatiecriteria en de Definition of Done aan de user stories toegevoegd.
