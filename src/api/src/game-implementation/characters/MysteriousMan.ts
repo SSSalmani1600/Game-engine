@@ -18,8 +18,13 @@ export class MysteriousMan extends Character {
         if (choiceId === 1) {
             return new TalkActionResult(
                 this,
-                ["Ik ben de Mysterious Man.", "Ik kan je helpen met het verlichten van je lasten."],
-                [new TalkChoice(2, "Hoe dan?"), new TalkChoice(3, "Waarom zou je dat doen?")]
+                [
+                    "Ik ben de enige die kan helpen met het verlichten van je lasten.",
+                ],
+                [
+                    new TalkChoice(2, "Hoe dan?"),
+                    new TalkChoice(3, "Waarom zou je dat doen?"),
+                ]
             );
         }
 
@@ -30,7 +35,10 @@ export class MysteriousMan extends Character {
                     "Het is simpel, ik heb middelen die je kunnen helpen.",
                     "Maar er is altijd een prijs. Alles heeft een prijs.",
                 ],
-                [new TalkChoice(4, "Wat voor prijs?"), new TalkChoice(5, "Wat zijn deze middelen?")]
+                [
+                    new TalkChoice(4, "Wat voor prijs?"),
+                    new TalkChoice(5, "Wat zijn deze middelen?"),
+                ]
             );
         }
 
@@ -41,7 +49,10 @@ export class MysteriousMan extends Character {
                     "Waarom zou ik het doen? Omdat ik je pijn begrijp.",
                     "Maar denk goed na, de keuze is aan jou. Ik kan je helpen, maar er is altijd een prijs.",
                 ],
-                [new TalkChoice(4, "Wat voor prijs?"), new TalkChoice(6, "Waarom wil je me helpen?")]
+                [
+                    new TalkChoice(4, "Wat voor prijs?"),
+                    new TalkChoice(6, "Waarom wil je me helpen?"),
+                ]
             );
         }
 
@@ -82,7 +93,20 @@ export class MysteriousMan extends Character {
                 ],
                 [
                     new TalkChoice(7, "Ik ben bereid te riskeren wat nodig is."),
+                    // naar volgende kamer
                     new TalkChoice(8, "Waarom zou ik jou vertrouwen?"),
+                ]
+            );
+        }
+
+        if (choiceId === 8) {
+            return new TalkActionResult(
+                this,
+                [
+                    "Ik ben de enige die je kan helpen. Je hebt geen andere keuze.",
+                ],
+                [
+                    // naar volgende kamer
                 ]
             );
         }
