@@ -266,6 +266,19 @@ export class CanvasComponent extends HTMLElement {
      * @returns HTML element of the game object button
      */
     private renderGameObjectButton(button: GameObjectReference): HTMLElement {
+        // Haal de huidige actie op uit de geselecteerde actieknop
+        const currentAction: string | undefined = this._selectedActionButton?.name.toLowerCase(); // Zorgt ervoor dat de actie niet hoofdlettergevoelig is
+
+        // Verberg "shadowman" als de actie "pickup" is
+        if (currentAction === "pick up" && button.name.toLowerCase() === "shadowman") {
+            return document.createElement("div");
+        }
+
+        // Verberg "contract" en "pen" als de actie "talk to" is
+        if (currentAction === "talk to" && ["contract", "pen"].includes(button.name.toLowerCase())) {
+            return document.createElement("div");
+        }
+
         const element: HTMLElement = html`
             <a class="button ${this._selectedGameObjectButtons.has(button) ? "active" : ""}">
                 ${button.name}
