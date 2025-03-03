@@ -273,6 +273,10 @@ export class CanvasComponent extends HTMLElement {
         if (currentAction === "pick up" && button.name.toLowerCase() === "shadowman") {
             return document.createElement("div");
         }
+        // Verberg "shadowman" als de actie "sign" is
+        if (currentAction === "sign" && button.name.toLowerCase() === "shadowman") {
+            return document.createElement("div");
+        }
 
         // Verberg "contract" en "pen" als de actie "talk to" is
         if (currentAction === "talk to" && ["contract", "pen"].includes(button.name.toLowerCase())) {
