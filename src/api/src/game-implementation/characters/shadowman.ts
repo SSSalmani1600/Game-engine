@@ -27,6 +27,15 @@ export class ShadowmanCharacter extends Character {
                 [new TalkChoice(3, "Oke, wat precies?"), new TalkChoice(11, "Waarom zou ik je vertrouwen?")]
             );
         }
+        if (_choiceId === 11) {
+            return new TalkActionResult(
+                this,
+                [
+                    "''Je hebt geen keuze,'' zegt de stem, laag en glad als olie.Je zit in een kamer die je herkent, maar alles is mistig, alsof je naar een herinnering kijkt die zich nog niet volledig wil laten zien. Een figuur zit tegenover je, gehuld in schaduw. Zijn aanwezigheid is allesbehalve geruststellend.Hij..Hij dringt er op aan dat ik het contract teken, maar waarom?",
+                ],
+                [new TalkChoice(3, "Waar gaat deze contract nou over?")]
+            );
+        }
 
         if (_choiceId === 3) {
             gameService.getPlayerSession().knowsAboutcontract = true;
@@ -34,7 +43,8 @@ export class ShadowmanCharacter extends Character {
             return new TextActionResult([
                 "Een eenvoudige overeenkomst. Jij zet je handtekening, en ik breng je terug naar de top." +
                 " -Hij laat een subtiele glimlach zien, nauwelijks merkbaar onder de schaduw van zijn hoed.-" +
-                "  Je krijgt alles terug wat je verloren hebt… macht, geld, respect. Maar alles heeft zijn prijs." + " Een contract dat je lot zal bepalen. Hier, ik leg het voor je neer. Neem je tijd… en bekijk het goed",
+                "  Je krijgt alles terug wat je verloren hebt… macht, geld, respect. Maar alles heeft zijn prijs." +
+                " Een contract dat je lot zal bepalen. Hier, ik leg het voor je neer. Neem je tijd… en bekijk het goed",
             ]);
         }
         if (_choiceId === 2) {
