@@ -3,7 +3,7 @@ import { GameObject } from "../../game-base/gameObjects/GameObject";
 import { StartupRoom } from "../rooms/StartupRoom";
 import { PlayerSession } from "../types";
 import { Flashback7Room } from "../rooms/Flashback7Room";
-import { MysteriousMan } from "../characters/mysteriousman";
+import { MysteriousMan } from "../characters/MysteriousMan";
 
 /**
  * Implementation of the game service used to operate the game engine

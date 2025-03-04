@@ -5,7 +5,7 @@ import { ExamineAction } from "../../game-base/actions/ExamineAction";
 import { TalkAction } from "../../game-base/actions/TalkAction";
 import { GameObject } from "../../game-base/gameObjects/GameObject";
 import { Room } from "../../game-base/gameObjects/Room";
-import { MysteriousMan } from "../characters/mysteriousman";
+import { MysteriousMan } from "../characters/MysteriousMan";
 export class Flashback7Room extends Room {
     public static readonly Alias: string = "Flashback7";
     public constructor() {
