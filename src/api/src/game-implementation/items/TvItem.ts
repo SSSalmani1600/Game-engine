@@ -39,7 +39,7 @@ export class TVItem extends Item implements Examine, Open, nextRoom {
         if (gameService.getPlayerSession().knowsAboutTV) {
             playerSession.tvaan = true;
             gameService.nextroom("tvkamer");
-            return new TextActionResult([]);
+            return new TextActionResult(["die zijn je flashbacks van je leven"]);
         }
         else {
             return new TextActionResult([]);

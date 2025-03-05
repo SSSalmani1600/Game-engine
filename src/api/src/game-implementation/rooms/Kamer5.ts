@@ -7,7 +7,6 @@ import { GameObject } from "../../game-base/gameObjects/GameObject";
 import { Room } from "../../game-base/gameObjects/Room";
 import { OpenAction } from "../actions/OpenAction";
 import { RenCharacter } from "../characters/RenCharacter";
-import { DoorItem } from "../items/DoorItem";
 import { TVItem } from "../items/TvItem";
 
 export class kamer5 extends Room {
@@ -29,7 +28,6 @@ export class kamer5 extends Room {
 
     public objects(): GameObject[] {
         return [
-            new DoorItem(),
             new TVItem(),
             new RenCharacter(),
         ];
@@ -45,10 +43,7 @@ export class kamer5 extends Room {
 
     public examine(): ActionResult | undefined {
         return new TextActionResult([
-            "Er is een deur naar het noorden.",
-            "Er is een deur naar het westen.",
-            "Er is een tv in het middel.",
-
+            "je staat op een kamer die je niet kent en er zit een person in de kamer",
         ]);
     }
 }

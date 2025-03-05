@@ -34,7 +34,7 @@ export class RenCharacter extends Character {
         }
         else if (_choiceId === 1 || _choiceId === 3) {
             gameService.getPlayerSession().knowsAboutTV = true;
-            return new TextActionResult(["flashback van je eige leven kijk naar tv om de duer te openen"]);
+            return new TextActionResult(["flashback van je eige leven kijk naar tv om te zien wat er gebeurt"]);
         }
         else {
             return new TalkActionResult(
