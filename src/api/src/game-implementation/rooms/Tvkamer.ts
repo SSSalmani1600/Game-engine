@@ -9,7 +9,7 @@ import { ExamineAction } from "../../game-base/actions/ExamineAction";
 
 export class Tvkamer extends Room {
     public static readonly Alias: string = "tvkamer";
-    public previousRoom: Room | undefined; // Store the previous room
+    public previousRoom: Room | undefined;
 
     public constructor(previousRoom?: Room) {
         super(Tvkamer.Alias);
