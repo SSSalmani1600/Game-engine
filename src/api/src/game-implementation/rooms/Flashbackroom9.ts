@@ -10,6 +10,7 @@ export class Flashback9Room extends Room {
 
     public constructor() {
         super(Flashback9Room.Alias);
+        console.log("Flashback9Room is geregistreerd!"); // Debugging
     }
 
     public name(): string {
