@@ -93,8 +93,19 @@ export class MysteriousMan extends Character {
                 ],
                 [
                     new TalkChoice(7, "Ik ben bereid te riskeren wat nodig is."),
-                    // naar volgende kamer
                     new TalkChoice(8, "Waarom zou ik jou vertrouwen?"),
+                ]
+            );
+        }
+
+        if (choiceId === 7) {
+            return new TalkActionResult(
+                this,
+                [
+                    "Goed. Maar onthoud, er is altijd een prijs.",
+                ],
+                [
+                    new TalkChoice(8, "[NAAR VOLGENDE KAMER]"),
                 ]
             );
         }
@@ -106,7 +117,7 @@ export class MysteriousMan extends Character {
                     "Ik ben de enige die je kan helpen. Je hebt geen andere keuze.",
                 ],
                 [
-                    // naar volgende kamer
+                    new TalkChoice(7, "[NAAR VOLGENDE KAMER]"),
                 ]
             );
         }
