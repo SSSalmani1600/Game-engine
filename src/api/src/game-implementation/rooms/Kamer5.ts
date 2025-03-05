@@ -18,7 +18,7 @@ export class kamer5 extends Room {
     }
 
     public name(): string {
-        return "Kamer 3";
+        return "Kamer 5";
     }
 
     public images(): string[] {
