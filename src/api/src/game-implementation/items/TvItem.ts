@@ -39,10 +39,10 @@ export class TVItem extends Item implements Examine, Open, nextRoom {
         if (gameService.getPlayerSession().knowsAboutTV) {
             playerSession.tvaan = true;
             gameService.nextroom("tvkamer");
-            return new TextActionResult(["die zijn je flashbacks van je leven"]);
+            return new TextActionResult(["Mijn Laatste Wandeling De straat is koud en verlaten. Mijn adem hangt in de lucht terwijl ik loop, nergens heen. Flits—ik sta op hetzelfde plein, jaren geleden. Warme handen in de mijne, haar lach weerkaatst tussen de gebouwen. De geur van kastanjes, de belofte van een toekomst. We waren gelukkig. Flits—terug in het heden. Het plein is leeg. Haar stem is weg. Alles is weg."]);
         }
         else {
-            return new TextActionResult([]);
+            return new TextActionResult(["De tv is uit je moet met ren praten om de tv aan te zetten."]);
         }
     }
 }
