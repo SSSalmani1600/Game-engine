@@ -26,6 +26,9 @@ export class GameService extends BaseGameService<PlayerSession> {
         return {
             currentRoom: StartupRoom.Alias,
             inventory: [],
+            knowsAboutTV: false,
+            doorOpen: false,
+            nextRoom: false,
         };
     }
 
@@ -36,5 +39,10 @@ export class GameService extends BaseGameService<PlayerSession> {
      */
     public getGameObjectsFromInventory(): GameObject[] {
         return this.getGameObjectsByAliases(this.getPlayerSession().inventory);
+    }
+
+    public nextroom(newRoomAlias: string): void {
+        const playerSession: PlayerSession = this.getPlayerSession();
+        playerSession.currentRoom = newRoomAlias;
     }
 }
