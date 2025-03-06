@@ -12,8 +12,10 @@ import { PickUpAction } from "../actions/pickUp";
 import { gameService } from "../../global";
 import { PlayerSession } from "../types";
 import { SignAction } from "../actions/signContract";
+import { WoordPuzzelRoom } from "./woordPuzzelRoom_p2";
+import { Simple, SimpleAction } from "../../game-base/actions/SimpleAction";
 
-export class FlashbackRoom2 extends Room {
+export class FlashbackRoom2 extends Room implements Simple {
     public static readonly Alias: string = "Flashback_2";
 
     public constructor() {
@@ -47,6 +49,21 @@ export class FlashbackRoom2 extends Room {
         if (playerSession.knowsAboutcontract) {
             actions.push(new PickUpAction());
         }
+        if (playerSession.signedContract) {
+            actions.push(new SimpleAction("Flashback_2", "next room (werkt)"));
+        }
         return actions;
+    }
+
+    public simple(alias: string): ActionResult | undefined {
+        if (alias === "Flashback_2") {
+            const room: Room = new WoordPuzzelRoom();
+
+            gameService.getPlayerSession().currentRoom = room.alias;
+
+            return room.examine();
+        }
+
+        return undefined;
     }
 }
