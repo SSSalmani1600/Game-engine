@@ -2,12 +2,8 @@ import { BaseGameService } from "../../game-base/services/BaseGameService";
 import { GameObject } from "../../game-base/gameObjects/GameObject";
 import { StartupRoom } from "../rooms/StartupRoom";
 import { PlayerSession } from "../types";
-import { FlashbackRoom2 } from "../rooms/2-Flashback";
-import { ShadowmanCharacter } from "../characters/shadowman";
-import { ContractItem } from "../items/contract";
-import { PenItem } from "../items/pen";
-import { PickUpAction } from "../actions/pickUp";
-import { SignAction } from "../actions/signContract";
+import { Flashback7Room } from "../rooms/Flashback7Room";
+import { MysteriousMan } from "../characters/MysteriousMan";
 
 /**
  * Implementation of the game service used to operate the game engine
@@ -21,17 +17,10 @@ export class GameService extends BaseGameService<PlayerSession> {
 
         // Rooms
         this.registerGameObject(StartupRoom);
-        this.registerGameObject(FlashbackRoom2);
-        // Items
-        this.registerGameObject(ContractItem);
-        this.registerGameObject(PenItem);
+        this.registerGameObject(Flashback7Room);
 
         // Characters
-        this.registerGameObject(ShadowmanCharacter);
-
-        // Actions
-        this.registerAction(PickUpAction);
-        this.registerAction(SignAction);
+        this.registerGameObject(MysteriousMan);
     }
 
     /**
@@ -41,10 +30,9 @@ export class GameService extends BaseGameService<PlayerSession> {
         return {
             currentRoom: StartupRoom.Alias,
             inventory: [],
-            contractPicked: false,
-            knowsAboutcontract: false,
-            penPicked: false,
-            knowsAboutPen: false,
+            knowsAboutTV: false,
+            doorOpen: false,
+            nextRoom: false,
         };
     }
 
@@ -55,5 +43,10 @@ export class GameService extends BaseGameService<PlayerSession> {
      */
     public getGameObjectsFromInventory(): GameObject[] {
         return this.getGameObjectsByAliases(this.getPlayerSession().inventory);
+    }
+
+    public nextroom(newRoomAlias: string): void {
+        const playerSession: PlayerSession = this.getPlayerSession();
+        playerSession.currentRoom = newRoomAlias;
     }
 }

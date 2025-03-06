@@ -8,8 +8,7 @@ export type PlayerSession = {
     currentRoom: string;
     /** List of game object aliases the player owns */
     inventory: string[];
-    knowsAboutcontract: boolean;
-    contractPicked: boolean;
-    penPicked: boolean;
-    knowsAboutPen: boolean;
+    knowsAboutTV: boolean;
+    doorOpen: boolean;
+    nextRoom: boolean;
 };
