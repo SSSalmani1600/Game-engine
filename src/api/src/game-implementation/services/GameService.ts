@@ -2,12 +2,7 @@ import { BaseGameService } from "../../game-base/services/BaseGameService";
 import { GameObject } from "../../game-base/gameObjects/GameObject";
 import { StartupRoom } from "../rooms/StartupRoom";
 import { PlayerSession } from "../types";
-import { kamer3 } from "../rooms/Kamer3";
-import { DoorItem } from "../items/DoorItem";
-import { OpenAction } from "../actions/OpenAction";
-import { RenCharacter } from "../characters/RenCharacter";
-import { kamer4 } from "../rooms/kamer4";
-import { nextRoomAction } from "../actions/NextRoomAction";
+import { FlashbackRoom } from "../rooms/FlashbackRoom";
 
 /**
  * Implementation of the game service used to operate the game engine
@@ -19,19 +14,9 @@ export class GameService extends BaseGameService<PlayerSession> {
     public constructor() {
         super("game");
 
-        // Rooms
+        // Roomss
         this.registerGameObject(StartupRoom);
-        this.registerGameObject(kamer3);
-        this.registerGameObject(kamer4);
-        // Items
-        this.registerGameObject(DoorItem);
-
-        // Characters
-        this.registerGameObject(RenCharacter);
-
-        // Actions
-        this.registerAction(OpenAction);
-        this.registerAction(nextRoomAction);
+        this.registerGameObject(FlashbackRoom);
     }
 
     /**
