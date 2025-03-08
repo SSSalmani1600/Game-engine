@@ -64,21 +64,32 @@ De game wordt ontwikkeld als Proof of Concept voor Game Studio LucaStars. De CTO
 
 Een deployment diagram geeft inzicht in de samenhang van deze componenten.
 
-### Vereisten, Standaarden en Richtlijnen
-#### Functionele Vereisten
-- Minstens 100 gelijktijdige spelers kunnen de game spelen.
-- Spelers kunnen voortgang opslaan en hervatten.
-- De game is toegankelijk via een webbrowser.
+## Vereisten, standaarden, en richtlijnen
 
-#### Technische Vereisten
-- API ondersteunt veilige communicatie via HTTPS.
-- Data wordt centraal opgeslagen in een database.
-- Infrastructuur is schaalbaar voor groeiende spelersaantallen.
+### Functionele vereisten
 
-#### Standaarden en Richtlijnen
-- OWASP-beveiligingsrichtlijnen voor veilige API's.
-- Coding standards voor TypeScript en Node.js.
-- AVG/GDPR-wetgeving voor gebruikersdata.
+- De game is een singleplayer-ervaring, dus er speelt altijd maar één speler tegelijk.
+- De voortgang van de speler wordt automatisch opgeslagen. Dit gebeurt via de browser session en vereist geen handmatige acties van de speler.
+- De game is alleen speelbaar via een webbrowser.
+- NPC-interacties en puzzels moeten correct functioneren en soepel verlopen zonder bugs.
+
+### Technische vereisten
+
+- De game bestaat uit een backend API en een frontend web folder, beide geschreven in TypeScript.
+- De game maakt gebruik van de LucaStars Game Engine.
+- Spelerdata wordt niet centraal opgeslagen, behalve de persoonlijke saves in de browser session.
+- De infrastructuur hoeft niet schaalbaar te zijn voor meerdere gebruikers, aangezien het een singleplayer-game betreft.
+- Er is geen encryptie of andere beveiliging vereist voor gebruikersdata, omdat er geen gevoelige informatie wordt opgeslagen.
+
+## Standaarden en richtlijnen
+
+- De code volgt de coding standards voor TypeScript en Node.js, zoals de ESLint-configuratie in de HBO-ICT Knowledgebase.
+
+## Wetten en regelgeving
+
+- De game voldoet aan de privacywetten zoals de AVG (GDPR) bij het opslaan van gebruikersdata.
+- Er zijn geen specifieke leeftijdsbeperkingen of andere juridische vereisten van toepassing op de game.
+
 
 ## Infrastructuur
 ### Inrichting van de Infrastructuur
