@@ -12,8 +12,8 @@ import { PickUpAction } from "../actions/pickUp";
 import { gameService } from "../../global";
 import { PlayerSession } from "../types";
 import { SignAction } from "../actions/signContract";
-import { WoordPuzzelRoom } from "./woordPuzzelRoom_p2";
 import { Simple, SimpleAction } from "../../game-base/actions/SimpleAction";
+import { kamer5 } from "./Kamer5";
 
 export class FlashbackRoom2 extends Room implements Simple {
     public static readonly Alias: string = "Flashback_2";
@@ -57,7 +57,7 @@ export class FlashbackRoom2 extends Room implements Simple {
 
     public simple(alias: string): ActionResult | undefined {
         if (alias === "Flashback_2") {
-            const room: Room = new WoordPuzzelRoom();
+            const room: Room = new kamer5();
 
             gameService.getPlayerSession().currentRoom = room.alias;
 

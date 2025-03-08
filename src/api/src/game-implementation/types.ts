@@ -4,6 +4,7 @@
  * @remarks Can only contain JSON data types
  */
 export type PlayerSession = {
+    penPicked: unknown;
     /** Alias of the room the player is in */
     currentRoom: string;
     /** List of game object aliases the player owns */
@@ -11,4 +12,11 @@ export type PlayerSession = {
     knowsAboutTV: boolean;
     doorOpen: boolean;
     nextRoom: boolean;
+    knowsAboutcontract: boolean;
+    contractPicked: boolean;
+    knowsAboutPen: boolean;
+    signedContract: boolean;
+    nextRoomType: string;
+    tvaan: boolean;
+    previousRoom: string;
 };
