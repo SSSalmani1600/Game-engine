@@ -14,4 +14,7 @@ export type PlayerSession = {
     knowsAboutPen: boolean;
     signedContract: boolean;
     nextRoomType: string;
+    knowsAboutTV: boolean;
+    doorOpen: boolean;
+    nextRoom: boolean;
 };

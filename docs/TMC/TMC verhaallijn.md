@@ -115,35 +115,35 @@ de pitch is heel aangrijpend probeer die verder uit te werken
 
 Storytelling-Kamers & Herinneringen
 Kamer 1: De Slaapkamer – De Eerste Glimpen
-📜 Wat hij ziet: Hij ontwaakt in een oud, vervallen bed. De kamer voelt koud en onpersoonlijk. Op een nachtkastje ligt een vergeelde brief met de dreigende woorden: "Je hebt beperkte tijd om te ontsnappen. Kies je goed, ga je verder. Kies je fout, dan wacht je een pijnlijke afloop." 🧠 Wat hij zich herinnert: Flitsen van een luxueus kantoor, een schreeuwende zakenpartner, een ondertekend document dat hem ongemakkelijk laat voelen. Hij was succesvol, toch? Maar waarom voelt hij zich alsof hij alles is kwijtgeraakt? 🧩 Volgende kamer: De Links of Rechts puzzel – een test waarbij hij de juiste deur moet kiezen.
+📜 Wat hij ziet: Hij ontwaakt in een oud, vervallen bed. De kamer voelt koud en onpersoonlijk. Op een nachtkastje ligt een vergeelde brief met de dreigende woorden: "Je hebt beperkte tijd om te ontsnappen. Kies je goed, ga je verder. Kies je fout, dan wacht je een pijnlijke afloop." 🧠 Wat hij zich herinnert: Flitsen van een luxueus kantoor, een schreeuwende zakenpartner, een ondertekend document dat hem ongemakkelijk laat voelen. Hij was succesvol, toch? Maar waarom voelt hij zich alsof hij alles is kwijtgeraakt? 🧩 Volgende kamer: De Links of Rechts puzzel – een test waarbij hij de juiste deur moet kiezen.
 
 
 Kamer 2: De Mistige Gang – De Verloren Keuzes
-📜 Wat hij ziet: Een lange, met mist gevulde gang. Zijn zicht is beperkt. Op de muur staan vervaagde woorden, alsof iemand probeerde een boodschap achter te laten. Een stem fluistert: "Het verleden achtervolgt je…" 🧠 Wat hij zich herinnert: Een beslissing die alles veranderde. Een deal onder druk, een wanhopige poging om een faillissement te voorkomen. Een hand schudden met iemand die hij niet vertrouwde. Had hij geen keuze? Of had hij gewoon de verkeerde keuze gemaakt? 🧩 Volgende kamer: De Hangman puzzel – een woordraadsel dat verwijst naar zijn fouten, en of hij ze kan herinneren.
+📜 Wat hij ziet: Een lange, met mist gevulde gang. Zijn zicht is beperkt. Op de muur staan vervaagde woorden, alsof iemand probeerde een boodschap achter te laten. Een stem fluistert: "Het verleden achtervolgt je…" 🧠 Wat hij zich herinnert: Een beslissing die alles veranderde. Een deal onder druk, een wanhopige poging om een faillissement te voorkomen. Een hand schudden met iemand die hij niet vertrouwde. Had hij geen keuze? Of had hij gewoon de verkeerde keuze gemaakt? 🧩 Volgende kamer: De Hangman puzzel – een woordraadsel dat verwijst naar zijn fouten, en of hij ze kan herinneren.
 
 
 Kamer 3: De Geheime Boekenplank – De Gevallen Grootheid
-📜 Wat hij ziet: Een stoffige studeerkamer, gevuld met boeken. Sommige titels lijken hem bekend. Op een van de planken ligt een versleten dossiermap met zijn naam erop. Wanneer hij hem opent, vallen er vergeelde krantenknipsels uit: "Voormalig ondernemer verliest alles na mislukte deal." "Schulden lopen op: Man op straat gezet." 
+📜 Wat hij ziet: Een stoffige studeerkamer, gevuld met boeken. Sommige titels lijken hem bekend. Op een van de planken ligt een versleten dossiermap met zijn naam erop. Wanneer hij hem opent, vallen er vergeelde krantenknipsels uit: "Voormalig ondernemer verliest alles na mislukte deal." "Schulden lopen op: Man op straat gezet." 
 
-🧠 Wat hij zich herinnert: Zijn wereld stortte in. Zijn bedrijf was failliet. Zijn naam werd besmeurd in de media. Hij werd uit zijn huis gezet en belandde op straat. Hij was ooit iemand… en nu? 
+🧠 Wat hij zich herinnert: Zijn wereld stortte in. Zijn bedrijf was failliet. Zijn naam werd besmeurd in de media. Hij werd uit zijn huis gezet en belandde op straat. Hij was ooit iemand… en nu? 
 
 🧩 Volgende kamer: De Kies het Juiste Object puzzel – de keuze van het juiste boek bepaalt of hij verder komt of vastloopt in zijn verleden.
 
 
 Kamer 4: De Rekensom – De Hoge Prijs
-📜 Wat hij ziet: Een grote tafel met een bord en een eenvoudige rekensom erop. Maar het is niet zomaar een rekensom. De cijfers voelen bekend, alsof ze verbonden zijn met een moment uit zijn verleden. 
+📜 Wat hij ziet: Een grote tafel met een bord en een eenvoudige rekensom erop. Maar het is niet zomaar een rekensom. De cijfers voelen bekend, alsof ze verbonden zijn met een moment uit zijn verleden. 
 
-🧠 Wat hij zich herinnert: De schuld. De bedragen die zich opstapelden. Hij had geld nodig, en snel. Maar niemand wilde hem meer helpen. Behalve… die ene mysterieuze man. De man die hem een aanbod deed dat hij niet kon weigeren. 
+🧠 Wat hij zich herinnert: De schuld. De bedragen die zich opstapelden. Hij had geld nodig, en snel. Maar niemand wilde hem meer helpen. Behalve… die ene mysterieuze man. De man die hem een aanbod deed dat hij niet kon weigeren. 
 
 🧩 Volgende kamer: De Rekensom puzzel – een test om te zien of hij de cijfers uit zijn verleden correct kan verbinden.
 
 
 Kamer 5: De Vergrendelde Kamer – De Waarheid
-📜 Wat hij ziet: Foto's aan de muur. Een vrouw. Een kind. Hij kent ze. Hun gezichten brengen een vlaag van emoties. Een vergeten herinnering breekt door de barrière in zijn geest. 
+📜 Wat hij ziet: Foto's aan de muur. Een vrouw. Een kind. Hij kent ze. Hun gezichten brengen een vlaag van emoties. Een vergeten herinnering breekt door de barrière in zijn geest. 
 
-🧠 Wat hij zich herinnert: Zijn familie. Hij deed het allemaal voor hen. Hij wilde hen een toekomst geven, maar in zijn wanhoop verloor hij alles – inclusief hen. Maar misschien is het nog niet te laat. Misschien kan hij ontsnappen… en terugkeren naar hen. 
+🧠 Wat hij zich herinnert: Zijn familie. Hij deed het allemaal voor hen. Hij wilde hen een toekomst geven, maar in zijn wanhoop verloor hij alles – inclusief hen. Maar misschien is het nog niet te laat. Misschien kan hij ontsnappen… en terugkeren naar hen. 
 
 🧩 Laatste puzzel: De Juiste Volgorde puzzel – een test waarbij hij de symbolen correct moet rangschikken om de laatste deur te openen en zijn kans op vrijheid te grijpen.
 
 
-💡 Eindconclusie Elke storytelling-kamer bouwt op naar de climax, waarbij de speler langzaam de waarheid ontdekt. In het begin lijkt hij een gevallen zakenman zonder hoop, maar naarmate hij zich meer herinnert, groeit zijn vastberadenheid. De laatste kamer confronteert hem met wat echt telt: zijn familie. Dit geeft de speler een emotionele reden om de laatste puzzel te voltooien en te ontsnappen.
+💡 Eindconclusie Elke storytelling-kamer bouwt op naar de climax, waarbij de speler langzaam de waarheid ontdekt. In het begin lijkt hij een gevallen zakenman zonder hoop, maar naarmate hij zich meer herinnert, groeit zijn vastberadenheid. De laatste kamer confronteert hem met wat echt telt: zijn familie. Dit geeft de speler een emotionele reden om de laatste puzzel te voltooien en te ontsnappen.

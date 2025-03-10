@@ -29,11 +29,7 @@ export class GameService extends BaseGameService<PlayerSession> {
         this.registerGameObject(PenItem);
 
         // Characters
-        this.registerGameObject(ShadowmanCharacter);
-
-        // Actions
-        this.registerAction(PickUpAction);
-        this.registerAction(SignAction);
+        this.registerGameObject(MysteriousMan);
     }
 
     /**
@@ -59,5 +55,10 @@ export class GameService extends BaseGameService<PlayerSession> {
      */
     public getGameObjectsFromInventory(): GameObject[] {
         return this.getGameObjectsByAliases(this.getPlayerSession().inventory);
+    }
+
+    public nextroom(newRoomAlias: string): void {
+        const playerSession: PlayerSession = this.getPlayerSession();
+        playerSession.currentRoom = newRoomAlias;
     }
 }
