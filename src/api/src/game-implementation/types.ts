@@ -17,4 +17,7 @@ export type PlayerSession = {
     knowsAboutTV: boolean;
     doorOpen: boolean;
     nextRoom: boolean;
+    tvaan: boolean;
+    previousRoom: string;
+    tvOff: boolean;
 };
