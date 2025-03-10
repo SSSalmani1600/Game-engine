@@ -8,6 +8,7 @@ import { ContractItem } from "../items/contract";
 import { PenItem } from "../items/pen";
 import { PickUpAction } from "../actions/pickUp";
 import { SignAction } from "../actions/signContract";
+import { WoordPuzzelRoom } from "../rooms/woordPuzzelRoom_p2";
 
 /**
  * Implementation of the game service used to operate the game engine
@@ -22,6 +23,7 @@ export class GameService extends BaseGameService<PlayerSession> {
         // Rooms
         this.registerGameObject(StartupRoom);
         this.registerGameObject(FlashbackRoom2);
+        this.registerGameObject(WoordPuzzelRoom);
         // Items
         this.registerGameObject(ContractItem);
         this.registerGameObject(PenItem);
@@ -45,6 +47,8 @@ export class GameService extends BaseGameService<PlayerSession> {
             knowsAboutcontract: false,
             penPicked: false,
             knowsAboutPen: false,
+            signedContract: false,
+            nextRoomType: "",
         };
     }
 

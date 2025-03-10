@@ -12,4 +12,6 @@ export type PlayerSession = {
     contractPicked: boolean;
     penPicked: boolean;
     knowsAboutPen: boolean;
+    signedContract: boolean;
+    nextRoomType: string;
 };
