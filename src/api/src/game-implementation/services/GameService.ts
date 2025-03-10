@@ -70,6 +70,7 @@ export class GameService extends BaseGameService<PlayerSession> {
             tvaan: false,
             nextRoomType: "",
             previousRoom: "",
+            tvOff: false,
         };
     }
 

@@ -18,5 +18,6 @@ export type PlayerSession = {
     signedContract: boolean;
     nextRoomType: string;
     tvaan: boolean;
+    tvOff: boolean;
     previousRoom: string;
 };
