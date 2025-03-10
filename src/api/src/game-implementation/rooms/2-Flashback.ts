@@ -13,7 +13,7 @@ import { gameService } from "../../global";
 import { PlayerSession } from "../types";
 import { SignAction } from "../actions/signContract";
 import { Simple, SimpleAction } from "../../game-base/actions/SimpleAction";
-import { kamer5 } from "./Kamer5";
+import { WoordPuzzelRoom } from "./woordpuzzelRoom";
 
 export class FlashbackRoom2 extends Room implements Simple {
     public static readonly Alias: string = "Flashback_2";
@@ -50,14 +50,14 @@ export class FlashbackRoom2 extends Room implements Simple {
             actions.push(new PickUpAction());
         }
         if (playerSession.signedContract) {
-            actions.push(new SimpleAction("Flashback_2", "next room (werkt)"));
+            actions.push(new SimpleAction("Flashback_2", "next room"));
         }
         return actions;
     }
 
     public simple(alias: string): ActionResult | undefined {
         if (alias === "Flashback_2") {
-            const room: Room = new kamer5();
+            const room: Room = new WoordPuzzelRoom();
 
             gameService.getPlayerSession().currentRoom = room.alias;
 
