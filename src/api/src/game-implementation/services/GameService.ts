@@ -18,6 +18,7 @@ import { RenCharacter } from "../characters/RenCharacter";
 import { TVItem } from "../items/TvItem";
 import { RemoteItem } from "../items/RemoteItem";
 import { WoordPuzzelRoom } from "../rooms/woordpuzzelRoom";
+import { Muur } from "../items/muur";
 /**
  * Implementation of the game service used to operate the game engine
  */
@@ -41,6 +42,7 @@ export class GameService extends BaseGameService<PlayerSession> {
         this.registerGameObject(PenItem);
         this.registerGameObject(TVItem);
         this.registerGameObject(RemoteItem);
+        this.registerGameObject(Muur);
 
         // Characters
         this.registerGameObject(MysteriousMan);

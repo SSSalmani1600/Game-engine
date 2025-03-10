@@ -5,6 +5,7 @@ import { ExamineAction } from "../../game-base/actions/ExamineAction";
 import { TalkAction } from "../../game-base/actions/TalkAction";
 import { GameObject } from "../../game-base/gameObjects/GameObject";
 import { Room } from "../../game-base/gameObjects/Room";
+import { Muur } from "../items/muur";
 
 export class WoordPuzzelRoom extends Room {
     public static readonly Alias: string = "WoordPuzzel";
@@ -22,7 +23,7 @@ export class WoordPuzzelRoom extends Room {
     }
 
     public objects(): GameObject[] {
-        return [];
+        return [new Muur()];
     }
 
     public examine(): ActionResult | undefined {
