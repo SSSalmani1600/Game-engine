@@ -5,6 +5,7 @@ import { ExamineAction } from "../../game-base/actions/ExamineAction";
 import { TalkAction } from "../../game-base/actions/TalkAction";
 import { GameObject } from "../../game-base/gameObjects/GameObject";
 import { Room } from "../../game-base/gameObjects/Room";
+import { PickUpAction } from "../actions/pickUp";
 import { Muur } from "../items/muur";
 
 export class WoordPuzzelRoom extends Room {
@@ -33,7 +34,7 @@ export class WoordPuzzelRoom extends Room {
     }
 
     public actions(): Action[] {
-        const actions: Action[] = [new ExamineAction(), new TalkAction()];
+        const actions: Action[] = [new ExamineAction(), new TalkAction(), new PickUpAction()];
         return actions;
     }
 }

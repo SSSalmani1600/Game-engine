@@ -15,6 +15,6 @@ export class Muur extends Item implements Examine {
     }
 
     public examine(): ActionResult | undefined {
-        return new TextActionResult(["Hier komt een hint te staan"]);
+        return new TextActionResult(["Hier komt een hint te staan"]); // De letters lichten zwak op: "Verlies. Verleiding. Vertrouwen."//
     }
 }
