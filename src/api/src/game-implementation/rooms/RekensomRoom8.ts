@@ -4,6 +4,7 @@ import { Action } from "../../game-base/actions/Action";
 import { ExamineAction } from "../../game-base/actions/ExamineAction";
 import { GameObject } from "../../game-base/gameObjects/GameObject";
 import { Room } from "../../game-base/gameObjects/Room";
+import { gameService } from "../../global";
 import { BordItem } from "../items/BordItem";
 
 export class RekensomRoom extends Room {
@@ -18,7 +19,12 @@ export class RekensomRoom extends Room {
     }
 
     public images(): string[] {
-        return ["rekensomroom"];
+        let result: string[] = ["rekensomroom"];
+
+        if (gameService.getPlayerSession().knowsAboutBoard) {
+            result = ["rekensom-board"];
+        }
+        return result;
     }
 
     public objects(): GameObject[] {
