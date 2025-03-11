@@ -1,6 +1,10 @@
 import { ActionResult } from "../../game-base/actionResults/ActionResult";
 import { TextActionResult } from "../../game-base/actionResults/TextActionResult";
+import { Action } from "../../game-base/actions/Action";
+import { ExamineAction } from "../../game-base/actions/ExamineAction";
+import { GameObject } from "../../game-base/gameObjects/GameObject";
 import { Room } from "../../game-base/gameObjects/Room";
+import { BordItem } from "../items/BordItem";
 
 export class RekensomRoom extends Room {
     public static readonly Alias: string = "RekensomRoom";
@@ -17,9 +21,22 @@ export class RekensomRoom extends Room {
         return ["rekensomroom"];
     }
 
+    public objects(): GameObject[] {
+        return [new BordItem()];
+    }
+
+    public actions(): Action[] {
+        return [new ExamineAction()];
+    }
+
     public examine(): ActionResult | undefined {
         return new TextActionResult([
-            "Welkom in de rekenkamer!",
+            `
+            Je stapt de kamer binnen en voelt meteen een beklemmende stilte.
+            De muren zijn kaal, op een groot bord in het midden na.
+            Daarop staat een rekensom, in dikke, zwarte cijfers geschreven.
+            Een zwak schijnend licht verlicht de kamer, net genoeg om de som duidelijk te zien.
+            `,
         ]);
     }
 }
