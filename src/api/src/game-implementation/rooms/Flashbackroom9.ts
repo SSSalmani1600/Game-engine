@@ -4,7 +4,6 @@ import { Action } from "../../game-base/actions/Action";
 import { ExamineAction } from "../../game-base/actions/ExamineAction";
 import { GameObject } from "../../game-base/gameObjects/GameObject";
 import { Room } from "../../game-base/gameObjects/Room";
-import { NPC } from "../../game-base/gameObjects/NPC"; // Import the NPC class
 
 export class Flashback9Room extends Room {
     public static readonly Alias: string = "Flashback9";
