@@ -6,13 +6,14 @@ import { TalkAction } from "../../game-base/actions/TalkAction";
 import { GameObject } from "../../game-base/gameObjects/GameObject";
 import { Room } from "../../game-base/gameObjects/Room";
 import { EliasCharacter } from "../characters/EliasCharacter";
+import { simple, SimpleAction } from "../../game-base/actions/SimpleAction";
 
 export class Flashback9Room extends Room {
     public static readonly Alias: string = "Flashback9";
 
     public constructor() {
         super(Flashback9Room.Alias);
-        console.log("Flashback9Room is geregistreerd!"); 
+        console.log("Flashback9Room is geregistreerd!");
     }
 
     public name(): string {
@@ -41,6 +42,7 @@ export class Flashback9Room extends Room {
         return [
             new ExamineAction(),
             new TalkAction(),
+            new SimpleAction("Ga naar de volgende kamer", () => gameService.transitionTo("Kamer10einde"))
         ];
     }
 }
