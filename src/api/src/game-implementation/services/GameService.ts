@@ -3,6 +3,7 @@ import { GameObject } from "../../game-base/gameObjects/GameObject";
 import { StartupRoom } from "../rooms/StartupRoom";
 import { PlayerSession } from "../types";
 import { FlashbackRoom } from "../rooms/FlashbackRoom";
+import { Flashback9Room } from "../rooms/Flashbackroom9";
 
 /**
  * Implementation of the game service used to operate the game engine
@@ -14,9 +15,10 @@ export class GameService extends BaseGameService<PlayerSession> {
     public constructor() {
         super("game");
 
-        // Roomss
+        // Rooms
         this.registerGameObject(StartupRoom);
         this.registerGameObject(FlashbackRoom);
+        this.registerGameObject(Flashback9Room);
     }
 
     /**
