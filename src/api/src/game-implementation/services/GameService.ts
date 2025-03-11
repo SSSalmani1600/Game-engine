@@ -5,6 +5,8 @@ import { PlayerSession } from "../types";
 import { FlashbackRoom } from "../rooms/FlashbackRoom";
 import { RekensomRoom } from "../rooms/RekensomRoom8";
 import { BordItem } from "../items/BordItem";
+import { Flashback7Room } from "../rooms/Flashback7Room";
+import { MysteriousMan } from "../characters/MysteriousMan";
 
 /**
  * Implementation of the game service used to operate the game engine
@@ -23,6 +25,10 @@ export class GameService extends BaseGameService<PlayerSession> {
 
         // Items
         this.registerGameObject(BordItem);
+        this.registerGameObject(Flashback7Room);
+
+        // Characters
+        this.registerGameObject(MysteriousMan);
     }
 
     /**
