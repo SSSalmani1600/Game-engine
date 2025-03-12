@@ -160,7 +160,9 @@ Opdracht: Onderzoek de datastroom in jouw applicatie en gebruik deze inzichten o
 ---
 De Express.js-server biedt mogelijkheden om de infrastructuur veiliger te maken. Onderzoek en beschrijf welke beveiligingen je kunt implementeren.
 
-bron: https://expressjs.com/en/advanced/best-practice-security.html
+- bron: https://expressjs.com/en/advanced/best-practice-security.html
+- video: https://www.youtube.com/watch?v=dZ2CkvxuWIo
+- Video: https://www.youtube.com/watch?v=6NlsWDjIS7w
 ## 1. Gebruik Transport Layer Security (TLS)
 
 ### Wat is TLS?
@@ -383,7 +385,9 @@ In dit hoofdstuk beschrijf je hoe het project live wordt gezet op de HBO-ICT.Clo
 
 Hoewel HTTPS standaard is geactiveerd op de HBO-ICT.Cloud, zijn aanvullende beveiligingen nodig voor de backend en database.
 
-bron: https://expressjs.com/en/advanced/best-practice-security.html
+- bron: https://expressjs.com/en/advanced/best-practice-security.html
+- video: https://www.youtube.com/watch?v=dZ2CkvxuWIo
+- Video: https://www.youtube.com/watch?v=6NlsWDjIS7w
 
 ---
 
