@@ -157,16 +157,198 @@ Opdracht: Onderzoek de datastroom in jouw applicatie en gebruik deze inzichten o
 
 **Stap 6: Omschrijf hoe de systemen veilig ingericht kunnen worden**
 
-De Express.js-server biedt mogelijkheden om de infrastructuur veiliger te maken. Onderzoek en beschrijf welke beveiligingen je kunt implementeren, zoals:
+---
+De Express.js-server biedt mogelijkheden om de infrastructuur veiliger te maken. Onderzoek en beschrijf welke beveiligingen je kunt implementeren.
 
--   HTTPS: Je hoeft HTTPS niet zelf te configureren, omdat dit al standaard is geregeld binnen de HBO-ICT.Cloud. Alle communicatie via de cloudomgeving verloopt automatisch versleuteld.Inputvalidatie: Bescherm tegen injectie-aanvallen door gebruikersinput te valideren.
+bron: https://expressjs.com/en/advanced/best-practice-security.html
+## 1. Gebruik Transport Layer Security (TLS)
 
--   Rate limiting: Beperk het aantal requests per gebruiker om misbruik te voorkomen.
+### Wat is TLS?
+Transport Layer Security (TLS) is de opvolger van SSL en zorgt voor versleutelde communicatie tussen client en server. Dit voorkomt dat gevoelige gegevens, zoals wachtwoorden en persoonlijke informatie, onderschept worden door aanvallers.
 
--   CORS: Stel specifieke regels in voor welke domeinen toegang hebben tot de API.
+### Waarom is TLS belangrijk?
+Zelfs als een verzoek via Ajax of een POST-aanroep niet zichtbaar is in de browser, kan het nog steeds kwetsbaar zijn voor man-in-the-middle (MITM) aanvallen en pakket sniffing als het onbeveiligd wordt verzonden.
 
--   Environment variables: Gebruik .env-bestanden om gevoelige gegevens zoals wachtwoorden en API-keys veilig te beheren.
+### Hoe implementeer je TLS?
+- Gebruik een betrouwbare TLS-configuratie met Nginx als reverse proxy.
+- Haal een gratis TLS-certificaat op via Let’s Encrypt.
+- Dwing HTTPS af met Strict-Transport-Security (HSTS) headers via Helmet.js (zie punt 5).
 
+---
+
+## 2. Valideer en filter gebruikersinvoer
+
+### Waarom is dit belangrijk?
+Een van de meest voorkomende oorzaken van beveiligingslekken in webapplicaties is onvoldoende validatie van gebruikersinvoer. Dit kan leiden tot aanvallen zoals:
+- SQL-injectie
+- Cross-Site Scripting (XSS)
+- Command Injection
+
+### Hoe bescherm je je app?
+- Gebruik bibliotheken zoals `express-validator` of `Joi` voor inputvalidatie.
+- Escape gebruikersinvoer bij database-interacties om SQL-injecties te voorkomen.
+- Strip onveilige HTML en JavaScript uit invoervelden om XSS-aanvallen te blokkeren.
+- Sta alleen verwachte invoertypes toe (bijvoorbeeld: e-mailadressen mogen geen speciale tekens bevatten).
+
+---
+
+## 3. Beperk verzoeken met rate limiting
+
+### Wat is rate limiting?
+Rate limiting voorkomt dat kwaadwillenden je server overbelasten met een groot aantal verzoeken, wat kan leiden tot:
+- Brute-force aanvallen (op login-systemen)
+- Denial-of-Service (DoS) aanvallen
+
+### Hoe implementeer je rate limiting?
+Gebruik een middleware zoals `express-rate-limit` om het aantal verzoeken per IP te beperken.
+
+```javascript
+const rateLimit = require("express-rate-limit");
+
+const limiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minuten
+  max: 100, // Max 100 verzoeken per IP per window
+  message: "Te veel verzoeken, probeer het later opnieuw."
+});
+
+app.use(limiter);
+```
+
+---
+
+## 4. Beheer Cross-Origin Resource Sharing (CORS) zorgvuldig
+
+### Wat is CORS?
+CORS bepaalt welke domeinen verzoeken mogen maken naar je server. Als dit niet goed is geconfigureerd, kunnen kwaadwillenden gevoelige gegevens stelen via kwaadaardige websites.
+
+### Hoe implementeer je een veilige CORS-configuratie?
+Gebruik het `cors`-pakket in Express en beperk toegang tot vertrouwde domeinen:
+
+```javascript
+const cors = require("cors");
+
+app.use(cors({
+  origin: "https://vertrouwd-domein.com",
+  methods: ["GET", "POST"],
+  credentials: true
+}));
+```
+
+Gebruik **geen** `origin: "*"` in productie, tenzij je bewust een publieke API bouwt.
+
+---
+
+## 5. Gebruik Helmet voor extra beveiliging
+
+### Wat is Helmet?
+Helmet is een middleware die helpt beschermen tegen veelvoorkomende beveiligingsrisico’s door belangrijke HTTP-headers in te stellen.
+
+### Hoe gebruik je Helmet?
+
+```javascript
+const helmet = require("helmet");
+app.use(helmet());
+```
+
+### Welke beveiligingen biedt Helmet?
+- **Content-Security-Policy** → voorkomt XSS-aanvallen.
+- **Strict-Transport-Security (HSTS)** → dwingt HTTPS af.
+- **X-Frame-Options** → voorkomt Clickjacking.
+- **X-XSS-Protection** → helpt tegen Cross-Site Scripting.
+
+Met Helmet kun je eenvoudig beveiligingsheaders aanpassen of uitschakelen als dat nodig is.
+
+---
+
+## 6. Beheer gevoelige gegevens met omgevingsvariabelen
+
+### Waarom is dit belangrijk?
+Sleutels, wachtwoorden en API-tokens mogen nooit in de codebase staan. Als ze in een publiek toegankelijke repository belanden, kunnen aanvallers ze misbruiken.
+
+### Hoe bescherm je gevoelige gegevens?
+- Gebruik een `.env`-bestand om configuratiegegevens op te slaan.
+- Voeg het bestand toe aan `.gitignore` zodat het niet in versiebeheer belandt.
+
+**Voorbeeld .env-bestand:**
+```plaintext
+DB_USER=mydatabaseuser
+DB_PASS=superveiligwachtwoord
+JWT_SECRET=geheimejwtkey
+```
+
+En laad deze variabelen in je app:
+```javascript
+require('dotenv').config();
+console.log(process.env.DB_USER);
+```
+
+---
+
+## 7. Vermijd kwetsbare versies van Express en dependencies
+
+### Waarom is dit belangrijk?
+Oude en niet-ondersteunde versies van Express en andere pakketten bevatten vaak beveiligingslekken die niet meer worden opgelost.
+
+### Hoe zorg je voor veilige dependencies?
+- Gebruik altijd de nieuwste stabiele versie van Express.
+- Controleer kwetsbaarheden met:
+
+```bash
+npm audit
+```
+
+- Gebruik een tool zoals Snyk om updates te monitoren en automatisch patches toe te passen.
+
+---
+
+## 8. Beperk fingerprinting van je server
+
+### Wat is fingerprinting?
+Fingerprinting is een techniek waarbij aanvallers ontdekken welke software je server gebruikt op basis van headers en foutmeldingen.
+
+### Hoe verminder je fingerprinting?
+- Verwijder de `X-Powered-By` header die verraadt dat je Express gebruikt:
+
+```javascript
+app.disable("x-powered-by");
+```
+
+- Gebruik aangepaste foutmeldingen in plaats van standaard Express-404/500 berichten:
+
+```javascript
+app.use((req, res, next) => {
+  res.status(404).send("Pagina niet gevonden");
+});
+
+app.use((err, req, res, next) => {
+  console.error(err.stack);
+  res.status(500).send("Er is een fout opgetreden");
+});
+```
+
+---
+
+## 9. Gebruik cookies veilig
+
+### Waarom is dit belangrijk?
+Cookies kunnen misbruikt worden bij Cross-Site Request Forgery (CSRF) en session hijacking.
+
+### Hoe zorg je voor veilige cookies?
+- Gebruik veilige sessiebeheer middleware zoals `express-session`.
+- Stel `Secure`, `HttpOnly` en `SameSite` flags in:
+
+```javascript
+app.use(session({
+  secret: 'eensterkewachtwoordzin',
+  resave: false,
+  saveUninitialized: true,
+  cookie: {
+    secure: true, // Alleen via HTTPS
+    httpOnly: true, // Geen toegang via JavaScript
+    sameSite: 'strict' // Geen cross-site requests
+  }
+}));
+```
 # Realiseren
 
 In dit hoofdstuk beschrijf je hoe het project live wordt gezet op de HBO-ICT.Cloud, welke beveiligingsmaatregelen je implementeert, en hoe je omgaat met de inrichting van de database.
@@ -199,13 +381,57 @@ In dit hoofdstuk beschrijf je hoe het project live wordt gezet op de HBO-ICT.Clo
 
 **Stap 8: Omschrijf welke maatregelen je implementeert**
 
-Hoewel HTTPS standaard is geactiveerd op de HBO-ICT.Cloud, zijn aanvullende beveiligingen nodig voor de backend en database, zoals:
+Hoewel HTTPS standaard is geactiveerd op de HBO-ICT.Cloud, zijn aanvullende beveiligingen nodig voor de backend en database.
 
--   CORS: Beperk toegang tot de API vanuit specifieke domeinen om ongeautoriseerde toegang te voorkomen.
+bron: https://expressjs.com/en/advanced/best-practice-security.html
 
--   Rate limiting: Voeg beperkingen toe aan het aantal verzoeken per tijdseenheid om misbruik te voorkomen.
+---
 
--   Environment variables: Gebruik een .env-bestand om gevoelige gegevens zoals databasewachtwoorden en API-sleutels te beheren.
+## 1. **Environment Variables (`.env`)**
+- **Wat**: Gebruik van een `.env`-bestand om gevoelige gegevens zoals databasewachtwoorden en API-sleutels veilig op te slaan.
+- **Implementatie**:
+  ```javascript
+  require('dotenv').config();
+  const express = require('express');
+  const app = express();
+
+  const dbPassword = process.env.DB_PASSWORD; // Gebruik de variabele uit .env
+  const apiKey = process.env.API_KEY;
+  ```
+- **Reden voor HBO-ICT.Cloud**:
+  - **Veiligheid**: Gevoelige gegevens staan niet in de code, waardoor ze niet per ongeluk kunnen worden gelekt.
+  - **Gemak**: Het is makkelijk om verschillende instellingen te gebruiken voor development, testen en productie.
+  - **Goede gewoonte**: Het is een standaard manier om gevoelige informatie te beschermen, wat past bij wat we leren in de HBO-ICT.Cloud.
+
+---
+
+## 2. **Helmet**
+- **Wat**: Helmet is een middel dat helpt bij het instellen van beveiligingsheaders om de app veiliger te maken.
+- **Implementatie**:
+  ```javascript
+  const helmet = require('helmet');
+  const express = require('express');
+  const app = express();
+
+  app.use(helmet());
+  ```
+- **Reden voor HBO-ICT.Cloud**:
+  - **Bescherming tegen aanvallen**: Helpt bij het voorkomen van veelvoorkomende aanvallen zoals cross-site scripting (XSS) en clickjacking.
+  - **Makkelijk te gebruiken**: Het is eenvoudig toe te voegen en vereist weinig instellingen, wat handig is in een onderwijsomgeving.
+  - **Goede praktijk**: Het wordt aanbevolen in de Express.js-documentatie en past bij wat we leren over veilige softwareontwikkeling.
+
+---
+
+### **Waarom deze keuzes voor de HBO-ICT.Cloud?**
+1. **Environment Variables**:
+   - **Veiligheid**: Voorkomt dat gevoelige informatie zoals wachtwoorden in de code terechtkomt.
+   - **Gemak**: Makkelijk te gebruiken en past goed bij wat we leren in de opleiding.
+   - **Flexibiliteit**: Handig voor verschillende omgevingen (development, testen, productie).
+
+2. **Helmet**:
+   - **Bescherming**: Helpt bij het voorkomen van veelvoorkomende aanvallen.
+   - **Eenvoud**: Makkelijk toe te voegen en vereist weinig instellingen.
+   - **Goede praktijk**: Past bij wat we leren over veilige softwareontwikkeling.
 
 ## Database-inrichting
 
