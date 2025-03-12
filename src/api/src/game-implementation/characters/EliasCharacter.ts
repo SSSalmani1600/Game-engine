@@ -29,7 +29,7 @@ export class EliasCharacter extends Character {
 
         if (_choiceId === 3) {
             return new TextActionResult([
-                "Een gids. Of misschien gewoon een schim uit je verleden. Dat hangt van jou af. Soms is het beter om niet alles te weten... Maar de antwoorden liggen hier, als je ze durft te vinden.",
+                "Een gids. Of misschien gewoon een schim uit je verleden. Dat hangt van jou af. Soms is het beter om niet alles te weten... Maar de antwoorden liggen hier, als je ze durft te vinden. Ga naar de laatste kamer en ontdek de waarheid.",
                 "-Elias kijkt je strak aan.-"
             ]);
         }

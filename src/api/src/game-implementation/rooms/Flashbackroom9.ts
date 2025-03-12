@@ -6,7 +6,6 @@ import { TalkAction } from "../../game-base/actions/TalkAction";
 import { GameObject } from "../../game-base/gameObjects/GameObject";
 import { Room } from "../../game-base/gameObjects/Room";
 import { EliasCharacter } from "../characters/EliasCharacter";
-import { Simple, SimpleAction } from "../../game-base/actions/SimpleAction";
 
 export class Flashback9Room extends Room {
     public static readonly Alias: string = "Flashback9";
@@ -42,7 +41,6 @@ export class Flashback9Room extends Room {
         return [
             new ExamineAction(),
             new TalkAction(),
-            new SimpleAction("Volgende kamer", () => gameService.transitionTo("Kamer10einde"))
         ];
     }
 }
