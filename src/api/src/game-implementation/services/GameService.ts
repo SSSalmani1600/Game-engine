@@ -17,6 +17,9 @@ import { nextRoomAction } from "../actions/NextRoomAction";
 import { RenCharacter } from "../characters/RenCharacter";
 import { TVItem } from "../items/TvItem";
 import { RemoteItem } from "../items/RemoteItem";
+import { Flashback9Room } from "../rooms/Flashbackroom9";
+import { EliasCharacter } from "../characters/EliasCharacter";
+import { Kamer10Einde } from "../rooms/Kamer10einde";
 /**
  * Implementation of the game service used to operate the game engine
  */
@@ -33,6 +36,10 @@ export class GameService extends BaseGameService<PlayerSession> {
         this.registerGameObject(FlashbackRoom2);
         this.registerGameObject(kamer5);
         this.registerGameObject(Tvkamer);
+        this.registerGameObject(Flashback9Room);
+        this.registerGameObject(Kamer10Einde);
+
+
 
         // Items
         this.registerGameObject(ContractItem);
@@ -44,6 +51,8 @@ export class GameService extends BaseGameService<PlayerSession> {
         this.registerGameObject(MysteriousMan);
         this.registerGameObject(ShadowmanCharacter);
         this.registerGameObject(RenCharacter);
+        this.registerGameObject(EliasCharacter);
+
 
         // Actions
         this.registerAction(PickUpAction);

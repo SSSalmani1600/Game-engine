@@ -9,6 +9,12 @@ export type PlayerSession = {
     currentRoom: string;
     /** List of game object aliases the player owns */
     inventory: string[];
+    knowsAboutcontract: boolean;
+    contractPicked: boolean;
+    penPicked: boolean;
+    knowsAboutPen: boolean;
+    signedContract: boolean;
+    nextRoomType: string;
     knowsAboutTV: boolean;
     doorOpen: boolean;
     nextRoom: boolean;
