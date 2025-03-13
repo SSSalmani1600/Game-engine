@@ -21,11 +21,10 @@ export class RenCharacter extends Character {
             return new TalkActionResult(
                 this,
                 [
-                    " dat is een flashback kamer",
+                    " Dat is een flashback kamer",
                 ],
                 [
                     new TalkChoice(3, "Wat is er in deze kamer?"),
-                    new TalkChoice(4, "Ik wil weg."),
                 ]
             );
         }
@@ -34,7 +33,7 @@ export class RenCharacter extends Character {
         }
         else if (_choiceId === 1 || _choiceId === 3) {
             gameService.getPlayerSession().knowsAboutTV = true;
-            return new TextActionResult(["flashback van je eige leven kijk naar tv om te zien wat er gebeurt"]);
+            return new TextActionResult(["in deze kamer staat een tv en met deze tv uw kant je leven zien"]);
         }
         else {
             return new TalkActionResult(

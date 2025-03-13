@@ -1,11 +1,12 @@
 import { ActionResult } from "../../game-base/actionResults/ActionResult";
 import { TalkActionResult } from "../../game-base/actionResults/TalkActionResult";
 import { TextActionResult } from "../../game-base/actionResults/TextActionResult";
+import { Examine } from "../../game-base/actions/ExamineAction";
 import { TalkChoice } from "../../game-base/actions/TalkAction";
 import { Character } from "../../game-base/gameObjects/Character";
 import { gameService } from "../../global";
 
-export class ShadowmanCharacter extends Character {
+export class ShadowmanCharacter extends Character implements Examine {
     public static readonly Alias: string = "Shadowman";
 
     public constructor() {
@@ -14,6 +15,10 @@ export class ShadowmanCharacter extends Character {
 
     public name(): string {
         return "Shadowman";
+    }
+
+    public examine(): ActionResult | undefined {
+        return new TextActionResult(["De shadowman staat voor je, het is handig als we snel zijn!!"]);
     }
 
     public talk(_choiceId?: number): ActionResult | undefined {
