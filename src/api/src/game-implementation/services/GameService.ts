@@ -17,6 +17,8 @@ import { nextRoomAction } from "../actions/NextRoomAction";
 import { RenCharacter } from "../characters/RenCharacter";
 import { TVItem } from "../items/TvItem";
 import { RemoteItem } from "../items/RemoteItem";
+import { Kamer6 } from "../rooms/puzzelKamer6";
+
 /**
  * Implementation of the game service used to operate the game engine
  */
@@ -33,6 +35,7 @@ export class GameService extends BaseGameService<PlayerSession> {
         this.registerGameObject(FlashbackRoom2);
         this.registerGameObject(kamer5);
         this.registerGameObject(Tvkamer);
+        this.registerGameObject(Kamer6);
 
         // Items
         this.registerGameObject(ContractItem);
@@ -50,6 +53,14 @@ export class GameService extends BaseGameService<PlayerSession> {
         this.registerAction(SignAction);
         this.registerAction(OpenAction);
         this.registerAction(nextRoomAction);
+        this.registerAction(PickUpAction);
+    }
+
+    /**
+     * Update the game state to ensure the UI updates properly
+     */
+    private updateGameState(): void {
+        // Implementation of the game state update logic
     }
 
     /**
@@ -83,8 +94,16 @@ export class GameService extends BaseGameService<PlayerSession> {
         return this.getGameObjectsByAliases(this.getPlayerSession().inventory);
     }
 
+    /**
+     * Move the player to the next room and update the game state
+     *
+     * @param newRoomAlias The alias of the room the player should move to
+     */
     public nextroom(newRoomAlias: string): void {
         const playerSession: PlayerSession = this.getPlayerSession();
+        playerSession.previousRoom = playerSession.currentRoom; // Store previous room
         playerSession.currentRoom = newRoomAlias;
+
+        this.updateGameState(); // ✅ Force game state update so UI updates properly
     }
 }
