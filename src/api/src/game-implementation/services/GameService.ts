@@ -78,6 +78,8 @@ export class GameService extends BaseGameService<PlayerSession> {
             previousRoom: "",
             tvOff: false,
             penPuzzel: false,
+            viewedWall: false,
+            searchingHint: false,
         };
     }
 
