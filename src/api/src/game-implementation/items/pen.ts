@@ -30,7 +30,7 @@ export class PenItem extends Item implements Examine, PickUp {
 
         // Check of de speler zich in de WoordPuzzelRoom bevindt
         if (playerSession.currentRoom === WoordPuzzelRoom.Alias) {
-            playerSession.penPicked = true;
+            playerSession.penPicked_2 = true;
             playerSession.inventory.push(PenItem.Alias);
             return new TextActionResult(["Je hebt de pen gepakt, je kan nu een woord gaan schrijven."]);
         }
