@@ -9,6 +9,8 @@ import { PickUpAction } from "../actions/pickUp";
 import { Muur } from "../items/muur";
 import { PenItem } from "../items/pen";
 import { WoordBord } from "../characters/woordenbord";
+import { PlayerSession } from "../types";
+import { gameService } from "../../global";
 export class WoordPuzzelRoom extends Room {
     public static readonly Alias: string = "WoordPuzzel";
 
@@ -35,7 +37,14 @@ export class WoordPuzzelRoom extends Room {
     }
 
     public actions(): Action[] {
-        const actions: Action[] = [new ExamineAction(), new TalkAction(), new PickUpAction()];
+        const actions: Action[] = [new ExamineAction()];
+        const playerSession: PlayerSession = gameService.getPlayerSession();
+        if (playerSession.viewedWall) {
+            actions.push(new PickUpAction());
+        }
+        if (playerSession.penPicked) {
+            actions.push(new TalkAction());
+        }
         return actions;
     }
 }
