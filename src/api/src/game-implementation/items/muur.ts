@@ -19,6 +19,8 @@ export class Muur extends Item implements Examine {
     public examine(): ActionResult | undefined {
         const playerSession: PlayerSession = gameService.getPlayerSession();
         playerSession.viewedWall = true;
-        return new TextActionResult(["Hier komt een hint te staan"]); // De letters lichten zwak op: "Verlies. Verleiding. Vertrouwen."//
+        return new TextActionResult([
+            "Je ziet een foto van jezelf, je ziet er heel rijk uit, en hebt een luxueuze omgeving om je heen. Maar de blik in je ogen verraadt iets diepers – de herinneringen aan het <strong>verlies</strong>, de <strong>strijd</strong> en de <strong>verleiding</strong> die je hebt doorstaan om hier te komen.",
+        ]);// Maak de kern woordjes aandere kleur in canva doc //
     }
 }
