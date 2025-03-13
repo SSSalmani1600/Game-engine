@@ -36,18 +36,18 @@ export class FlashbackRoom2 extends Room implements Simple {
 
     public examine(): ActionResult | undefined {
         return new TextActionResult([
-            "Ik herinner me die beslissing nog alsof het gisteren was. De kamer was duister, slechts verlicht door een zwakke bureaulamp. Het tikken van een zakhorloge vulde de ruimte, als een dreigend aftellen. De deur ging langzaam open, en een schaduwachtige gestalte stapte naar binnen. In zijn handen hield hij een gesloten dossier. Hij liep naar de tafel en legde het voor me neer. Met een trage, berekende beweging schoof hij een pen naar mijn kant. 'Het is tijd om een keuze te maken,' sprak hij met een stem die klonk als krassend papier.",
+            "Ik herinner me die beslissing nog goed. De kamer was donker, verlicht door slechts een zwakke bureaulamp. Het tikken van een zakhorloge vulde de stilte. De deur ging open, en een schaduw trad naar binnen. Hij keek me aan en stapte langzaam dichterbij. \"We moeten praten,\" zei hij, zijn stem scherp en vastbesloten.",
         ]);
     }
 
     public actions(): Action[] {
-        const actions: Action[] = [new ExamineAction(), new TalkAction()];
+        const actions: Action[] = [new TalkAction()];
         const playerSession: PlayerSession = gameService.getPlayerSession();
         if (playerSession.penPicked) {
             actions.push(new SignAction());
         }
         if (playerSession.knowsAboutcontract) {
-            actions.push(new PickUpAction());
+            actions.push(new PickUpAction(), new ExamineAction());
         }
         if (playerSession.signedContract) {
             actions.push(new SimpleAction("Flashback_2", "next room"));
