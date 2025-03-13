@@ -17,8 +17,10 @@ import { nextRoomAction } from "../actions/NextRoomAction";
 import { RenCharacter } from "../characters/RenCharacter";
 import { TVItem } from "../items/TvItem";
 import { RemoteItem } from "../items/RemoteItem";
-import { Kamer6 } from "../rooms/puzzelKamer6";
-
+import { WoordPuzzelRoom } from "../rooms/woordpuzzelRoom";
+import { Muur } from "../items/muur";
+import { WoordBord } from "../characters/woordenbord";
+import { Kast } from "../items/kast";
 /**
  * Implementation of the game service used to operate the game engine
  */
@@ -35,13 +37,16 @@ export class GameService extends BaseGameService<PlayerSession> {
         this.registerGameObject(FlashbackRoom2);
         this.registerGameObject(kamer5);
         this.registerGameObject(Tvkamer);
-        this.registerGameObject(Kamer6);
+        this.registerGameObject(WoordPuzzelRoom);
 
         // Items
         this.registerGameObject(ContractItem);
         this.registerGameObject(PenItem);
         this.registerGameObject(TVItem);
         this.registerGameObject(RemoteItem);
+        this.registerGameObject(Muur);
+        this.registerGameObject(WoordBord);
+        this.registerGameObject(Kast);
 
         // Characters
         this.registerGameObject(MysteriousMan);
@@ -82,6 +87,11 @@ export class GameService extends BaseGameService<PlayerSession> {
             nextRoomType: "",
             previousRoom: "",
             tvOff: false,
+            penPuzzel: false,
+            viewedWall: false,
+            searchingHint: false,
+            penPicked_2: false,
+            woordPuzzelklaar: false,
         };
     }
 

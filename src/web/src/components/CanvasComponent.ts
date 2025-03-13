@@ -277,9 +277,22 @@ export class CanvasComponent extends HTMLElement {
         if (currentAction === "sign" && button.name.toLowerCase() === "shadowman") {
             return document.createElement("div");
         }
+        if (currentAction === "sign" && button.name.toLowerCase() === "pen") {
+            return document.createElement("div");
+        }
 
         // Verberg "contract" en "pen" als de actie "talk to" is
-        if (currentAction === "talk to" && ["contract", "pen"].includes(button.name.toLowerCase())) {
+        if (currentAction === "talk to" && ["contract"].includes(button.name.toLowerCase())) {
+            return document.createElement("div");
+        }
+
+        if (currentAction === "go to" && ["pen", "muur"].includes(button.name.toLowerCase())) {
+            return document.createElement("div");
+        }
+        if (currentAction === "pick up" && button.name.toLowerCase() === "bord") {
+            return document.createElement("div");
+        }
+        if (currentAction === "pick up" && button.name.toLowerCase() === "muur") {
             return document.createElement("div");
         }
 
