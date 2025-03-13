@@ -285,11 +285,17 @@ export class CanvasComponent extends HTMLElement {
         if (currentAction === "talk to" && ["contract"].includes(button.name.toLowerCase())) {
             return document.createElement("div");
         }
+        if (currentAction === "talk to" && ["pen"].includes(button.name.toLowerCase())) {
+            return document.createElement("div");
+        }
 
         if (currentAction === "go to" && ["pen", "muur"].includes(button.name.toLowerCase())) {
             return document.createElement("div");
         }
         if (currentAction === "pick up" && button.name.toLowerCase() === "bord") {
+            return document.createElement("div");
+        }
+        if (currentAction === "pick up" && button.name.toLowerCase() === "kast") {
             return document.createElement("div");
         }
         if (currentAction === "pick up" && button.name.toLowerCase() === "muur") {
