@@ -22,6 +22,7 @@ import { Muur } from "../items/muur";
 import { WoordBord } from "../characters/woordenbord";
 import { Kast } from "../items/kast";
 import { Kamer6 } from "../rooms/puzzelKamer6";
+import { Flashback9Room } from "../rooms/Flashbackroom9";
 
 /**
  * Implementation of the game service used to operate the game engine
@@ -41,6 +42,7 @@ export class GameService extends BaseGameService<PlayerSession> {
         this.registerGameObject(Tvkamer);
         this.registerGameObject(WoordPuzzelRoom);
         this.registerGameObject(Kamer6);
+        this.registerGameObject(Flashback9Room);
 
         // Items
         this.registerGameObject(ContractItem);
