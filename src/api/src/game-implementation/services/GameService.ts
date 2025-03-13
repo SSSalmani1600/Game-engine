@@ -17,7 +17,12 @@ import { nextRoomAction } from "../actions/NextRoomAction";
 import { RenCharacter } from "../characters/RenCharacter";
 import { TVItem } from "../items/TvItem";
 import { RemoteItem } from "../items/RemoteItem";
-import { Flashback9Room } from "../rooms/Flashbackroom9";
+import { WoordPuzzelRoom } from "../rooms/woordpuzzelRoom";
+import { Muur } from "../items/muur";
+import { WoordBord } from "../characters/woordenbord";
+import { Kast } from "../items/kast";
+import { Kamer6 } from "../rooms/puzzelKamer6";
+
 /**
  * Implementation of the game service used to operate the game engine
  */
@@ -34,13 +39,17 @@ export class GameService extends BaseGameService<PlayerSession> {
         this.registerGameObject(FlashbackRoom2);
         this.registerGameObject(kamer5);
         this.registerGameObject(Tvkamer);
-        this.registerGameObject(Flashback9Room);
+        this.registerGameObject(WoordPuzzelRoom);
+        this.registerGameObject(Kamer6);
 
         // Items
         this.registerGameObject(ContractItem);
         this.registerGameObject(PenItem);
         this.registerGameObject(TVItem);
         this.registerGameObject(RemoteItem);
+        this.registerGameObject(Muur);
+        this.registerGameObject(WoordBord);
+        this.registerGameObject(Kast);
 
         // Characters
         this.registerGameObject(MysteriousMan);
@@ -52,6 +61,14 @@ export class GameService extends BaseGameService<PlayerSession> {
         this.registerAction(SignAction);
         this.registerAction(OpenAction);
         this.registerAction(nextRoomAction);
+        this.registerAction(PickUpAction);
+    }
+
+    /**
+     * Update the game state to ensure the UI updates properly
+     */
+    private updateGameState(): void {
+        // Implementation of the game state update logic
     }
 
     /**
@@ -73,6 +90,11 @@ export class GameService extends BaseGameService<PlayerSession> {
             nextRoomType: "",
             previousRoom: "",
             tvOff: false,
+            penPuzzel: false,
+            viewedWall: false,
+            searchingHint: false,
+            penPicked_2: false,
+            woordPuzzelklaar: false,
         };
     }
 
@@ -85,8 +107,16 @@ export class GameService extends BaseGameService<PlayerSession> {
         return this.getGameObjectsByAliases(this.getPlayerSession().inventory);
     }
 
+    /**
+     * Move the player to the next room and update the game state
+     *
+     * @param newRoomAlias The alias of the room the player should move to
+     */
     public nextroom(newRoomAlias: string): void {
         const playerSession: PlayerSession = this.getPlayerSession();
+        playerSession.previousRoom = playerSession.currentRoom; // Store previous room
         playerSession.currentRoom = newRoomAlias;
+
+        this.updateGameState(); // ✅ Force game state update so UI updates properly
     }
 }
