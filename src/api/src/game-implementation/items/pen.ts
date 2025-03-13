@@ -20,9 +20,9 @@ export class PenItem extends Item implements Examine, PickUp {
 
     public examine(): ActionResult | undefined {
         if (gameService.getPlayerSession().penPicked) {
-            return new TextActionResult(["pen gepakt!"]);
+            return new TextActionResult(["Je hebt de pen opgepakt, gebruik het om het contract te tekenen"]);
         }
-        return new TextActionResult(["pen niet gepakt"]);
+        return new TextActionResult(["Op je bureau ligt een zwarte pen, glanzend in het zwakke licht van de bureaulamp."]);
     }
 
     public pickUp(): ActionResult | undefined {

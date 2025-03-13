@@ -277,6 +277,9 @@ export class CanvasComponent extends HTMLElement {
         if (currentAction === "sign" && button.name.toLowerCase() === "shadowman") {
             return document.createElement("div");
         }
+        if (currentAction === "sign" && button.name.toLowerCase() === "pen") {
+            return document.createElement("div");
+        }
 
         // Verberg "contract" en "pen" als de actie "talk to" is
         if (currentAction === "talk to" && ["contract"].includes(button.name.toLowerCase())) {
