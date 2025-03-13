@@ -19,19 +19,23 @@ export class WoordBord extends Character implements Examine {
     }
 
     public examine(): ActionResult | undefined {
-        return new TextActionResult(["bord is leeg"]);
+        return new TextActionResult(["bord is leeg, bekijk de muren voor hints"]);
     }
 
     public talk(_choiceId?: number): ActionResult | undefined {
         if (_choiceId === 1) {
-            return new TalkActionResult(
-                this,
-                [
-                    "Je staat voor een puzzel. Kies het juiste woord om door te gaan." +
-                    " \nHint: Dit volgt vaak op foute keuzes en misleiding.",
-                ],
-                [new TalkChoice(3, "Verlies"), new TalkChoice(4, "Eenzaamheid"), new TalkChoice(5, "Verleiding"), new TalkChoice(6, "Keuze")]
-            );
+            const playerSession: PlayerSession = gameService.getPlayerSession();
+            if (playerSession.penPicked_2) {
+                return new TalkActionResult(
+                    this,
+                    [
+                        "Je staat voor een puzzel. Kies het juiste woord om door te gaan." +
+                        " \nHint: Dit volgt vaak op foute keuzes en misleiding.",
+                    ],
+                    [new TalkChoice(3, "Verlies"), new TalkChoice(4, "Eenzaamheid"), new TalkChoice(5, "Verleiding"), new TalkChoice(6, "Keuze")]
+                );
+            }
+            return new TextActionResult(["Je moet eerst de pen pakken!"]);
         }
 
         if (_choiceId === 3) {
@@ -41,7 +45,7 @@ export class WoordBord extends Character implements Examine {
                     "Goed zo! Je hebt het juiste woord gekozen: Verlies." +
                     " \nHint: Dit is de onvermijdelijke afgrond na financiële ondergang.",
                 ],
-                [new TalkChoice(7, "Val"), new TalkChoice(8, "Eenzaamheid"), new TalkChoice(9, "Macht"), new TalkChoice(10, "Keuze")]
+                [new TalkChoice(8, "Eenzaamheid"), new TalkChoice(7, "Val"), new TalkChoice(9, "Macht"), new TalkChoice(10, "Keuze")]
             );
         }
 
@@ -52,7 +56,7 @@ export class WoordBord extends Character implements Examine {
                     "Correct! Je hebt 'Val' gekozen." +
                     " \nHint: Wanneer je alles kwijt bent, komt er soms een kans die te mooi lijkt om waar te zijn.",
                 ],
-                [new TalkChoice(11, "Verleiding"), new TalkChoice(12, "Strijd"), new TalkChoice(13, "Angst"), new TalkChoice(14, "Macht")]
+                [new TalkChoice(12, "Strijd"), new TalkChoice(13, "Angst"), new TalkChoice(14, "Macht"), new TalkChoice(11, "Verleiding")]
             );
         }
 
@@ -63,7 +67,7 @@ export class WoordBord extends Character implements Examine {
                     "Goed gedaan! 'Verleiding' is het juiste antwoord." +
                     " \nHint: Maar niets komt zonder een prijs. Dit is waar je jezelf moet bewijzen.",
                 ],
-                [new TalkChoice(15, "Strijd"), new TalkChoice(16, "Keuze"), new TalkChoice(17, "Eenzaamheid")]
+                [new TalkChoice(16, "Keuze"), new TalkChoice(15, "Strijd"), new TalkChoice(17, "Eenzaamheid")]
             );
         }
 
@@ -79,6 +83,8 @@ export class WoordBord extends Character implements Examine {
         }
 
         if (_choiceId === 18) {
+            const playerSession: PlayerSession = gameService.getPlayerSession();
+            playerSession.woordPuzzelklaar = true;
             return new TextActionResult([
                 "Gefeliciteerd! Je hebt de puzzel opgelost. De reis door verlies, val, verleiding en strijd heeft je tot een keuze gebracht." +
                 " De vraag blijft: was het de juiste?",
