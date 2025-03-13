@@ -21,4 +21,6 @@ export type PlayerSession = {
     tvOff: boolean;
     previousRoom: string;
     penPuzzel: boolean;
+    viewedWall: boolean;
+    searchingHint: boolean;
 };
