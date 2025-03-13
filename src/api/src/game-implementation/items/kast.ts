@@ -15,6 +15,6 @@ export class Kast extends Item implements Examine {
     }
 
     public examine(): ActionResult | undefined {
-        return new TextActionResult(["halo, ik ben een hint"]);
+        return new TextActionResult(["Papiertje met Hint: Het onvermijdelijke gevolg van misleiding en verkeerde keuzes. "]);
     }
 }
