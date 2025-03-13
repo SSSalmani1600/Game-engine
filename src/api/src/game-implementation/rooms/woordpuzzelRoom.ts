@@ -11,7 +11,10 @@ import { PenItem } from "../items/pen";
 import { WoordBord } from "../characters/woordenbord";
 import { PlayerSession } from "../types";
 import { gameService } from "../../global";
-export class WoordPuzzelRoom extends Room {
+import { kamer5 } from "./Kamer5";
+import { Simple, SimpleAction } from "../../game-base/actions/SimpleAction";
+import { Kast } from "../items/kast";
+export class WoordPuzzelRoom extends Room implements Simple {
     public static readonly Alias: string = "WoordPuzzel";
 
     public constructor() {
@@ -27,7 +30,15 @@ export class WoordPuzzelRoom extends Room {
     }
 
     public objects(): GameObject[] {
-        return [new Muur(), new PenItem(), new WoordBord()];
+        const playerSession: PlayerSession = gameService.getPlayerSession();
+        const objects: GameObject[] = [new Muur(), new WoordBord()];
+        if (playerSession.searchingHint) {
+            objects.push(new Kast());
+        }
+        if (playerSession.viewedWall) {
+            objects.push(new PenItem());
+        }
+        return objects;
     }
 
     public examine(): ActionResult | undefined {
@@ -40,11 +51,23 @@ export class WoordPuzzelRoom extends Room {
         const actions: Action[] = [new ExamineAction()];
         const playerSession: PlayerSession = gameService.getPlayerSession();
         if (playerSession.viewedWall) {
-            actions.push(new PickUpAction());
+            actions.push(new PickUpAction(), new TalkAction());
         }
-        if (playerSession.penPicked) {
-            actions.push(new TalkAction());
+        if (playerSession.woordPuzzelklaar) {
+            actions.push(new SimpleAction("WoordPuzzel", "Next Room"));
         }
         return actions;
+    }
+
+    public simple(alias: string): ActionResult | undefined {
+        if (alias === "WoordPuzzel") {
+            const room: Room = new kamer5();
+
+            gameService.getPlayerSession().currentRoom = room.alias;
+
+            return room.examine();
+        }
+
+        return undefined;
     }
 }

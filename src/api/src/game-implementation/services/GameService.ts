@@ -20,6 +20,7 @@ import { RemoteItem } from "../items/RemoteItem";
 import { WoordPuzzelRoom } from "../rooms/woordpuzzelRoom";
 import { Muur } from "../items/muur";
 import { WoordBord } from "../characters/woordenbord";
+import { Kast } from "../items/kast";
 /**
  * Implementation of the game service used to operate the game engine
  */
@@ -45,6 +46,7 @@ export class GameService extends BaseGameService<PlayerSession> {
         this.registerGameObject(RemoteItem);
         this.registerGameObject(Muur);
         this.registerGameObject(WoordBord);
+        this.registerGameObject(Kast);
 
         // Characters
         this.registerGameObject(MysteriousMan);
@@ -80,6 +82,8 @@ export class GameService extends BaseGameService<PlayerSession> {
             penPuzzel: false,
             viewedWall: false,
             searchingHint: false,
+            penPicked_2: false,
+            woordPuzzelklaar: false,
         };
     }
 
