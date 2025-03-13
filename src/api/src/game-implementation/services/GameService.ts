@@ -17,6 +17,7 @@ import { nextRoomAction } from "../actions/NextRoomAction";
 import { RenCharacter } from "../characters/RenCharacter";
 import { TVItem } from "../items/TvItem";
 import { RemoteItem } from "../items/RemoteItem";
+import { Flashback9Room } from "../rooms/Flashbackroom9";
 /**
  * Implementation of the game service used to operate the game engine
  */
@@ -33,6 +34,7 @@ export class GameService extends BaseGameService<PlayerSession> {
         this.registerGameObject(FlashbackRoom2);
         this.registerGameObject(kamer5);
         this.registerGameObject(Tvkamer);
+        this.registerGameObject(Flashback9Room);
 
         // Items
         this.registerGameObject(ContractItem);
