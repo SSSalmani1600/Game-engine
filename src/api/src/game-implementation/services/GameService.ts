@@ -71,6 +71,12 @@ export class GameService extends BaseGameService<PlayerSession> {
             nextRoomType: "",
             previousRoom: "",
             tvOff: false,
+            penPuzzel: false,
+            viewedWall: false,
+            searchingHint: false,
+            penPicked_2: false,
+            woordPuzzelklaar: false,
+
         };
     }
 
