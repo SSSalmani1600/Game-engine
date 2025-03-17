@@ -2,15 +2,17 @@ import { ActionResult } from "../../game-base/actionResults/ActionResult";
 import { TextActionResult } from "../../game-base/actionResults/TextActionResult";
 import { Action } from "../../game-base/actions/Action";
 import { ExamineAction } from "../../game-base/actions/ExamineAction";
+import { TalkAction } from "../../game-base/actions/TalkAction";
 import { GameObject } from "../../game-base/gameObjects/GameObject";
 import { Room } from "../../game-base/gameObjects/Room";
+import { EliasCharacter } from "../characters/EliasCharacter";
 
 export class Flashback9Room extends Room {
     public static readonly Alias: string = "Flashback9";
 
     public constructor() {
         super(Flashback9Room.Alias);
-        console.log("Flashback9Room is geregistreerd!"); 
+        console.log("Flashback9Room is geregistreerd!");
     }
 
     public name(): string {
@@ -18,7 +20,7 @@ export class Flashback9Room extends Room {
     }
 
     public images(): string[] {
-        return ["Flashback9"];
+        return ["achtergrond"];
     }
 
     public examine(): ActionResult | undefined {
@@ -30,12 +32,15 @@ export class Flashback9Room extends Room {
     }
 
     public objects(): GameObject[] {
-        return [];
+        return [
+            new EliasCharacter(),
+        ];
     }
 
     public actions(): Action[] {
         return [
             new ExamineAction(),
+            new TalkAction(),
         ];
     }
 }
