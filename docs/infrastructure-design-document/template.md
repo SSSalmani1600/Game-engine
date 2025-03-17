@@ -159,7 +159,6 @@ Opdracht: Onderzoek de datastroom in jouw applicatie en gebruik deze inzichten o
 - bron: https://expressjs.com/en/advanced/best-practice-security.html
 - video: https://www.youtube.com/watch?v=dZ2CkvxuWIo
 - Video: https://www.youtube.com/watch?v=6NlsWDjIS7w
-Hier is een meer gedetailleerde versie van de vier onderwerpen:
 
 ---
 
