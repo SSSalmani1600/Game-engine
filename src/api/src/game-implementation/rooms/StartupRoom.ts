@@ -4,7 +4,7 @@ import { Action } from "../../game-base/actions/Action";
 import { Simple, SimpleAction } from "../../game-base/actions/SimpleAction";
 import { Room } from "../../game-base/gameObjects/Room";
 import { gameService } from "../../global";
-import { Flashback9Room } from "./Flashbackroom9";
+import { FlashbackRoom2 } from "./2-Flashback";
 
 /**
  * Implemention of the startup room
@@ -26,14 +26,14 @@ export class StartupRoom extends Room implements Simple {
      * @inheritdoc
      */
     public name(): string {
-        return "Example Game";
+        return "The Locked Rooms; The Final Countdown";
     }
 
     /**
      * @inheritdoc
      */
     public images(): string[] {
-        return ["startup"];
+        return ["Title"];
     }
 
     /**
@@ -47,7 +47,7 @@ export class StartupRoom extends Room implements Simple {
      * @inheritdoc
      */
     public examine(): ActionResult | undefined {
-        return new TextActionResult(["This is an example."]);
+        return new TextActionResult(["Je wordt wakker in een onbekende, vervallen kamer. De muren fluisteren geheimen, de klok tikt onverbiddelijk door. Voor je liggen gesloten deuren, elk met een nieuwe uitdaging. Los puzzels op, ontrafel verborgen boodschappen en ontdek waarom je hier bent. Maar wees gewaarschuwd… niet elke keuze leidt naar de uitgang. "]);
     }
 
     /**
@@ -56,7 +56,11 @@ export class StartupRoom extends Room implements Simple {
     public simple(alias: string): ActionResult | undefined {
         if (alias === "start-game") {
             // TODO: Change this to the actual first room of the game
+<<<<<<< HEAD
             const room: Room = new Flashback9Room();
+=======
+            const room: Room = new FlashbackRoom2();
+>>>>>>> 611a7a02d6048d3c1d094a7b8b769a114e09b0d6
 
             // Set the current room to the startup room
             gameService.getPlayerSession().currentRoom = room.alias;

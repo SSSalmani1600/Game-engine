@@ -266,6 +266,42 @@ export class CanvasComponent extends HTMLElement {
      * @returns HTML element of the game object button
      */
     private renderGameObjectButton(button: GameObjectReference): HTMLElement {
+        // Haal de huidige actie op uit de geselecteerde actieknop
+        const currentAction: string | undefined = this._selectedActionButton?.name.toLowerCase(); // Zorgt ervoor dat de actie niet hoofdlettergevoelig is
+
+        // Verberg "shadowman" als de actie "pickup" is
+        if (currentAction === "pick up" && button.name.toLowerCase() === "shadowman") {
+            return document.createElement("div");
+        }
+        // Verberg "shadowman" als de actie "sign" is
+        if (currentAction === "sign" && button.name.toLowerCase() === "shadowman") {
+            return document.createElement("div");
+        }
+        if (currentAction === "sign" && button.name.toLowerCase() === "pen") {
+            return document.createElement("div");
+        }
+
+        // Verberg "contract" en "pen" als de actie "talk to" is
+        if (currentAction === "talk to" && ["contract"].includes(button.name.toLowerCase())) {
+            return document.createElement("div");
+        }
+        if (currentAction === "talk to" && ["pen"].includes(button.name.toLowerCase())) {
+            return document.createElement("div");
+        }
+
+        if (currentAction === "go to" && ["pen", "muur"].includes(button.name.toLowerCase())) {
+            return document.createElement("div");
+        }
+        if (currentAction === "pick up" && button.name.toLowerCase() === "bord") {
+            return document.createElement("div");
+        }
+        if (currentAction === "pick up" && button.name.toLowerCase() === "kast") {
+            return document.createElement("div");
+        }
+        if (currentAction === "pick up" && button.name.toLowerCase() === "muur") {
+            return document.createElement("div");
+        }
+
         const element: HTMLElement = html`
             <a class="button ${this._selectedGameObjectButtons.has(button) ? "active" : ""}">
                 ${button.name}

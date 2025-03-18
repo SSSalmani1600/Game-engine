@@ -155,18 +155,124 @@ Opdracht: Onderzoek de datastroom in jouw applicatie en gebruik deze inzichten o
 
 ## Beveiliging van de infrastructuur
 
-**Stap 6: Omschrijf hoe de systemen veilig ingericht kunnen worden**
+# Stap 6 - Beveiliging van systemen
+- bron: https://expressjs.com/en/advanced/best-practice-security.html
+- bron: https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Website_security
+- video: https://www.youtube.com/watch?v=dZ2CkvxuWIo
+- Video: https://www.youtube.com/watch?v=6NlsWDjIS7w
 
-De Express.js-server biedt mogelijkheden om de infrastructuur veiliger te maken. Onderzoek en beschrijf welke beveiligingen je kunt implementeren, zoals:
+---
 
--   HTTPS: Je hoeft HTTPS niet zelf te configureren, omdat dit al standaard is geregeld binnen de HBO-ICT.Cloud. Alle communicatie via de cloudomgeving verloopt automatisch versleuteld.Inputvalidatie: Bescherm tegen injectie-aanvallen door gebruikersinput te valideren.
+Om systemen veilig in te richten, kunnen de volgende maatregelen worden genomen:  
 
--   Rate limiting: Beperk het aantal requests per gebruiker om misbruik te voorkomen.
+- **HTTPS**: Zorg ervoor dat alle communicatie tussen de server en de gebruiker versleuteld is met HTTPS. Dit voorkomt dat gegevens kunnen worden onderschept of gemanipuleerd tijdens de overdracht.  
 
--   CORS: Stel specifieke regels in voor welke domeinen toegang hebben tot de API.
+- **Inputvalidatie**: Controleer en filter gebruikersinvoer om te voorkomen dat schadelijke gegevens, zoals SQL-injecties en cross-site scripting (XSS), het systeem binnendringen. Dit garandeert dat alleen veilige en verwachte gegevens worden verwerkt.  
 
--   Environment variables: Gebruik .env-bestanden om gevoelige gegevens zoals wachtwoorden en API-keys veilig te beheren.
+- **Rate limiting**: Beperk het aantal verzoeken dat een gebruiker binnen een bepaalde periode kan indienen. Dit helpt overbelasting van de server te voorkomen en beschermt tegen misbruik, zoals brute-force aanvallen en DDoS-aanvallen.  
 
+- **CORS (Cross-Origin Resource Sharing)**: Stel strikte regels in voor welke domeinen toegang krijgen tot de API. Hierdoor wordt ongeautoriseerde toegang vanaf onbekende of schadelijke bronnen voorkomen.  
+
+- **Environment variables**: Sla gevoelige gegevens, zoals wachtwoorden en API-sleutels, op in `.env`-bestanden. Dit voorkomt dat deze informatie in de broncode terechtkomt en maakt het beheer en de beveiliging ervan eenvoudiger.
+- bron: https://expressjs.com/en/advanced/best-practice-security.html
+- video: https://www.youtube.com/watch?v=dZ2CkvxuWIo
+- Video: https://www.youtube.com/watch?v=6NlsWDjIS7w
+
+---
+
+## 1. Gebruik TLS (HTTPS)
+
+Zorg ervoor dat je server alleen via HTTPS communiceert door een TLS-certificaat te installeren. Dit versleutelt de gegevens tussen de client en server en voorkomt onderschepping van gevoelige informatie zoals wachtwoorden en persoonlijke gegevens.
+
+- **Installeer een TLS-certificaat**: Gratis via Let's Encrypt of gekocht via een commerciële leverancier.
+- **Forceer HTTPS**: Gebruik een reverse proxy zoals Nginx of Apache om verkeer van HTTP naar HTTPS om te leiden.
+- **HSTS-header**: Zorg ervoor dat je een HTTP Strict Transport Security (HSTS)-header instelt, zodat browsers altijd via HTTPS verbinden.
+
+Voorbeeld van HSTS-header in Express:
+
+```javascript
+app.use(function (req, res, next) {
+  res.setHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+  next();
+});
+```
+
+---
+
+## 2. Valideer en filter gebruikersinvoer
+
+Voorkom kwaadaardige invoer van gebruikers die kan leiden tot SQL-injecties, XSS en andere kwetsbaarheden. Gebruik bibliotheken zoals `express-validator` om de invoer van gebruikers te valideren en te filteren.
+
+- **SQL-injecties voorkomen**: Gebruik altijd parameterized queries of prepared statements in plaats van direct gebruikersinvoer in je SQL-query’s op te nemen.
+
+### Veilig (Parameterized Query):
+
+```javascript
+const query = 'SELECT * FROM users WHERE username = ? AND password = ?';
+db.query(query, [username, password]);
+```
+
+Voorbeeld van validatie met `express-validator`:
+
+```javascript
+const { body, validationResult } = require('express-validator');
+
+app.post('/login', 
+  body('username').isLength({ min: 3 }).trim().escape(),
+  body('password').isLength({ min: 6 }).trim().escape(),
+  (req, res) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      return res.status(400).json({ errors: errors.array() });
+    }
+    // Verwerk login
+  }
+);
+```
+
+- **XSS-aanvallen voorkomen**: Filter en escape HTML-invoer om ervoor te zorgen dat er geen ongewenste scripts worden uitgevoerd.
+
+---
+
+## 3. Beperk verzoeken met rate limiting
+
+Rate limiting beschermt je server tegen overbelasting door het aantal verzoeken per IP te beperken, wat vooral effectief is tegen brute-force aanvallen.
+
+- **Gebruik `express-rate-limit`**: Beperk het aantal verzoeken per IP binnen een bepaalde tijdsperiode.
+
+Voorbeeld van rate limiting in Express:
+
+```javascript
+const rateLimit = require('express-rate-limit');
+
+const limiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minuten
+  max: 100, // maximum 100 verzoeken per IP per 15 minuten
+  message: 'Te veel verzoeken, probeer het later opnieuw.'
+});
+
+app.use(limiter);
+```
+
+---
+
+## 4. Gebruik Helmet voor extra beveiligingsheaders
+
+Helmet is een middleware die standaard beveiligingsheaders toevoegt, zoals bescherming tegen XSS en clickjacking. Dit helpt bij het voorkomen van veelvoorkomende aanvallen.
+
+- **Bescherm tegen XSS-aanvallen**: Stel bijvoorbeeld een Content Security Policy (CSP) in om externe scripts te beperken.
+- **Bescherm tegen clickjacking**: Voeg de `X-Frame-Options`-header toe om te voorkomen dat je site in een iframe wordt geladen.
+
+Voorbeeld van het gebruik van Helmet:
+
+```javascript
+const helmet = require('helmet');
+app.use(helmet());
+```
+
+Met één regel code voeg je alle aanbevolen beveiligingsheaders toe, maar je kunt ze ook aanpassen naar behoefte.
+
+---
 # Realiseren
 
 In dit hoofdstuk beschrijf je hoe het project live wordt gezet op de HBO-ICT.Cloud, welke beveiligingsmaatregelen je implementeert, en hoe je omgaat met de inrichting van de database.
@@ -197,15 +303,28 @@ In dit hoofdstuk beschrijf je hoe het project live wordt gezet op de HBO-ICT.Clo
 
 ## Beveiligingsmaatregelen
 
-**Stap 8: Omschrijf welke maatregelen je implementeert**
+# Stap 8: Beveiligingsmaatregelen voor de Backend  
 
-Hoewel HTTPS standaard is geactiveerd op de HBO-ICT.Cloud, zijn aanvullende beveiligingen nodig voor de backend en database, zoals:
+Hoewel HTTPS standaard is geactiveerd op de HBO-ICT.Cloud, zijn aanvullende maatregelen nodig om de backend te beveiligen. Dit document beschrijft de geïmplementeerde maatregelen.  
 
--   CORS: Beperk toegang tot de API vanuit specifieke domeinen om ongeautoriseerde toegang te voorkomen.
+### Bronnen  
+- [Express Security Best Practices](https://expressjs.com/en/advanced/best-practice-security.html)  
+- [YouTube: Beveiliging van Webapplicaties](https://www.youtube.com/watch?v=dZ2CkvxuWIo)  
+- [YouTube: OWASP Top 10 en Backend Security](https://www.youtube.com/watch?v=6NlsWDjIS7w)  
 
--   Rate limiting: Voeg beperkingen toe aan het aantal verzoeken per tijdseenheid om misbruik te voorkomen.
+---
 
--   Environment variables: Gebruik een .env-bestand om gevoelige gegevens zoals databasewachtwoorden en API-sleutels te beheren.
+## Geïmplementeerde beveiligingsmaatregelen  
+
+Voor dit project is **geen database** in gebruik. Daarom zijn maatregelen zoals SQL-injectiepreventie niet van toepassing. De volgende beveiligingsmaatregelen zijn wél geïmplementeerd:  
+
+- **CORS-configuratie**: Beperkt API-toegang door alleen verzoeken van specifieke, vertrouwde domeinen te accepteren.  
+
+- **Rate limiting**: Beschermt de server tegen misbruik en overbelasting door het aantal toegestane verzoeken per gebruiker binnen een bepaalde tijd te beperken.  
+
+- **Environment variables**: Voorkomt blootstelling van gevoelige gegevens zoals API-sleutels door deze op te slaan in een `.env`-bestand in plaats van in de broncode.  
+
+Deze maatregelen helpen bij het waarborgen van een veilige en stabiele backend.  
 
 ## Database-inrichting
 
