@@ -155,7 +155,25 @@ Opdracht: Onderzoek de datastroom in jouw applicatie en gebruik deze inzichten o
 
 ## Beveiliging van de infrastructuur
 
-# Stap 6 - Beveiliging van een Express.js-server
+# Stap 6 - Beveiliging van systemen
+- bron: https://expressjs.com/en/advanced/best-practice-security.html
+- bron: https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Website_security
+- video: https://www.youtube.com/watch?v=dZ2CkvxuWIo
+- Video: https://www.youtube.com/watch?v=6NlsWDjIS7w
+
+---
+
+Om systemen veilig in te richten, kunnen de volgende maatregelen worden genomen:  
+
+- **HTTPS**: Zorg ervoor dat alle communicatie tussen de server en de gebruiker versleuteld is met HTTPS. Dit voorkomt dat gegevens kunnen worden onderschept of gemanipuleerd tijdens de overdracht.  
+
+- **Inputvalidatie**: Controleer en filter gebruikersinvoer om te voorkomen dat schadelijke gegevens, zoals SQL-injecties en cross-site scripting (XSS), het systeem binnendringen. Dit garandeert dat alleen veilige en verwachte gegevens worden verwerkt.  
+
+- **Rate limiting**: Beperk het aantal verzoeken dat een gebruiker binnen een bepaalde periode kan indienen. Dit helpt overbelasting van de server te voorkomen en beschermt tegen misbruik, zoals brute-force aanvallen en DDoS-aanvallen.  
+
+- **CORS (Cross-Origin Resource Sharing)**: Stel strikte regels in voor welke domeinen toegang krijgen tot de API. Hierdoor wordt ongeautoriseerde toegang vanaf onbekende of schadelijke bronnen voorkomen.  
+
+- **Environment variables**: Sla gevoelige gegevens, zoals wachtwoorden en API-sleutels, op in `.env`-bestanden. Dit voorkomt dat deze informatie in de broncode terechtkomt en maakt het beheer en de beveiliging ervan eenvoudiger.
 - bron: https://expressjs.com/en/advanced/best-practice-security.html
 - video: https://www.youtube.com/watch?v=dZ2CkvxuWIo
 - Video: https://www.youtube.com/watch?v=6NlsWDjIS7w
@@ -285,61 +303,28 @@ In dit hoofdstuk beschrijf je hoe het project live wordt gezet op de HBO-ICT.Clo
 
 ## Beveiligingsmaatregelen
 
-**Stap 8: Omschrijf welke maatregelen je implementeert**
+# Stap 8: Beveiligingsmaatregelen voor de Backend  
 
-Hoewel HTTPS standaard is geactiveerd op de HBO-ICT.Cloud, zijn aanvullende beveiligingen nodig voor de backend en database.
+Hoewel HTTPS standaard is geactiveerd op de HBO-ICT.Cloud, zijn aanvullende maatregelen nodig om de backend te beveiligen. Dit document beschrijft de geïmplementeerde maatregelen.  
 
-- bron: https://expressjs.com/en/advanced/best-practice-security.html
-- video: https://www.youtube.com/watch?v=dZ2CkvxuWIo
-- Video: https://www.youtube.com/watch?v=6NlsWDjIS7w
-
----
-
-## 1. **Environment Variables (`.env`)**
-- **Wat**: Gebruik van een `.env`-bestand om gevoelige gegevens zoals databasewachtwoorden en API-sleutels veilig op te slaan.
-- **Implementatie**:
-  ```javascript
-  require('dotenv').config();
-  const express = require('express');
-  const app = express();
-
-  const dbPassword = process.env.DB_PASSWORD; // Gebruik de variabele uit .env
-  const apiKey = process.env.API_KEY;
-  ```
-- **Reden voor HBO-ICT.Cloud**:
-  - **Veiligheid**: Gevoelige gegevens staan niet in de code, waardoor ze niet per ongeluk kunnen worden gelekt.
-  - **Gemak**: Het is makkelijk om verschillende instellingen te gebruiken voor development, testen en productie.
-  - **Goede gewoonte**: Het is een standaard manier om gevoelige informatie te beschermen, wat past bij wat we leren in de HBO-ICT.Cloud.
+### Bronnen  
+- [Express Security Best Practices](https://expressjs.com/en/advanced/best-practice-security.html)  
+- [YouTube: Beveiliging van Webapplicaties](https://www.youtube.com/watch?v=dZ2CkvxuWIo)  
+- [YouTube: OWASP Top 10 en Backend Security](https://www.youtube.com/watch?v=6NlsWDjIS7w)  
 
 ---
 
-## 2. **Helmet**
-- **Wat**: Helmet is een middel dat helpt bij het instellen van beveiligingsheaders om de app veiliger te maken.
-- **Implementatie**:
-  ```javascript
-  const helmet = require('helmet');
-  const express = require('express');
-  const app = express();
+## Geïmplementeerde beveiligingsmaatregelen  
 
-  app.use(helmet());
-  ```
-- **Reden voor HBO-ICT.Cloud**:
-  - **Bescherming tegen aanvallen**: Helpt bij het voorkomen van veelvoorkomende aanvallen zoals cross-site scripting (XSS) en clickjacking.
-  - **Makkelijk te gebruiken**: Het is eenvoudig toe te voegen en vereist weinig instellingen, wat handig is in een onderwijsomgeving.
-  - **Goede praktijk**: Het wordt aanbevolen in de Express.js-documentatie en past bij wat we leren over veilige softwareontwikkeling.
+Voor dit project is **geen database** in gebruik. Daarom zijn maatregelen zoals SQL-injectiepreventie niet van toepassing. De volgende beveiligingsmaatregelen zijn wél geïmplementeerd:  
 
----
+- **CORS-configuratie**: Beperkt API-toegang door alleen verzoeken van specifieke, vertrouwde domeinen te accepteren.  
 
-### **Waarom deze keuzes voor de HBO-ICT.Cloud?**
-1. **Environment Variables**:
-   - **Veiligheid**: Voorkomt dat gevoelige informatie zoals wachtwoorden in de code terechtkomt.
-   - **Gemak**: Makkelijk te gebruiken en past goed bij wat we leren in de opleiding.
-   - **Flexibiliteit**: Handig voor verschillende omgevingen (development, testen, productie).
+- **Rate limiting**: Beschermt de server tegen misbruik en overbelasting door het aantal toegestane verzoeken per gebruiker binnen een bepaalde tijd te beperken.  
 
-2. **Helmet**:
-   - **Bescherming**: Helpt bij het voorkomen van veelvoorkomende aanvallen.
-   - **Eenvoud**: Makkelijk toe te voegen en vereist weinig instellingen.
-   - **Goede praktijk**: Past bij wat we leren over veilige softwareontwikkeling.
+- **Environment variables**: Voorkomt blootstelling van gevoelige gegevens zoals API-sleutels door deze op te slaan in een `.env`-bestand in plaats van in de broncode.  
+
+Deze maatregelen helpen bij het waarborgen van een veilige en stabiele backend.  
 
 ## Database-inrichting
 
