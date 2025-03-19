@@ -81,31 +81,27 @@ Bij het ontwerpen van de infrastructuur moet je de vereisten, standaarden, en ri
 
 ### Functionele vereisten
 
--   Minstens 100 gelijktijdige spelers kunnen de game spelen.
-
--   Gebruikers kunnen als de P.O. dit wil voortgang opslaan en hervatten op verschillende apparaten.
-
--   De game is toegankelijk via een webbrowser met een centrale database, of wellicht ook via een app.
+- De game is een singleplayer-ervaring, dus er speelt altijd maar één speler tegelijk.
+- De voortgang van de speler wordt automatisch opgeslagen. Dit gebeurt via de browser session en vereist geen handmatige acties van de speler.
+- De game is alleen speelbaar via een webbrowser.
+- NPC-interacties en puzzels moeten correct functioneren en soepel verlopen zonder bugs.
 
 ### Technische vereisten
 
--   De API ondersteunt veilige communicatie via HTTPS.
-
--   Data wordt centraal opgeslagen in een database.
-
--   Er is een schaalbare infrastructuur om groeiende spelersaantallen aan te kunnen.
+- De game bestaat uit een backend API en een frontend web folder, beide geschreven in TypeScript.
+- De game maakt gebruik van de LucaStars Game Engine.
+- Spelerdata wordt niet centraal opgeslagen, behalve de persoonlijke saves in de browser session.
+- De infrastructuur hoeft niet schaalbaar te zijn voor meerdere gebruikers, aangezien het een singleplayer-game betreft.
+- Er is geen encryptie of andere beveiliging vereist voor gebruikersdata, omdat er geen gevoelige informatie wordt opgeslagen.
 
 ### Standaarden en richtlijnen
 
--   Volg industriepraktijken zoals OWASP-beveiligingsrichtlijnen voor veilige API's.
-
--   Gebruik coding standards voor TypeScript en Node.js, zoals de ESLint-configuratie in de HBO-ICT Knowledgebase.
+- De code volgt de coding standards voor TypeScript en Node.js, zoals de ESLint-configuratie in de HBO-ICT Knowledgebase.
 
 ### Wetten en regelgeving
 
--   Voldoe aan privacywetten zoals de AVG (GDPR) bij het opslaan van gebruikersdata.
-
-Tip: Controleer of alle vereisten testbaar zijn. Testbaarheid helpt je later in het project om succes te meten en eventuele aanpassingen te maken. Raadpleeg de HBO-ICT Knowledgebase voor meer details over standaarden en richtlijnen.
+- De game voldoet aan de privacywetten zoals de AVG (GDPR) bij het opslaan van gebruikersdata.
+- Er zijn geen specifieke leeftijdsbeperkingen of andere juridische vereisten van toepassing op de game.
 
 # Infrastructuur
 
@@ -127,13 +123,13 @@ Teamgegevens
 
 Vul hieronder de specifieke gegevens in die voor jouw team van toepassing zijn:
 
--   Frontend URL: \<URL van team\>
+-   Frontend URL: https://daapuuqiidii17-pb3sea2425.hbo-ict.cloud
 
--   Backend URL: \<URL van API-server\>
+-   Backend URL: https://daapuuqiidii17-pb3sea2425.hbo-ict.cloud/api/
 
--   MySQL-server: \<Serveradres\>
+-   MySQL-server: db.hbo-ict.cloud:3366
 
--   Poorten: Controleer en documenteer welke poorten door je team worden gebruikt voor database- en API-communicatie.
+-   Poorten: 3001 (API), 3000 (WEB), 3366 (MySQL)
 
 ## Communicatie en sequence diagram
 
