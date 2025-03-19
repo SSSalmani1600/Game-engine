@@ -233,34 +233,103 @@ Voor dit project is **geen database** in gebruik. Daarom zijn maatregelen zoals 
 
 ## Database-inrichting
 
-**Stap 9: Omschrijf welke gegevens je opslaat in de database en waarom, met aandacht voor "privacy by design":**
+**Stap 9: Omschrijving van de gegevensopslag**
 
--   Data per tabel:
+**Niet van toepassing:** Op dit moment maakt de game geen gebruik van een database om gegevens op te slaan.
 
-    -   Gegevens: Welke gegevens sla je op? Voeg een ERD toe.
+**Voorbeeld bij gebruik van een database:**
 
-    -   Waarom: Waarom heb je deze gegevens nodig?
+Indien er een database gebruikt zou worden, zou de structuur er als volgt uit kunnen zien:
 
--   Privacy by design:
+### Data per tabel
 
-    -   Minimaliseer opgeslagen data: sla alleen op wat nodig is voor de functionaliteit.
+**1. Gebruikers**  
+- ID (uniek, integer, primary key)  
+- Gebruikersnaam (string, uniek)  
+- E-mailadres (string, uniek)  
+- Wachtwoord (gehasht, string)  
+- Aangemaakte datum (timestamp)  
 
-    -   Gebruik versleuteling (bijv. hashing voor wachtwoorden).
+**Waarom?**  
+Deze gegevens zijn nodig om spelers te identificeren, in te laten loggen en hun voortgang op te slaan. Wachtwoorden worden gehasht opgeslagen voor extra beveiliging.
 
-    -   Zorg dat gevoelige gegevens niet toegankelijk zijn zonder authenticatie.
+**2. Spelvoortgang**  
+- ID (uniek, integer, primary key)  
+- Gebruiker_ID (foreign key naar Gebruikers)  
+- Level (integer)  
+- Score (integer)  
+- Laatste opgeslagen datum (timestamp)  
+
+**Waarom?**  
+Deze gegevens zorgen ervoor dat spelers hun voortgang kunnen bewaren en later verder kunnen spelen.
+
+**3. In-game aankopen**  
+- ID (uniek, integer, primary key)  
+- Gebruiker_ID (foreign key naar Gebruikers)  
+- Productnaam (string)  
+- Bedrag (decimal)  
+- Aankoopdatum (timestamp)  
+
+**Waarom?**  
+Als de game microtransacties heeft, worden deze gegevens opgeslagen om aankopen te beheren en ondersteuning te bieden bij vragen.
+
+
+### Privacy by design
+
+1. **Minimalisatie van gegevens**  
+   - Alleen noodzakelijke gegevens worden opgeslagen. Bijvoorbeeld, wachtwoorden worden niet als platte tekst bewaard, maar gehasht.
+   
+2. **Versleuteling en beveiliging**  
+   - Wachtwoorden worden gehasht met bcrypt of Argon2.
+   - Gevoelige gegevens (zoals e-mails) worden versleuteld.
+   
+3. **Beperkte toegang**  
+   - Alleen geauthenticeerde gebruikers kunnen hun eigen gegevens inzien.
+   - Beheerders hebben alleen toegang tot noodzakelijke gegevens.
+   - SQL-injectiepreventie en rolgebaseerde toegang worden toegepast.
+
 
 ## Implementatieplan
 
-**Stap 10: Stel een implementatieplan op met duidelijke stappen**
+### 1. Backend Configureren
+- **Omgeving opzetten:** Ik installeer en configureer Node.js en TypeScript.
+- **Projectstructuur:** Ik organiseer de backend volgens best practices (bijv. met Express en TypeScript).
+- **API-routes:** Ik definieer en implementeer API-endpoints.
+- **Middleware:** Ik implementeer middleware voor logging, foutafhandeling en beveiliging (bijv. CORS, Helmet).
+- **Testen:** Ik voer unit- en integratietests uit met Jest of Mocha.
 
-1.  Backend configureren
+### 2. Frontend Uploaden
+- **Project opzetten:** Ik gebruik een framework html met TypeScript.
+- **CSS-optimalisatie:** Ik minimaliseer en combineer CSS-bestanden om de laadtijden van de website te versnellen.
+- **Hosting:** Ik upload de bestanden naar een hostingprovider of een CDN (bijv. Vercel, Netlify).
+- **Routing & State Management:** Ik implementeer client-side routing (React Router, Angular Router) en state management (Redux, Zustand, of context API).
+- **Hosting:** Ik zet de bestanden op een lokale server (localhost) voor ontwikkeling en testen.
 
-2.  Frontend uploaden
+### 3. Database-inrichting *(Niet van toepassing, maar een voorbeeld indien nodig)*
+Momenteel gebruik ik geen database in de applicatie. Indien een database nodig zou zijn, zou de inrichting er als volgt uit kunnen zien:
 
-3.  Database-inrichting
+**Voorbeeld database-inrichting:**
 
-4.  Beveiliging implementeren
+- **Gebruikers**  
+  - `id` (integer, primary key, auto-increment)  
+  - `gebruikersnaam` (string, uniek)  
+  - `email` (string, uniek)  
+  - `wachtwoord` (string, gehasht)  
+  
+- **Spelvoortgang**  
+  - `id` (integer, primary key)  
+  - `gebruiker_id` (foreign key naar Gebruikers)  
+  - `level` (integer)  
+  - `score` (integer)  
 
-5.  Controle en afronding
+### 4. Beveiliging Implementeren
+- **Authenticatie & Autorisatie:** Ik implementeer JWT-tokens of OAuth voor gebruikersbeheer.
+- **Input Validatie:** Ik gebruik Zod of Joi om invoervalidatie te implementeren.
+- **HTTPS:** Ik zorg voor SSL/TLS-certificaten voor veilige communicatie.
+- **Gevoelige gegevens:** Ik hash wachtwoorden met bcrypt of Argon2.
 
-Dit hoofdstuk richt zich op een efficiënte en veilige uitrol van de applicatie. Door de stappen systematisch te volgen, zorg je voor een goed functionerende infrastructuur. **Tip:** Raadpleeg de HBO-ICT Knowledgebase voor voorbeelden van configuratie en deployment-methoden.
+### 5. Controle en Afronding
+- **Eindtesten:** Ik voer functionele en performance tests uit.
+- **Logging & Monitoring:** Ik gebruik tools zoals Winston, Datadog of Sentry voor foutopsporing en monitoring.
+- **Deployment:** Ik zet CI/CD pipelines op met GitHub Actions of GitLab CI/CD.
+- **Documentatie:** Ik zorg voor duidelijke technische documentatie voor toekomstige ontwikkelaars.
