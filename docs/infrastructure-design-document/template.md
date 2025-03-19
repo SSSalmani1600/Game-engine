@@ -17,39 +17,49 @@ Om een IT-infrastructuur te ontwerpen, moet je twee belangrijke onderdelen besch
 
 ## Organisatorische Context
 
-**Stap 1: Beschrijf de organisatorische context**
+# Stap 1: Beschrijf de organisatorische context
 
-Voorbeelden van processen in een text-based adventure game:
+## Voorbeelden van processen in een text-based adventure game:
 
-**Voorbeelden van contextonderdelen in dit project:**
+### Voorbeelden van contextonderdelen in dit project:
 
-1.  Opdracht en opdrachtgever
+1. **Opdracht en opdrachtgever**:
+   - De game wordt ontwikkeld als **Proof of Concept** voor **Game Studio Luca Stars**. Dit betekent dat we een werkend prototype maken om te testen of het idee haalbaar is en of het aantrekkelijk is voor spelers.
+   - **Stakeholders**, zoals de **Product Owner (P.O.)** en **CTO**, bepalen de inhoudelijke en technische eisen van de game. Zij zorgen ervoor dat het project de juiste richting opgaat en voldoen aan de technische normen.
 
-    -   De game wordt ontwikkeld als Proof of Concept voor Game Studio Luca Stars.
+2. **Gebruikers en hun rollen**:
+   - **Spelers** gebruiken de game, slaan voortgang op en hervatten het spel. De spelers zijn de eindgebruikers en de belangrijkste doelgroep van de game.
+   - **Ontwikkelteam** werkt aan de gamefunctionaliteit, backend (serverkant van de game) en database (waar alle gegevens van de speler en voortgang worden opgeslagen).
+   - **Docenten & begeleiders** begeleiden het ontwikkelproces en beoordelen het eindproduct om ervoor te zorgen dat het voldoet aan de academische en technische eisen.
 
-    -   Stakeholders zoals de Product Owner (P.O.) en CTO bepalen de inhoudelijke en technische eisen.
+## Vragen om de context te beschrijven:
 
-2.  Gebruikers en hun rollen
+1. **Wie zijn de gebruikers van de infrastructuur?**
+   - De gebruikers van de infrastructuur zijn de **spelers**, die de game spelen en hun voortgang opslaan, en het **ontwikkelteam**, dat de backend en infrastructuur van de game beheert en ontwikkelt.
 
-    -   Spelers: Gebruiken de game, slaan voortgang op en hervatten het spel.
+2. **Welke acties voeren zij uit? Hoe vaak?**
+   - **Spelers** voeren acties uit zoals het spelen van de game, het oplossen van raadsels en het opslaan van voortgang. Dit gebeurt elke keer als zij de game spelen.
+   - **Ontwikkelteam** voert acties uit zoals het ontwikkelen van gamefunctionaliteit, het testen van de game en het beheren van de database. Dit gebeurt dagelijks.
+   - **Docenten en begeleiders** beoordelen het eindproduct en geven feedback, meestal aan het einde van een ontwikkelperiode of na belangrijke mijlpalen.
 
-    -   Ontwikkelteam: Werkt aan gamefunctionaliteit, backend en database.
+3. **Welke bedrijfsdoelen ondersteunt de infrastructuur?**
+   - De infrastructuur ondersteunt de bedrijfsdoelen van **Game Studio Luca Stars** door de game te ontwikkelen en te testen, de prestaties te optimaliseren en feedback van gebruikers te verzamelen om de game verder te verbeteren.
+   - De infrastructuur ondersteunt ook het **onderwijsdoel** van de opleiding door studenten de mogelijkheid te bieden om praktische ervaring op te doen in gameontwikkeling en infrastructuurbeheer.
 
-    -   Docenten & begeleiders: Begeleiden het ontwikkelproces en beoordelen het eindproduct.
+4. **Welke interacties vinden plaats tussen gebruikers en de infrastructuur?**
+   - **Spelers** hebben interactie met de frontend van de game (de gebruikersinterface), die de gegevens van de speler verwerkt en opslaat in de backend. De backend communiceert met de database om voortgang op te slaan.
+   - **Ontwikkelteam** werkt aan het verbeteren van de backend van de game, test de interacties tussen de frontend en backend, en beheert de database waar de gegevens van de spelers worden opgeslagen.
+   - **Docenten en begeleiders** hebben interactie met de infrastructuur door het beoordelen van de voortgang van het project en het geven van feedback op de implementatie.
 
-Vragen om de context te beschrijven:
+5. **Hoe worden gegevens verwerkt, opgeslagen en beveiligd binnen de infrastructuur?**
+   - **Gegevensverwerking**: De gegevens van de speler, zoals voortgang en raadsels, worden verwerkt via de backend van de game, die de acties van de speler ontvangt en de juiste gegevens naar de database stuurt.
+   - **Gegevensopslag**: De gegevens worden opgeslagen in **JSON-bestanden** voor nu, maar het kan later worden uitgebreid naar een SQL-database. Gegevens zoals de kamer waar de speler zich bevindt en items in hun inventaris worden opgeslagen.
+   - **Beveiliging**: De gegevens van de speler worden beveiligd door HTTPS voor veilige communicatie tussen frontend en backend. Er worden ook **environment variables** gebruikt voor gevoelige gegevens zoals API-sleutels.
 
--   Wie zijn de gebruikers van de infrastructuur?
-
--   Welke acties voeren zij uit? Hoe vaak?
-
--   Welke bedrijfsdoelen ondersteunt de infrastructuur?
-
--   Welke interacties vinden plaats tussen gebruikers en de infrastructuur?
-
--   Hoe worden gegevens verwerkt, opgeslagen en beveiligd binnen de infrastructuur?
-
--   Welke eisen of verwachtingen stellen stakeholders aan de infrastructuur?
+6. **Welke eisen of verwachtingen stellen stakeholders aan de infrastructuur?**
+   - **Game Studio Luca Stars** verwacht een robuuste en schaalbare infrastructuur die in staat is om de voortgang van meerdere spelers tegelijk op te slaan en snel te reageren op gebruikersinteracties.
+   - **Docenten en begeleiders** stellen eisen aan de technische kwaliteit van de code, de documentatie en de werking van de infrastructuur. Ze willen zien dat het project voldoet aan academische normen en dat de game gebruiksvriendelijk en technisch goed opgebouwd is.
+   - **Spelers** verwachten een snelle en betrouwbare game-ervaring zonder onderbrekingen of verlies van voortgang.
 
 ## Technische Context
 
@@ -179,27 +189,63 @@ In dit hoofdstuk beschrijf je hoe het project live wordt gezet op de HBO-ICT.Clo
 
 ## Deployen op de HBO-ICT.Cloud
 
-**Stap 7: Omschrijf hoe je het project uitrolt op de HBO-ICT.Cloud en welke methode je gebruikt:**
+## 7. Handmatig uitrollen op de HBO-ICT.Cloud
 
-1.  CI/CD-pipeline\
-    Als je een CI/CD-pipeline gebruikt:
+### **Stap 1: CI/CD-pipeline**
+1. We zorgen ervoor dat we op de **main** branch zitten in onze lokale repository.
+2. Voer `npm install` uit om alle dependencies up-to-date te maken.
+3. Vervolgens draaien we `npm run build` om de applicatie te bouwen.
+4. Na een succesvolle build wordt er een `dist` map gegenereerd met daarin:
+   - `dist/web/` → voor de frontend
+   - `dist/api/` → voor de backend
 
-    -   Beschrijf hoe de pipeline is opgezet:
+### **Stap 2: Verbinding maken met HBO-ICT.Cloud**
+1. We openen **FileZilla** en maken verbinding met de **HBO-ICT.Cloud** via **SFTP**.
+2. Na verbinding zien we de mappen: `dev` en `live`.
+   - We gebruiken de `live` map voor de productieversie die altijd werkt en die gepresenteerd wordt tijdens de sprint review.
 
-        -   Automatisch bouwen van frontend en backend.
+### **Stap 3: Uploaden van bestanden**
+1. **Frontend**:
+   - We navigeren naar `/live/wwwroot/`.
+   - Vervolgens uploaden we **`index.html` bestand en de `assets` map uit `dist/web/`**.
 
-        -   Deployen naar de HBO-ICT.Cloud.
+2. **Backend**:
+   - We navigeren naar `/live/app/`.
+   - Vervolgens uploaden we **`index.js` en `index.js.map` bestanden uit `dist/api/`**.
 
-    -   Vermeld configuraties, zoals een .gitlab-ci.yml-bestand of andere pipelines.
+### **Stap 4: Herstarten en controleren**
+1. We gaan naar de HBO-ICT.Cloud omgeving en herstarten deze.
+2. Daarna controleren we of de applicatie correct werkt door een test uit te voeren op de live versie.
 
-2.  Handmatige deployment (FTP)\
-    Als je handmatig deployt:
+---
 
-    -   Frontend: Bouw de frontend (bijvoorbeeld met npm run build) en upload de bestanden naar de cloud.
+## Beveiligingsmaatregelen
 
-    -   Backend: Upload de backend-code naar de HBO-ICT.Cloud en configureer deze met de benodigde .env-variabelen.
+| Maatregel           | Omschrijving                                                       |
+|---------------------|---------------------------------------------------------------------|
+| **HTTPS**           | Verzekert dat de communicatie tussen frontend en backend veilig is.|
+| **CORS**            | Beheert welke domeinen toegang hebben tot de server.               |
+| **Environment Variables** | Gebruikt om gevoelige gegevens op te slaan, zoals API-sleutels. |
+| **Rate Limiting**   | Beperkt het aantal aanvragen per gebruiker om overbelasting te voorkomen.|
+| **Authenticatie**   | Voorkomt dat onbevoegden toegang krijgen tot de applicatie.        |
+| **API**             | Beperkt de communicatie tussen frontend en backend.                |
 
-    -   Controleer de verbindingen: Zorg ervoor dat de frontend, backend, en database correct samenwerken.
+---
+
+## Database-inrichting
+
+Het project maakt gebruik van een **JSON-bestand** om gegevens op te slaan, in plaats van een traditionele database. Dit bestand wordt aangemaakt wanneer de speler het spel voor het eerst speelt. Het bevat belangrijke informatie over de voortgang van de speler, zoals de kamer waarin ze zich bevinden en welke items ze hebben verzameld.
+
+### Voorbeeld van opgeslagen data:
+
+| Gegevens       | Reden voor opslaan                                                        |
+|----------------|---------------------------------------------------------------------------|
+| **lastAction** | Gebruikt om de laatste actie van de speler terug te halen bij herstarten. |
+| **currentRoom**| Houdt bij in welke kamer de speler zich bevindt wanneer het spel opnieuw wordt geopend. |
+| **inventory**  | Houdt bij welke items de speler heeft verzameld.                         |
+| **rooms**      | Slaat kamer-specifieke informatie op, zoals de status van puzzels.        |
+
+Deze structuur zorgt ervoor dat de speler zijn voortgang kan opslaan en het spel kan voortzetten zonder verlies van gegevens.
 
 ## Beveiligingsmaatregelen
 
