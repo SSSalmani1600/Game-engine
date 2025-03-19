@@ -152,10 +152,11 @@ Opdracht: Onderzoek de datastroom in jouw applicatie en gebruik deze inzichten o
 ## Beveiliging van de infrastructuur
 
 # Stap 6 - Beveiliging van systemen
-- bron: https://expressjs.com/en/advanced/best-practice-security.html
-- bron: https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Website_security
-- video: https://www.youtube.com/watch?v=dZ2CkvxuWIo
-- Video: https://www.youtube.com/watch?v=6NlsWDjIS7w
+### *Bronnen:* 
+- [1](https://expressjs.com/en/advanced/best-practice-security.html)
+- [2](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Website_security)  
+- [3](https://www.youtube.com/watch?v=dZ2CkvxuWIo)
+- [4](https://www.youtube.com/watch?v=6NlsWDjIS7w)
 
 ---
 
@@ -169,104 +170,7 @@ Om systemen veilig in te richten, kunnen de volgende maatregelen worden genomen:
 
 - **CORS (Cross-Origin Resource Sharing)**: Stel strikte regels in voor welke domeinen toegang krijgen tot de API. Hierdoor wordt ongeautoriseerde toegang vanaf onbekende of schadelijke bronnen voorkomen.  
 
-- **Environment variables**: Sla gevoelige gegevens, zoals wachtwoorden en API-sleutels, op in `.env`-bestanden. Dit voorkomt dat deze informatie in de broncode terechtkomt en maakt het beheer en de beveiliging ervan eenvoudiger.
-- bron: https://expressjs.com/en/advanced/best-practice-security.html
-- video: https://www.youtube.com/watch?v=dZ2CkvxuWIo
-- Video: https://www.youtube.com/watch?v=6NlsWDjIS7w
-
----
-
-## 1. Gebruik TLS (HTTPS)
-
-Zorg ervoor dat je server alleen via HTTPS communiceert door een TLS-certificaat te installeren. Dit versleutelt de gegevens tussen de client en server en voorkomt onderschepping van gevoelige informatie zoals wachtwoorden en persoonlijke gegevens.
-
-- **Installeer een TLS-certificaat**: Gratis via Let's Encrypt of gekocht via een commerciële leverancier.
-- **Forceer HTTPS**: Gebruik een reverse proxy zoals Nginx of Apache om verkeer van HTTP naar HTTPS om te leiden.
-- **HSTS-header**: Zorg ervoor dat je een HTTP Strict Transport Security (HSTS)-header instelt, zodat browsers altijd via HTTPS verbinden.
-
-Voorbeeld van HSTS-header in Express:
-
-```javascript
-app.use(function (req, res, next) {
-  res.setHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
-  next();
-});
-```
-
----
-
-## 2. Valideer en filter gebruikersinvoer
-
-Voorkom kwaadaardige invoer van gebruikers die kan leiden tot SQL-injecties, XSS en andere kwetsbaarheden. Gebruik bibliotheken zoals `express-validator` om de invoer van gebruikers te valideren en te filteren.
-
-- **SQL-injecties voorkomen**: Gebruik altijd parameterized queries of prepared statements in plaats van direct gebruikersinvoer in je SQL-query’s op te nemen.
-
-### Veilig (Parameterized Query):
-
-```javascript
-const query = 'SELECT * FROM users WHERE username = ? AND password = ?';
-db.query(query, [username, password]);
-```
-
-Voorbeeld van validatie met `express-validator`:
-
-```javascript
-const { body, validationResult } = require('express-validator');
-
-app.post('/login', 
-  body('username').isLength({ min: 3 }).trim().escape(),
-  body('password').isLength({ min: 6 }).trim().escape(),
-  (req, res) => {
-    const errors = validationResult(req);
-    if (!errors.isEmpty()) {
-      return res.status(400).json({ errors: errors.array() });
-    }
-    // Verwerk login
-  }
-);
-```
-
-- **XSS-aanvallen voorkomen**: Filter en escape HTML-invoer om ervoor te zorgen dat er geen ongewenste scripts worden uitgevoerd.
-
----
-
-## 3. Beperk verzoeken met rate limiting
-
-Rate limiting beschermt je server tegen overbelasting door het aantal verzoeken per IP te beperken, wat vooral effectief is tegen brute-force aanvallen.
-
-- **Gebruik `express-rate-limit`**: Beperk het aantal verzoeken per IP binnen een bepaalde tijdsperiode.
-
-Voorbeeld van rate limiting in Express:
-
-```javascript
-const rateLimit = require('express-rate-limit');
-
-const limiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minuten
-  max: 100, // maximum 100 verzoeken per IP per 15 minuten
-  message: 'Te veel verzoeken, probeer het later opnieuw.'
-});
-
-app.use(limiter);
-```
-
----
-
-## 4. Gebruik Helmet voor extra beveiligingsheaders
-
-Helmet is een middleware die standaard beveiligingsheaders toevoegt, zoals bescherming tegen XSS en clickjacking. Dit helpt bij het voorkomen van veelvoorkomende aanvallen.
-
-- **Bescherm tegen XSS-aanvallen**: Stel bijvoorbeeld een Content Security Policy (CSP) in om externe scripts te beperken.
-- **Bescherm tegen clickjacking**: Voeg de `X-Frame-Options`-header toe om te voorkomen dat je site in een iframe wordt geladen.
-
-Voorbeeld van het gebruik van Helmet:
-
-```javascript
-const helmet = require('helmet');
-app.use(helmet());
-```
-
-Met één regel code voeg je alle aanbevolen beveiligingsheaders toe, maar je kunt ze ook aanpassen naar behoefte.
+- **Environment variables**: Sla gevoelige gegevens, zoals wachtwoorden en API-sleutels, op in `.env`-bestanden. Dit voorkomt dat deze informatie in de broncode terechtkomt en maakt het beheer en de beveiliging ervan eenvoudiger.  
 
 ---
 # Realiseren
@@ -304,9 +208,9 @@ In dit hoofdstuk beschrijf je hoe het project live wordt gezet op de HBO-ICT.Clo
 Hoewel HTTPS standaard is geactiveerd op de HBO-ICT.Cloud, zijn aanvullende maatregelen nodig om de backend te beveiligen. Dit document beschrijft de geïmplementeerde maatregelen.  
 
 ### Bronnen  
-- [Express Security Best Practices](https://expressjs.com/en/advanced/best-practice-security.html)  
-- [YouTube: Beveiliging van Webapplicaties](https://www.youtube.com/watch?v=dZ2CkvxuWIo)  
-- [YouTube: OWASP Top 10 en Backend Security](https://www.youtube.com/watch?v=6NlsWDjIS7w)  
+- [1](https://expressjs.com/en/advanced/best-practice-security.html)  
+- [2](https://www.youtube.com/watch?v=dZ2CkvxuWIo)  
+- [3](https://www.youtube.com/watch?v=6NlsWDjIS7w)  
 
 ---
 
@@ -320,38 +224,108 @@ Voor dit project is **geen database** in gebruik. Daarom zijn maatregelen zoals 
 
 - **Environment variables**: Voorkomt blootstelling van gevoelige gegevens zoals API-sleutels door deze op te slaan in een `.env`-bestand in plaats van in de broncode.  
 
-Deze maatregelen helpen bij het waarborgen van een veilige en stabiele backend.  
+### Deze maatregelen helpen bij het waarborgen van een veilige en stabiele backend.  
+---
 
 ## Database-inrichting
 
-**Stap 9: Omschrijf welke gegevens je opslaat in de database en waarom, met aandacht voor "privacy by design":**
+**Stap 9: Omschrijving van de gegevensopslag**
 
--   Data per tabel:
+**Niet van toepassing:** Op dit moment maakt de game geen gebruik van een database om gegevens op te slaan.
 
-    -   Gegevens: Welke gegevens sla je op? Voeg een ERD toe.
+**Voorbeeld bij gebruik van een database:**
 
-    -   Waarom: Waarom heb je deze gegevens nodig?
+Indien er een database gebruikt zou worden, zou de structuur er als volgt uit kunnen zien:
 
--   Privacy by design:
+### Data per tabel
 
-    -   Minimaliseer opgeslagen data: sla alleen op wat nodig is voor de functionaliteit.
+**1. Gebruikers**  
+- ID (uniek, integer, primary key)  
+- Gebruikersnaam (string, uniek)  
+- E-mailadres (string, uniek)  
+- Wachtwoord (gehasht, string)  
+- Aangemaakte datum (timestamp)  
 
-    -   Gebruik versleuteling (bijv. hashing voor wachtwoorden).
+**Waarom?**  
+Deze gegevens zijn nodig om spelers te identificeren, in te laten loggen en hun voortgang op te slaan. Wachtwoorden worden gehasht opgeslagen voor extra beveiliging.
 
-    -   Zorg dat gevoelige gegevens niet toegankelijk zijn zonder authenticatie.
+**2. Spelvoortgang**  
+- ID (uniek, integer, primary key)  
+- Gebruiker_ID (foreign key naar Gebruikers)  
+- Level (integer)  
+- Score (integer)  
+- Laatste opgeslagen datum (timestamp)  
+
+**Waarom?**  
+Deze gegevens zorgen ervoor dat spelers hun voortgang kunnen bewaren en later verder kunnen spelen.
+
+**3. In-game aankopen**  
+- ID (uniek, integer, primary key)  
+- Gebruiker_ID (foreign key naar Gebruikers)  
+- Productnaam (string)  
+- Bedrag (decimal)  
+- Aankoopdatum (timestamp)  
+
+**Waarom?**  
+Als de game microtransacties heeft, worden deze gegevens opgeslagen om aankopen te beheren en ondersteuning te bieden bij vragen.
+
+
+### Privacy by design
+
+1. **Minimalisatie van gegevens**  
+   - Alleen noodzakelijke gegevens worden opgeslagen. Bijvoorbeeld, wachtwoorden worden niet als platte tekst bewaard, maar gehasht.
+   
+2. **Versleuteling en beveiliging**  
+   - Wachtwoorden worden gehasht met bcrypt of Argon2.
+   - Gevoelige gegevens (zoals e-mails) worden versleuteld.
+   
+3. **Beperkte toegang**  
+   - Alleen geauthenticeerde gebruikers kunnen hun eigen gegevens inzien.
+   - Beheerders hebben alleen toegang tot noodzakelijke gegevens.
+   - SQL-injectiepreventie en rolgebaseerde toegang worden toegepast.
+
 
 ## Implementatieplan
 
-**Stap 10: Stel een implementatieplan op met duidelijke stappen**
+### 1. Backend Configureren
+- **Omgeving opzetten:** Ik installeer en configureer Node.js en TypeScript.
+- **Projectstructuur:** Ik organiseer de backend volgens best practices (bijv. met Express en TypeScript).
+- **API-routes:** Ik definieer en implementeer API-endpoints.
+- **Middleware:** Ik implementeer middleware voor logging, foutafhandeling en beveiliging (bijv. CORS, Helmet).
+- **Testen:** Ik voer unit- en integratietests uit met Jest of Mocha.
 
-1.  Backend configureren
+### 2. Frontend Uploaden
+- **Project opzetten:** Ik gebruik een framework html met TypeScript.
+- **CSS-optimalisatie:** Ik minimaliseer en combineer CSS-bestanden om de laadtijden van de website te versnellen.
+- **Hosting:** Ik upload de bestanden naar een hostingprovider of een CDN (bijv. Vercel, Netlify).
+- **Routing & State Management:** Ik implementeer client-side routing (React Router, Angular Router) en state management (Redux, Zustand, of context API).
+- **Hosting:** Ik zet de bestanden op een lokale server (localhost) voor ontwikkeling en testen.
 
-2.  Frontend uploaden
+### 3. Database-inrichting *(Niet van toepassing, maar een voorbeeld indien nodig)*
+Momenteel gebruik ik geen database in de applicatie. Indien een database nodig zou zijn, zou de inrichting er als volgt uit kunnen zien:
 
-3.  Database-inrichting
+**Voorbeeld database-inrichting:**
 
-4.  Beveiliging implementeren
+- **Gebruikers**  
+  - `id` (integer, primary key, auto-increment)  
+  - `gebruikersnaam` (string, uniek)  
+  - `email` (string, uniek)  
+  - `wachtwoord` (string, gehasht)  
+  
+- **Spelvoortgang**  
+  - `id` (integer, primary key)  
+  - `gebruiker_id` (foreign key naar Gebruikers)  
+  - `level` (integer)  
+  - `score` (integer)  
 
-5.  Controle en afronding
+### 4. Beveiliging Implementeren
+- **Authenticatie & Autorisatie:** Ik implementeer JWT-tokens of OAuth voor gebruikersbeheer.
+- **Input Validatie:** Ik gebruik Zod of Joi om invoervalidatie te implementeren.
+- **HTTPS:** Ik zorg voor SSL/TLS-certificaten voor veilige communicatie.
+- **Gevoelige gegevens:** Ik hash wachtwoorden met bcrypt of Argon2.
 
-Dit hoofdstuk richt zich op een efficiënte en veilige uitrol van de applicatie. Door de stappen systematisch te volgen, zorg je voor een goed functionerende infrastructuur. **Tip:** Raadpleeg de HBO-ICT Knowledgebase voor voorbeelden van configuratie en deployment-methoden.
+### 5. Controle en Afronding
+- **Eindtesten:** Ik voer functionele en performance tests uit.
+- **Logging & Monitoring:** Ik gebruik tools zoals Winston, Datadog of Sentry voor foutopsporing en monitoring.
+- **Deployment:** Ik zet CI/CD pipelines op met GitHub Actions of GitLab CI/CD.
+- **Documentatie:** Ik zorg voor duidelijke technische documentatie voor toekomstige ontwikkelaars.
