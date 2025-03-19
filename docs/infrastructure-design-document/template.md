@@ -161,28 +161,47 @@ Opdracht: Onderzoek de datastroom in jouw applicatie en gebruik deze inzichten o
 
 ## Beveiliging van de infrastructuur
 
-# Stap 6 - Beveiliging van systemen
+### Stap 6: Beveiliging van systemen
+Om systemen veilig in te richten, kunnen de volgende maatregelen worden genomen:
 ### *Bronnen:* 
 - [1](https://expressjs.com/en/advanced/best-practice-security.html)
 - [2](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Website_security)  
 - [3](https://www.youtube.com/watch?v=dZ2CkvxuWIo)
 - [4](https://www.youtube.com/watch?v=6NlsWDjIS7w)
+- [5](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html)
 
----
+#### HTTPS
+- Alle communicatie tussen de server en de gebruiker wordt versleuteld met HTTPS. Dit voorkomt dat gegevens worden onderschept of gemanipuleerd tijdens de overdracht.
+- **HSTS (HTTP Strict Transport Security)**: Wij **willen** HSTS implementeren om ervoor te zorgen dat browsers altijd HTTPS gebruiken. Dit voorkomt downgrade-aanvallen.
 
-Om systemen veilig in te richten, kunnen de volgende maatregelen worden genomen:  
+#### Inputvalidatie
+- Gebruikersinvoer wordt gecontroleerd en gefilterd om schadelijke gegevens, zoals SQL-injecties en cross-site scripting (XSS), te voorkomen. Dit zorgt ervoor dat alleen veilige en verwachte gegevens worden verwerkt.
 
-- **HTTPS**: Zorg ervoor dat alle communicatie tussen de server en de gebruiker versleuteld is met HTTPS. Dit voorkomt dat gegevens kunnen worden onderschept of gemanipuleerd tijdens de overdracht.  
+#### Rate limiting
+- Het aantal verzoeken dat een gebruiker binnen een bepaalde periode kan indienen, wordt beperkt. Dit helpt overbelasting van de server te voorkomen en beschermt tegen misbruik, zoals brute-force aanvallen en DDoS-aanvallen.
 
-- **Inputvalidatie**: Controleer en filter gebruikersinvoer om te voorkomen dat schadelijke gegevens, zoals SQL-injecties en cross-site scripting (XSS), het systeem binnendringen. Dit garandeert dat alleen veilige en verwachte gegevens worden verwerkt.  
+#### CORS (Cross-Origin Resource Sharing)
+- De CORS-instellingen zijn aangepast om alleen verzoeken van specifieke, vertrouwde domeinen toe te staan.
+- **Betekenis van `access-control-allow-origin: *`**:  
+  De header `access-control-allow-origin: *` staat toe dat verzoeken vanaf **elk domein** worden toegestaan. Dit betekent dat elke website of applicatie toegang heeft tot je API. Hoewel dit handig kan zijn tijdens ontwikkeling, is het **onveilig voor productieomgevingen**, omdat het kwaadwillende websites in staat stelt gevoelige gegevens te benaderen of misbruik te maken van je API.
+- **Onze aanpak**:  
+  Wij willen de CORS-instellingen aanpassen om alleen verzoeken van specifieke, vertrouwde domeinen toe te staan. Dit beperkt de toegang tot je API en verhoogt de beveiliging.
 
-- **Rate limiting**: Beperk het aantal verzoeken dat een gebruiker binnen een bepaalde periode kan indienen. Dit helpt overbelasting van de server te voorkomen en beschermt tegen misbruik, zoals brute-force aanvallen en DDoS-aanvallen.  
+#### Environment variables
+- Gevoelige gegevens, zoals wachtwoorden en API-sleutels, worden opgeslagen in `.env`-bestanden. Dit voorkomt dat deze informatie in de broncode terechtkomt en maakt het beheer en de beveiliging ervan eenvoudiger.
 
-- **CORS (Cross-Origin Resource Sharing)**: Stel strikte regels in voor welke domeinen toegang krijgen tot de API. Hierdoor wordt ongeautoriseerde toegang vanaf onbekende of schadelijke bronnen voorkomen.  
+#### Database en login
+- Momenteel wordt er **geen database** gebruikt in dit project. Daarom zijn maatregelen zoals SQL-injectiepreventie niet van toepassing.
+- Als we in de toekomst een database **willen gebruiken**, zullen we aanvullende beveiligingsmaatregelen implementeren, zoals:
+  - Het hashen van wachtwoorden.
+  - Het gebruik van prepared statements.
 
-- **Environment variables**: Sla gevoelige gegevens, zoals wachtwoorden en API-sleutels, op in `.env`-bestanden. Dit voorkomt dat deze informatie in de broncode terechtkomt en maakt het beheer en de beveiliging ervan eenvoudiger.  
-
----
+#### Onderbouwing met bronnen
+- **HTTPS en HSTS**: Gebaseerd op [Express.js Security Best Practices](https://expressjs.com/en/advanced/best-practice-security.html), die het belang van HTTPS en HSTS benadrukken.
+- **CORS**: Gebaseerd op [MDN Web Docs: CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS), die uitleggen waarom `access-control-allow-origin: *` onveilig is.
+- **Rate limiting**: Gebaseerd op [kinsta: api-rate-limiting](https://kinsta.com/nl/kennisbank/api-rate-limiting/), die het belang van rate limiting voor beveiliging benadrukt.
+- **Inputvalidatie**: Gebaseerd op [OWASP Input Validation](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html), die het belang van inputvalidatie benadrukt.
+- **Environment variables**: Gebaseerd op [12 Factor App: Config](https://12factor.net/config), die het gebruik van omgevingsvariabelen aanbevelen voor het opslaan van gevoelige gegevens.
 # Realiseren
 
 In dit hoofdstuk beschrijf je hoe het project live wordt gezet op de HBO-ICT.Cloud, welke beveiligingsmaatregelen je implementeert, en hoe je omgaat met de inrichting van de database.
@@ -251,7 +270,7 @@ Deze structuur zorgt ervoor dat de speler zijn voortgang kan opslaan en het spel
 
 # Stap 8: Beveiligingsmaatregelen voor de Backend  
 
-Hoewel HTTPS standaard is geactiveerd op de HBO-ICT.Cloud, zijn aanvullende maatregelen nodig om de backend te beveiligen. Dit document beschrijft de geïmplementeerde maatregelen.  
+Hoewel HTTPS standaard is geactiveerd op de HBO-ICT.Cloud, zijn aanvullende maatregelen nodig om de backend te beveiligen. Dit document beschrijft de geplande maatregelen.  
 
 ### Bronnen  
 - [1](https://expressjs.com/en/advanced/best-practice-security.html)  
@@ -260,17 +279,30 @@ Hoewel HTTPS standaard is geactiveerd op de HBO-ICT.Cloud, zijn aanvullende maat
 
 ---
 
-## Geïmplementeerde beveiligingsmaatregelen  
+## Beveiligingsmaatregelen  
 
-Voor dit project is **geen database** in gebruik. Daarom zijn maatregelen zoals SQL-injectiepreventie niet van toepassing. De volgende beveiligingsmaatregelen zijn wél geïmplementeerd:  
+Voor dit project is **geen database** in gebruik. Daarom zijn maatregelen zoals SQL-injectiepreventie niet van toepassing. De volgende beveiligingsmaatregelen **willen we implementeren**:  
 
-- **CORS-configuratie**: Beperkt API-toegang door alleen verzoeken van specifieke, vertrouwde domeinen te accepteren.  
+### **CORS-configuratie**  
+- **Wat we willen doen**:  
+  We willen de CORS-instellingen aanpassen om alleen verzoeken van specifieke, vertrouwde domeinen te accepteren.  
+- **Waarom**:  
+  Standaard staat CORS verzoeken vanaf elk domein toe (`access-control-allow-origin: *`), maar dit is onveilig voor productieomgevingen. Door alleen vertrouwde domeinen toe te staan, kunnen we de toegang tot onze API beperken en ongeautoriseerde toegang vanaf onbekende of schadelijke bronnen voorkomen.  
 
-- **Rate limiting**: Beschermt de server tegen misbruik en overbelasting door het aantal toegestane verzoeken per gebruiker binnen een bepaalde tijd te beperken.  
+### **Rate limiting**  
+- **Wat we willen doen**:  
+  We willen rate limiting toevoegen om het aantal verzoeken dat een gebruiker binnen een bepaalde tijd kan indienen te beperken.  
+- **Waarom**:  
+  Rate limiting beschermt de server tegen misbruik, zoals brute-force aanvallen en DDoS-aanvallen. Het voorkomt ook overbelasting van de server, waardoor de stabiliteit en prestaties van de applicatie worden gewaarborgd.  
 
-- **Environment variables**: Voorkomt blootstelling van gevoelige gegevens zoals API-sleutels door deze op te slaan in een `.env`-bestand in plaats van in de broncode.  
+### **Environment variables**  
+- **Wat we willen doen**:  
+  We willen een `.env`-bestand gebruiken om gevoelige gegevens, zoals API-sleutels en wachtwoorden, veilig op te slaan.  
+- **Waarom**:  
+  Het opslaan van gevoelige gegevens in de broncode is onveilig, omdat deze informatie dan zichtbaar is voor iedereen die toegang heeft tot de code. Door gebruik te maken van een `.env`-bestand, kunnen we blootstelling van deze gegevens voorkomen en het beheer ervan eenvoudiger en veiliger maken.  
 
-### Deze maatregelen helpen bij het waarborgen van een veilige en stabiele backend.  
+---
+Deze maatregelen zullen helpen bij het waarborgen van een veilige en stabiele backend. 
 ---
 
 ## Database-inrichting
