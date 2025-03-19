@@ -228,7 +228,7 @@ Voor dit project is **geen database** in gebruik. Daarom zijn maatregelen zoals 
 
 - **Environment variables**: Voorkomt blootstelling van gevoelige gegevens zoals API-sleutels door deze op te slaan in een `.env`-bestand in plaats van in de broncode.  
 
-###Deze maatregelen helpen bij het waarborgen van een veilige en stabiele backend.  
+### Deze maatregelen helpen bij het waarborgen van een veilige en stabiele backend.  
 ---
 
 ## Database-inrichting
