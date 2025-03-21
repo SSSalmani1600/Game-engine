@@ -91,20 +91,29 @@ Een deployment diagram geeft inzicht in de samenhang van deze componenten.
 - Er zijn geen specifieke leeftijdsbeperkingen of andere juridische vereisten van toepassing op de game.
 
 
-## Infrastructuur
-### Inrichting van de Infrastructuur
-De infrastructuur wordt gehost op de HBO-ICT.Cloud:
-- **Frontend**: Statische webapplicatie.
-- **Backend**: API-server op Express.js.
-- **Database**: MySQL-server.
+## Inrichting van de infrastructuur
 
-#### Teamgegevens
-- **Frontend URL**: <URL van team>
-- **Backend URL**: <URL van API-server>
-- **MySQL-server**: <Serveradres>
-- **Poorten**: <Lijst van gebruikte poorten>
+De infrastructuur voor dit project wordt volledig gehost op de HBO-ICT.Cloud, bestaande uit:
 
-### Communicatie en Sequence Diagram
+1.  Frontend: Een statisch gehoste webapplicatie.
+
+2.  Backend: Een API-server, draaiend op Express.js.
+
+3.  Database: Een MySQL-server, die door het team wordt ingericht.
+
+Teamgegevens
+
+Vul hieronder de specifieke gegevens in die voor jouw team van toepassing zijn:
+
+-   Frontend URL: https://daapuuqiidii17-pb3sea2425.hbo-ict.cloud
+
+-   Backend URL: https://daapuuqiidii17-pb3sea2425.hbo-ict.cloud/api/
+
+-   MySQL-server: db.hbo-ict.cloud:3366
+
+-   Poorten: 3001 (API), 3000 (WEB), 3366 (MySQL)
+
+## Communicatie en Sequence Diagram
 Een sequence diagram beschrijft een fetch-verzoek van frontend naar backend en database, inclusief:
 - Gebruikte protocollen (HTTP, SQL).
 - Inhoud van berichten (HTTP-requests, SQL-queries).
