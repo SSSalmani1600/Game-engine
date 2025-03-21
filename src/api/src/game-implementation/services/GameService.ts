@@ -22,6 +22,7 @@ import { Muur } from "../items/muur";
 import { WoordBord } from "../characters/woordenbord";
 import { Kast } from "../items/kast";
 import { Flashback9Room } from "../rooms/Flashbackroom9";
+import { EliasCharacter } from "../characters/EliasCharacter";
 
 /**
  * Implementation of the game service used to operate the game engine
@@ -55,6 +56,7 @@ export class GameService extends BaseGameService<PlayerSession> {
         this.registerGameObject(MysteriousMan);
         this.registerGameObject(ShadowmanCharacter);
         this.registerGameObject(RenCharacter);
+        this.registerGameObject(EliasCharacter);
 
         // Actions
         this.registerAction(PickUpAction);
