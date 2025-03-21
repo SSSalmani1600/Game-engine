@@ -46,7 +46,7 @@ export class RemoteItem extends Item implements Open, nextRoom {
 
         playerSession.previousRoom = playerSession.currentRoom;
 
-        playerSession.currentRoom = "Flashback7";
+        playerSession.currentRoom = "kamer6";
 
         return new TextActionResult([
             "Je drukt op de rode knop. De tv gaat uit",

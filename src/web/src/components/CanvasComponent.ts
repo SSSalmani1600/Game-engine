@@ -36,10 +36,7 @@ const styles: string = css`
         width: auto;
         height: 100%;
         image-rendering: pixelated;
-    }
-
-    .header img:nth-child(n + 2) {
-        position: absolute;
+        cursor: pointer;
     }
 
     .content {
@@ -47,14 +44,6 @@ const styles: string = css`
         overflow: auto;
         margin-top: 10px;
         padding: 0 10px;
-    }
-
-    .content p {
-        margin: 0 0 10px 0;
-    }
-
-    .content p:last-of-type {
-        margin: 0;
     }
 
     .footer {
@@ -103,53 +92,31 @@ export class CanvasComponent extends HTMLElement {
     private _currentGameState?: DefaultGameState;
     /** Current active action button */
     private _selectedActionButton?: ActionReference;
-    /** Current active game object buttons */
     private _selectedGameObjectButtons: Set<GameObjectReference> = new Set<GameObjectReference>();
 
-    /**
-     * The "constructor" of a Web Component
-     */
     public connectedCallback(): void {
         this.attachShadow({ mode: "open" });
-
         void this.refreshGameState();
     }
 
-    /**
-     * Refresh the current game state
-     */
     private async refreshGameState(): Promise<void> {
         const state: GameState = await this._gameRouteService.getGameState();
-
         this.updateGameState(state);
     }
 
-    /**
-     * Update the canvas to the provided game state
-     *
-     * @param state Game state to update the canvas to
-     */
     private updateGameState(state: GameState): void {
-        // Handle switching pages, if requested.
         if (state.type === "switch-page") {
             this._gameEventService.switchPage(state.page as Page);
-
             return;
         }
 
-        // Reset the component
         this._currentGameState = state;
-
         this._selectedActionButton = undefined;
         this._selectedGameObjectButtons.clear();
 
-        // Refresh the web component
         this.render();
     }
 
-    /**
-     * Render the contents of this page
-     */
     private render(): void {
         if (!this.shadowRoot) {
             return;
@@ -171,35 +138,21 @@ export class CanvasComponent extends HTMLElement {
         }
 
         this.shadowRoot.append(...elements);
+
+        this.attachClickEvent();
     }
 
-    /**
-     * Render the title element
-     *
-     * @returns String with raw HTML for the title element. Can be empty.
-     */
     private renderTitle(): string {
-        const roomName: string | undefined = this._currentGameState?.roomName;
-
-        if (roomName) {
-            return `<div class="title">${roomName}</div>`;
-        }
-
-        return "";
+        return this._currentGameState?.roomName ? `<div class="title">${this._currentGameState.roomName}</div>` : "";
     }
 
-    /**
-     * Render the header element
-     *
-     * @returns String with raw HTML for the header element. Can be empty.
-     */
     private renderHeader(): string {
         const roomImages: string[] | undefined = this._currentGameState?.roomImages;
 
         if (roomImages && roomImages.length > 0) {
             return `
-                <div class="header">
-                    ${roomImages.map(url => `<img src="/assets/img/rooms/${url}.png" />`).join("")}
+                <div class="header" id="room-header">
+                    ${roomImages.map(url => `<img src="/assets/img/rooms/${url}.png" id="room-image" />`).join("")}
                 </div>
             `;
         }
@@ -207,11 +160,6 @@ export class CanvasComponent extends HTMLElement {
         return "";
     }
 
-    /**
-     * Render the content element
-     *
-     * @returns String with raw HTML for the content element
-     */
     private renderContent(): string {
         return `
             <div class="content">
@@ -220,11 +168,6 @@ export class CanvasComponent extends HTMLElement {
         `;
     }
 
-    /**
-     * Render the footer element
-     *
-     * @returns HTML element of the footer
-     */
     private renderFooter(): HTMLElement {
         return html`
             <div class="footer">
@@ -243,11 +186,6 @@ export class CanvasComponent extends HTMLElement {
         `;
     }
 
-    /**
-     * Render an action button for a given action reference
-     *
-     * @returns HTML element of the action button
-     */
     private renderActionButton(button: ActionReference): HTMLElement {
         const element: HTMLElement = html`
             <a class="button ${this._selectedActionButton === button ? "active" : ""}">
@@ -294,67 +232,66 @@ export class CanvasComponent extends HTMLElement {
         return element;
     }
 
-    /**
-     * Handle the click on an action button
-     *
-     * @param button Action button that was clicked
-     */
     private async handleClickAction(button: ActionReference): Promise<void> {
-        // If this actions needs a game object, show the available game objects.
         if (button.needsObject) {
             this._selectedActionButton = button;
             this._selectedGameObjectButtons.clear();
-
             this.render();
-
             return;
         }
 
-        // Otherwise, execute the action and update the game state.
         const state: GameState | undefined = await this._gameRouteService.executeAction(button.alias);
-
-        if (state === undefined) {
-            return;
+        if (state) {
+            this.updateGameState(state);
         }
-
-        this.updateGameState(state);
     }
 
-    /**
-     * Handle the click on a game object button
-     *
-     * @param button Game object button that was clicked
-     */
     private async handleClickGameObject(button: GameObjectReference): Promise<void> {
-        // If no action button was clicked, do not try to handle this click.
         if (!this._selectedActionButton) {
             return;
         }
 
-        // Add the game object to list of selected game objects
         this._selectedGameObjectButtons.add(button);
-
-        // Try to execute the action with all game objects on the list
         const state: GameState | undefined = await this._gameRouteService.executeAction(
             this._selectedActionButton.alias,
             [...this._selectedGameObjectButtons].map(e => e.alias)
         );
 
-        // If 2 more game objects where on the list, clear it.
         if (this._selectedGameObjectButtons.size >= 2) {
             this._selectedActionButton = undefined;
             this._selectedGameObjectButtons.clear();
         }
 
-        // Refresh the web component
         this.render();
 
-        // If no state was returned, exit silently. This can happen when an action needs more than 1 game object.
-        if (state === undefined) {
-            return;
+        if (state) {
+            this.updateGameState(state);
         }
+    }
 
-        // Otherwise, update the game state.
-        this.updateGameState(state);
+    private attachClickEvent(): void {
+        const roomImage: HTMLElement | null = this.shadowRoot!.getElementById("room-image");
+
+        if (!roomImage) return;
+
+        roomImage.addEventListener("click", event => {
+            const rect: DOMRect = roomImage.getBoundingClientRect();
+            const clickX: number = event.clientX - rect.left;
+            const clickY: number = event.clientY - rect.top;
+
+            console.log(`Clicked at: X=${clickX}, Y=${clickY}`);
+
+            const clickableAreas: { x: number; y: number; width: number; height: number; action: string }[] = [
+                { x: 120, y: 180, width: 80, height: 80, action: "je raakt de rood boek" },
+            ];
+
+            for (const area of clickableAreas) {
+                if (clickX >= area.x && clickX <= area.x + area.width &&
+                  clickY >= area.y && clickY <= area.y + area.height) {
+                    alert(`Action: ${area.action}`);
+                    return;
+                }
+            }
+        });
     }
 }
