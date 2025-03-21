@@ -113,3 +113,127 @@ Besproken dat iederen een kamer afmaakt en templates voor de andere afrond
 
 - Waar liepen we tegen aan? 
 Afwezigheid  
+
+# 25-02-2025
+
+**Wat hebben we al gedaan:**
+
+- **Berdj**: 
+  - Werkt aan kamer 3 en 4.
+  - Kamer 3: Voltooide 'next room' en 'open action'.
+  
+- **Bassem**: 
+  - Schets van kamer afgerond.
+  - User stories afgemaakt.
+  - Begin gemaakt aan kamer.
+
+- **Ramazan**: 
+  - Werkt aan de flashback kamer.
+  - Basis gelegd en 'pick up' actie gemaakt.
+  - Minimaal dialoog toegevoegd.
+
+---
+
+**Wat staat er nog op de To-Do:**
+
+- **Berdj**: 
+  - 'Click action' en dialoog toevoegen.
+  - User story afronden.
+
+- **Bassem**: 
+  - Werken aan de flashback en rekensom kamer.
+  - Flashback kamer deze week afmaken.
+
+- **Ramazan**: 
+  - Dialogen afmaken.
+  - Flashback kamer compleet maken.
+
+---
+
+**Deze week:**
+
+- **Iedereen**: 1 kamer afmaken en user stories afronden.
+
+- **Ramazan**: Flashback kamer 1 afmaken.
+- **Berdj**: Flashback kamer 2 afmaken.
+- **Bassem**: Flashback kamer 3 afmaken.
+- **Wail**: Intro maken.
+- **Nabil**: Flashback kamer 4 maken en user stories afronden.
+
+---
+
+**Sprint Planning:**
+
+- Minimaal 8 kamers af hebben voor 8/3.
+- De puzzelkamer moet klaar zijn op 8/3.
+---
+
+# **25-02-2025**  
+**Wat hebben we al gedaan:**
+
+- **Berdj**: Werkt aan kamer 3 en 4, 'next room' en 'open action' in kamer 3 afgerond.  
+- **Bassem**: Schets van kamer en user stories afgerond, begonnen aan kamer.  
+- **Ramazan**: Werkt aan flashback kamer, 'pick up' actie en minimale dialoog toegevoegd.  
+
+**To-Do:**
+- **Berdj**: 'Click action' en dialoog toevoegen, user story afronden.  
+- **Bassem**: Flashback en rekensom kamer afmaken, deze week flashback kamer afronden.  
+- **Ramazan**: Dialogen afmaken en flashback kamer compleet maken.  
+
+---
+
+# **28-02-2025**  
+**Wat hebben we al gedaan:**
+
+- **Berdj**: 'Click action' en dialoog toegevoegd aan kamer 3, user story bijna afgerond.  
+- **Bassem**: Flashback kamer en rekensomkamer begonnen, flashback 3 bijna klaar.  
+- **Ramazan**: Flashback kamer 1 bijna afgerond, dialogen verder ingevuld.  
+
+**To-Do:**
+- **Berdj**: Kamer 4 afmaken, user stories afronden.  
+- **Bassem**: Flashback 3 afmaken, begin met flashback 4.  
+- **Ramazan**: Flashback 1 en dialogen afronden, werken aan flashback 2.  
+
+---
+
+# **03-03-2025**  
+**Wat hebben we al gedaan:**
+
+- **Berdj**: Kamer 4 afgemaakt, user stories afgerond.  
+- **Bassem**: Flashback 3 afgerond, begonnen met flashback 4.  
+- **Ramazan**: Flashback 1 en 2 afgerond, dialogen voltooid.  
+
+**To-Do:**
+- **Berdj**: Begin met flashback 2.  
+- **Bassem**: Flashback 4 afmaken.  
+- **Ramazan**: Flashback 3 en 4 afmaken, kijken naar interacties tussen kamers.  
+
+---
+
+# **06-03-2025**  
+**Wat hebben we al gedaan:**
+
+- **Berdj**: Flashback 2 afgerond, kamer 2 afgewerkt en getest.  
+- **Bassem**: Flashback 4 bijna af, bijna klaar om te testen.  
+- **Ramazan**: Flashback 3 afgerond, interacties tussen kamers getest.  
+
+**To-Do:**
+- **Berdj**: Begin met intro en finish met kamer 2.  
+- **Bassem**: Flashback 4 testen en afronden, begin met flashback 5.  
+- **Ramazan**: Flashback 4 afmaken, user stories afronden.  
+
+---
+
+# **09-03-2025**  
+**Wat hebben we al gedaan:**
+
+- **Berdj**: Intro afgerond, flashback 2 en 3 afgerond.  
+- **Bassem**: Flashback 4 getest en afgerond, start met flashback 5.  
+- **Ramazan**: Flashback 4 afgerond, user stories voltooid.  
+
+**To-Do:**
+- **Berdj**: Flashback 3 verbeteren, eventueel extra interacties toevoegen.  
+- **Bassem**: Flashback 5 afmaken, begin met laatste kamer.  
+- **Ramazan**: Kijk naar eventuele bugs en verbeteringen in kamers 3 en 4.  
+
+---

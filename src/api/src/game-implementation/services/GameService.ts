@@ -2,7 +2,7 @@ import { BaseGameService } from "../../game-base/services/BaseGameService";
 import { GameObject } from "../../game-base/gameObjects/GameObject";
 import { StartupRoom } from "../rooms/StartupRoom";
 import { PlayerSession } from "../types";
-import { Flashback7Room } from "../rooms/Flashback7Room";
+import { Flashback79Room } from "../rooms/Flashback7room9";
 import { kamer5 } from "../rooms/Kamer5";
 import { Tvkamer } from "../rooms/Tvkamer";
 import { MysteriousMan } from "../characters/MysteriousMan";
@@ -21,7 +21,8 @@ import { WoordPuzzelRoom } from "../rooms/woordpuzzelRoom";
 import { Muur } from "../items/muur";
 import { WoordBord } from "../characters/woordenbord";
 import { Kast } from "../items/kast";
-import { Kamer6 } from "../rooms/puzzelKamer6";
+import { Flashback9Room } from "../rooms/Flashbackroom9";
+
 
 /**
  * Implementation of the game service used to operate the game engine
@@ -35,40 +36,7 @@ export class GameService extends BaseGameService<PlayerSession> {
 
         // Rooms
         this.registerGameObject(StartupRoom);
-        this.registerGameObject(Flashback7Room);
-        this.registerGameObject(FlashbackRoom2);
-        this.registerGameObject(kamer5);
-        this.registerGameObject(Tvkamer);
-        this.registerGameObject(WoordPuzzelRoom);
-        this.registerGameObject(Kamer6);
-
-        // Items
-        this.registerGameObject(ContractItem);
-        this.registerGameObject(PenItem);
-        this.registerGameObject(TVItem);
-        this.registerGameObject(RemoteItem);
-        this.registerGameObject(Muur);
-        this.registerGameObject(WoordBord);
-        this.registerGameObject(Kast);
-
-        // Characters
-        this.registerGameObject(MysteriousMan);
-        this.registerGameObject(ShadowmanCharacter);
-        this.registerGameObject(RenCharacter);
-
-        // Actions
-        this.registerAction(PickUpAction);
-        this.registerAction(SignAction);
-        this.registerAction(OpenAction);
-        this.registerAction(nextRoomAction);
-        this.registerAction(PickUpAction);
-    }
-
-    /**
-     * Update the game state to ensure the UI updates properly
-     */
-    private updateGameState(): void {
-        // Implementation of the game state update logic
+        this.registerGameObject(FlashbackRoom);
     }
 
     /**
