@@ -56,11 +56,7 @@ export class StartupRoom extends Room implements Simple {
     public simple(alias: string): ActionResult | undefined {
         if (alias === "start-game") {
             // TODO: Change this to the actual first room of the game
-<<<<<<< HEAD
-            const room: Room = new Flashback9Room();
-=======
             const room: Room = new FlashbackRoom2();
->>>>>>> 611a7a02d6048d3c1d094a7b8b769a114e09b0d6
 
             // Set the current room to the startup room
             gameService.getPlayerSession().currentRoom = room.alias;
