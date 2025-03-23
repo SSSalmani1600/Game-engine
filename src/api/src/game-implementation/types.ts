@@ -25,4 +25,5 @@ export type PlayerSession = {
     searchingHint: boolean;
     penPicked_2: boolean;
     woordPuzzelklaar: boolean;
+    Flashback7Done: boolean;
 };

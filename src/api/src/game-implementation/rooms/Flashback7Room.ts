@@ -8,6 +8,7 @@ import { GameObject } from "../../game-base/gameObjects/GameObject";
 import { Room } from "../../game-base/gameObjects/Room";
 import { gameService } from "../../global";
 import { MysteriousMan } from "../characters/MysteriousMan";
+import { PlayerSession } from "../types";
 import { Flashback9Room } from "./Flashbackroom9";
 export class Flashback7Room extends Room implements Simple {
     public static readonly Alias: string = "Flashback7";
@@ -38,11 +39,17 @@ export class Flashback7Room extends Room implements Simple {
     }
 
     public actions(): Action[] {
-        return [
+        const playerSession: PlayerSession = gameService.getPlayerSession();
+
+        const actions: Action[] = [
             new ExamineAction(),
             new TalkAction(),
-            new SimpleAction("Flashback7Room", "next room"),
         ];
+
+        if (playerSession.Flashback7Done) {
+            actions.push(new SimpleAction("Flashback7Room", "next room"));
+        }
+        return actions;
     }
 
     public simple(alias: string): ActionResult | undefined {

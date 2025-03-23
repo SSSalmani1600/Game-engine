@@ -4,7 +4,7 @@ import { TalkActionResult } from "../../game-base/actionResults/TalkActionResult
 import { TalkChoice } from "../../game-base/actions/TalkAction";
 import { TextActionResult } from "../../game-base/actionResults/TextActionResult";
 import { gameService } from "../../global";
-import { PlayerSession } from "../types";
+// import { PlayerSession } from "../types";
 
 export class MysteriousMan extends Character {
     public static readonly Alias: string = "MysteriousMan";
@@ -16,10 +16,6 @@ export class MysteriousMan extends Character {
     public name(): string {
         return "MysteriousMan";
     }
-
-    // public nextRoom(): ActionResult {
-    //     return this.moveToNextRoom();
-    // }
 
     public talk(choiceId?: number): ActionResult | undefined {
         if (choiceId === 1) {
@@ -106,11 +102,16 @@ export class MysteriousMan extends Character {
         }
 
         if (choiceId === 7) {
-            return this.moveToNextRoom();
+            gameService.getPlayerSession().Flashback7Done = true;
+            return new TextActionResult([
+                "Goed. Maar onthoud, er is altijd een prijs."]);
         }
 
         if (choiceId === 8) {
-            return this.moveToNextRoom();
+            gameService.getPlayerSession().Flashback7Done = true;
+            return new TextActionResult([
+                "Ik ben de enige die je kan helpen. Je hebt geen andere keuze.",
+            ]);
         }
 
         return new TalkActionResult(
@@ -118,19 +119,5 @@ export class MysteriousMan extends Character {
             ["Zware lasten heb je op je schouders hè?"],
             [new TalkChoice(1, "Wie ben je?")]
         );
-    }
-
-    private moveToNextRoom(): ActionResult {
-        const playerSession: PlayerSession = gameService.getPlayerSession();
-
-        playerSession.previousRoom = playerSession.currentRoom;
-
-        playerSession.currentRoom = "Flashback9";
-
-        return new TextActionResult([
-              `De kamer was donker, slechts zwak verlicht door de glans van oude foto’s aan de muur. Mijn ademhaling versnelde toen mijn ogen de gezichten herkenden. Een vrouw. Een kind. Mijn vrouw. Mijn dochter. Een golf van emotie overspoelde me. 
-            Hoe lang was het geleden sinds ik hen voor het laatst had gezien? Sinds ik hen had verloren? Mijn vingers gleden over de vergeelde foto's, en herinneringen stroomden terug, door de barrière in mijn geest heen. 
-            Dit was waarvoor ik alles had gedaan, en toch had ik hen in mijn blinde ambitie weggejaagd. Maar misschien... misschien was het nog niet te laat. Misschien kon ik ontsnappen. Terugkeren naar wat echt belangrijk was.`,
-        ]);
     }
 }
