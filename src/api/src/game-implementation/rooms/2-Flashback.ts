@@ -23,7 +23,7 @@ export class FlashbackRoom2 extends Room implements Simple {
     }
 
     public name(): string {
-        return "FlashBack Lifestory-2";
+        return "Story";
     }
 
     public images(): string[] {
