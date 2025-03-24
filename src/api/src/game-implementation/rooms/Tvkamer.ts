@@ -20,7 +20,7 @@ export class Tvkamer extends Room {
     }
 
     public images(): string[] {
-        return ["tvkamer"];
+        return ["tv"];
     }
 
     public objects(): GameObject[] {

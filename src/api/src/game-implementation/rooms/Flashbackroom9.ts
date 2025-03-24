@@ -20,7 +20,7 @@ export class Flashback9Room extends Room {
     }
 
     public images(): string[] {
-        return ["achtergrond"];
+        return ["Flashback9"];
     }
 
     public examine(): ActionResult | undefined {
