@@ -15,7 +15,7 @@ export class nextRoomAction extends Action {
     }
 
     public name(): string {
-        return "next Room";
+        return "Volgende kamer";
     }
 
     public execute(_alias: string, gameObjects: GameObject[]): ActionResult | undefined {
