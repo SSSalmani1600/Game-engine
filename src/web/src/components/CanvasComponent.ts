@@ -270,35 +270,35 @@ export class CanvasComponent extends HTMLElement {
         const currentAction: string | undefined = this._selectedActionButton?.name.toLowerCase(); // Zorgt ervoor dat de actie niet hoofdlettergevoelig is
 
         // Verberg "shadowman" als de actie "pickup" is
-        if (currentAction === "pick up" && button.name.toLowerCase() === "shadowman") {
+        if (currentAction === "oppakken" && button.name.toLowerCase() === "shadowman") {
             return document.createElement("div");
         }
         // Verberg "shadowman" als de actie "sign" is
-        if (currentAction === "sign" && button.name.toLowerCase() === "shadowman") {
+        if (currentAction === "teken" && button.name.toLowerCase() === "shadowman") {
             return document.createElement("div");
         }
-        if (currentAction === "sign" && button.name.toLowerCase() === "pen") {
+        if (currentAction === "teken" && button.name.toLowerCase() === "pen") {
             return document.createElement("div");
         }
 
         // Verberg "contract" en "pen" als de actie "talk to" is
-        if (currentAction === "talk to" && ["contract"].includes(button.name.toLowerCase())) {
+        if (currentAction === "praat met" && ["contract"].includes(button.name.toLowerCase())) {
             return document.createElement("div");
         }
-        if (currentAction === "talk to" && ["pen"].includes(button.name.toLowerCase())) {
+        if (currentAction === "praat met" && ["pen"].includes(button.name.toLowerCase())) {
             return document.createElement("div");
         }
 
-        if (currentAction === "go to" && ["pen", "muur"].includes(button.name.toLowerCase())) {
+        if (currentAction === "Ga naar" && ["pen", "muur"].includes(button.name.toLowerCase())) {
             return document.createElement("div");
         }
-        if (currentAction === "pick up" && button.name.toLowerCase() === "bord") {
+        if (currentAction === "oppakken" && button.name.toLowerCase() === "bord") {
             return document.createElement("div");
         }
-        if (currentAction === "pick up" && button.name.toLowerCase() === "kast") {
+        if (currentAction === "oppakken" && button.name.toLowerCase() === "kast") {
             return document.createElement("div");
         }
-        if (currentAction === "pick up" && button.name.toLowerCase() === "muur") {
+        if (currentAction === "oppakken" && button.name.toLowerCase() === "muur") {
             return document.createElement("div");
         }
 
