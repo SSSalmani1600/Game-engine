@@ -114,6 +114,8 @@ export class MysteriousMan extends Character {
             ]);
         }
 
+        gameService.getPlayerSession().Flashback7ChangePic = true;
+
         return new TalkActionResult(
             this,
             ["Zware lasten heb je op je schouders hè?"],

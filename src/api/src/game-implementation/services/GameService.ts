@@ -98,6 +98,7 @@ export class GameService extends BaseGameService<PlayerSession> {
             penPicked_2: false,
             woordPuzzelklaar: false,
             Flashback7Done: false,
+            Flashback7ChangePic: false,
         };
     }
 

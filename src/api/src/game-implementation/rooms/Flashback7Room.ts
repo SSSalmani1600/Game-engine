@@ -21,7 +21,13 @@ export class Flashback7Room extends Room implements Simple {
     }
 
     public images(): string[] {
-        return ["Flashback7"];
+        let image: string[] = ["Flashback7"];
+
+        if (gameService.getPlayerSession().Flashback7ChangePic) {
+            image = ["Flashback7-2"];
+        }
+
+        return image;
     }
 
     public examine(): ActionResult | undefined {
