@@ -1,4 +1,4 @@
-# TMC Srint 2 Kamer 7
+# TMC Sprint 2 Kamer 7
 
 ## Think
 
