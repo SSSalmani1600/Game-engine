@@ -14,7 +14,7 @@ export class MysteriousMan extends Character {
     }
 
     public name(): string {
-        return "MysteriousMan";
+        return "Mysterieuze man";
     }
 
     // public nextRoom(): ActionResult {

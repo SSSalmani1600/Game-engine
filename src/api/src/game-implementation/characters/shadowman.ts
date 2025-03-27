@@ -14,7 +14,7 @@ export class ShadowmanCharacter extends Character implements Examine {
     }
 
     public name(): string {
-        return "Shadowman";
+        return "Schaduwman";
     }
 
     public examine(): ActionResult | undefined {
