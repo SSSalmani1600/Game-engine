@@ -50,7 +50,7 @@ export class FlashbackRoom2 extends Room implements Simple {
             actions.push(new PickUpAction(), new ExamineAction());
         }
         if (playerSession.signedContract) {
-            actions.push(new SimpleAction("Flashback_2", "next room"));
+            actions.push(new SimpleAction("Flashback_2", "Volgende kamer"));
         }
         return actions;
     }

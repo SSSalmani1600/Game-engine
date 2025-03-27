@@ -270,11 +270,12 @@ export class CanvasComponent extends HTMLElement {
         const currentAction: string | undefined = this._selectedActionButton?.name.toLowerCase(); // Zorgt ervoor dat de actie niet hoofdlettergevoelig is
 
         // Verberg "shadowman" als de actie "pickup" is
-        if (currentAction === "oppakken" && button.name.toLowerCase() === "shadowman") {
+        if (currentAction === "oppakken" && button.name.toLowerCase() === "schaduwman") {
             return document.createElement("div");
         }
+
         // Verberg "shadowman" als de actie "sign" is
-        if (currentAction === "teken" && button.name.toLowerCase() === "shadowman") {
+        if (currentAction === "teken" && button.name.toLowerCase() === "schaduwman") {
             return document.createElement("div");
         }
         if (currentAction === "teken" && button.name.toLowerCase() === "pen") {
@@ -289,7 +290,7 @@ export class CanvasComponent extends HTMLElement {
             return document.createElement("div");
         }
 
-        if (currentAction === "Ga naar" && ["pen", "muur"].includes(button.name.toLowerCase())) {
+        if (currentAction === "ga naar" && ["pen", "muur"].includes(button.name.toLowerCase())) {
             return document.createElement("div");
         }
         if (currentAction === "oppakken" && button.name.toLowerCase() === "bord") {
