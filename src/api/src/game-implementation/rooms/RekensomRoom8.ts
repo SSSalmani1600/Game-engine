@@ -30,13 +30,15 @@ export class RekensomRoom extends Room {
     }
 
     public objects(): GameObject[] {
-        return [new BordItem(),
+        return [
+            new BordItem(),
             new Rekenbord(),
         ];
     }
 
     public actions(): Action[] {
-        return [new ExamineAction(),
+        return [
+            new ExamineAction(),
             new TalkAction(),
         ];
     }
