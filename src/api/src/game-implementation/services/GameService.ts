@@ -110,6 +110,7 @@ export class GameService extends BaseGameService<PlayerSession> {
             knowsAboutBoard: false,
             Flashback7Done: false,
             Flashback7ChangePic: false,
+            RekensomSolved: false,
         };
     }
 

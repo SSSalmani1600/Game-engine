@@ -28,4 +28,5 @@ export type PlayerSession = {
     knowsAboutBoard: boolean;
     Flashback7Done: boolean;
     Flashback7ChangePic: boolean;
+    RekensomSolved: boolean;
 };

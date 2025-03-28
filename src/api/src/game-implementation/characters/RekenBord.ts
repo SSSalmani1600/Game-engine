@@ -31,6 +31,7 @@ export class Rekenbord extends Character {
         }
 
         if (choiceId === 2) {
+            gameService.getPlayerSession().RekensomSolved = true;
             return new TextActionResult([
                 "Dat klopt! Goed gedaan!",
             ]);
