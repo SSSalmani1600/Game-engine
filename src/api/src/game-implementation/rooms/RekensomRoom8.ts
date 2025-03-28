@@ -10,6 +10,7 @@ import { gameService } from "../../global";
 import { Rekenbord } from "../characters/RekenBord";
 import { BordItem } from "../items/BordItem";
 import { PlayerSession } from "../types";
+import { Flashback9Room } from "./Flashbackroom9";
 
 export class RekensomRoom extends Room {
     public static readonly Alias: string = "RekensomRoom";
@@ -61,5 +62,16 @@ export class RekensomRoom extends Room {
             Een zwak schijnend licht verlicht de kamer, net genoeg om de som duidelijk te zien.
             `,
         ]);
+    }
+
+    public simple(alias: string): ActionResult | undefined {
+        if (alias === "RekensomRoom") {
+            const room: Room = new Flashback9Room();
+
+            gameService.getPlayerSession().currentRoom = room.alias;
+
+            return room.examine();
+        }
+        return undefined;
     }
 }
