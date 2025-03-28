@@ -2,7 +2,7 @@ import { ActionResult } from "../../game-base/actionResults/ActionResult";
 import { TextActionResult } from "../../game-base/actionResults/TextActionResult";
 import { Action } from "../../game-base/actions/Action";
 import { ExamineAction } from "../../game-base/actions/ExamineAction";
-import { SimpleAction } from "../../game-base/actions/SimpleAction";
+import { Simple, SimpleAction } from "../../game-base/actions/SimpleAction";
 import { TalkAction } from "../../game-base/actions/TalkAction";
 import { GameObject } from "../../game-base/gameObjects/GameObject";
 import { Room } from "../../game-base/gameObjects/Room";
@@ -12,7 +12,7 @@ import { BordItem } from "../items/BordItem";
 import { PlayerSession } from "../types";
 import { Flashback9Room } from "./Flashbackroom9";
 
-export class RekensomRoom extends Room {
+export class RekensomRoom extends Room implements Simple {
     public static readonly Alias: string = "RekensomRoom";
 
     public constructor() {
