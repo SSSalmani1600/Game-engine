@@ -2,12 +2,14 @@ import { ActionResult } from "../../game-base/actionResults/ActionResult";
 import { TextActionResult } from "../../game-base/actionResults/TextActionResult";
 import { Action } from "../../game-base/actions/Action";
 import { ExamineAction } from "../../game-base/actions/ExamineAction";
+import { SimpleAction } from "../../game-base/actions/SimpleAction";
 import { TalkAction } from "../../game-base/actions/TalkAction";
 import { GameObject } from "../../game-base/gameObjects/GameObject";
 import { Room } from "../../game-base/gameObjects/Room";
 import { gameService } from "../../global";
 import { Rekenbord } from "../characters/RekenBord";
 import { BordItem } from "../items/BordItem";
+import { PlayerSession } from "../types";
 
 export class RekensomRoom extends Room {
     public static readonly Alias: string = "RekensomRoom";
@@ -37,10 +39,17 @@ export class RekensomRoom extends Room {
     }
 
     public actions(): Action[] {
-        return [
+        const playerSession: PlayerSession = gameService.getPlayerSession();
+
+        const actions: Action[] = [
             new ExamineAction(),
             new TalkAction(),
         ];
+
+        if (playerSession.RekensomSolved) {
+            actions.push(new SimpleAction("RekensomRoom", "next room"));
+        }
+        return actions;
     }
 
     public examine(): ActionResult | undefined {
