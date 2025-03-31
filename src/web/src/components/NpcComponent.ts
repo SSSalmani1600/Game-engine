@@ -25,11 +25,15 @@ export class NpcComponent extends HTMLElement {
                     padding: 10px;
                     font-family: Arial, sans-serif;
                     z-index: 1000;
+                    width: 250px; /* Set a width for the container */
+                }
+                .npc-container {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    gap: 12px; /* Space between elements */
                 }
                 .feedback {
-                    position: fixed;
-                    top: 20px;
-                    right: 20px;
                     padding: 12px 18px;
                     background: #7f6ed7;
                     color: white;
@@ -39,6 +43,8 @@ export class NpcComponent extends HTMLElement {
                     transition: all 0.3s ease;
                     pointer-events: none;
                     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                    width: 100%;
+                    text-align: center;
                 }
                 .feedback.show {
                     opacity: 1;
@@ -50,17 +56,16 @@ export class NpcComponent extends HTMLElement {
                     border: none;
                     padding: 10px 20px;
                     cursor: pointer;
-                    margin-top: 12px;
                     border-radius: 6px;
                     transition: background-color 0.2s;
+                    width: 100%;
                 }
                 .npc-submit:hover {
                     background-color: #6a5acd;
                 }
                 .npc-input {
-                    margin-top: 12px;
                     padding: 8px;
-                    width: 200px;
+                    width: 100%; /* Full width */
                     border: 2px solid #ddd;
                     border-radius: 6px;
                     font-size: 14px;
@@ -70,9 +75,11 @@ export class NpcComponent extends HTMLElement {
                     border-color: #7f6ed7;
                 }
             </style>
-            <input type="text" class="npc-input" placeholder="Enter secret code..." />
-            <button class="npc-submit">Verify Code</button>
-            <div class="feedback"></div>
+            <div class="npc-container">
+                <input type="text" class="npc-input" placeholder="Enter secret code..." />
+                <button class="npc-submit">Verify Code</button>
+                <div class="feedback"></div>
+            </div>
         `;
 
         const submitButton: HTMLButtonElement = this.shadowRoot.querySelector(".npc-submit")!;
