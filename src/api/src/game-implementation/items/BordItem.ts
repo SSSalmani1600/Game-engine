@@ -3,8 +3,10 @@ import { ActionResult } from "../../game-base/actionResults/ActionResult";
 import { Item } from "../../game-base/gameObjects/Item";
 import { Examine } from "../../game-base/actions/ExamineAction";
 import { gameService } from "../../global";
+import { SwitchPageActionResult } from "../actionResults/SwitchPageActionResult";
+import { Open } from "../actions/OpenAction";
 
-export class BordItem extends Item implements Examine {
+export class BordItem extends Item implements Examine, Open {
     public static readonly Alias: string = "BordItem";
 
     public constructor() {
@@ -13,6 +15,10 @@ export class BordItem extends Item implements Examine {
 
     public name(): string {
         return "Bord";
+    }
+
+    public open(): ActionResult | undefined {
+        return new SwitchPageActionResult("game-keypad");
     }
 
     public examine(): ActionResult | undefined {

@@ -7,6 +7,7 @@ import { TalkAction } from "../../game-base/actions/TalkAction";
 import { GameObject } from "../../game-base/gameObjects/GameObject";
 import { Room } from "../../game-base/gameObjects/Room";
 import { gameService } from "../../global";
+import { OpenAction } from "../actions/OpenAction";
 import { Rekenbord } from "../characters/RekenBord";
 import { BordItem } from "../items/BordItem";
 import { PlayerSession } from "../types";
@@ -45,6 +46,7 @@ export class RekensomRoom extends Room implements Simple {
         const actions: Action[] = [
             new ExamineAction(),
             new TalkAction(),
+            new OpenAction(),
         ];
 
         if (playerSession.RekensomSolved) {
