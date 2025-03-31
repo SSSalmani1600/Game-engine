@@ -1,7 +1,6 @@
-import { html } from "../helpers/webComponents";
-import { GameEventService } from "../services/GameEventService";
+import { css, html } from "../helpers/webComponents";
 
-const styles: string = `
+const styles: string = css`
     .keypad {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
@@ -16,10 +15,13 @@ const styles: string = `
 `;
 
 export class KeypadComponent extends HTMLElement {
-    private _gameEventService: GameEventService = new GameEventService();
+    public constructor() {
+        super();
+        this.attachShadow({ mode: "open" });
+    }
 
     public connectedCallback(): void {
-        this.attachShadow({ mode: "open" });
+        // this.attachShadow({ mode: "open" });
         this.render();
     }
 
@@ -71,5 +73,3 @@ export class KeypadComponent extends HTMLElement {
         });
     }
 }
-
-customElements.define("keypad-component", KeypadComponent);
