@@ -18,7 +18,7 @@ export class BordItem extends Item implements Examine, Open {
     }
 
     public open(): ActionResult | undefined {
-        return new SwitchPageActionResult("game-keypad");
+        return new SwitchPageActionResult("keypad");
     }
 
     public examine(): ActionResult | undefined {
