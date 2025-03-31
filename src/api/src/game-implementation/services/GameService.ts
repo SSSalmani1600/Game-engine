@@ -17,7 +17,12 @@ import { nextRoomAction } from "../actions/NextRoomAction";
 import { RenCharacter } from "../characters/RenCharacter";
 import { TVItem } from "../items/TvItem";
 import { RemoteItem } from "../items/RemoteItem";
-import { Kamer6 } from "../rooms/puzzelKamer6";
+import { WoordPuzzelRoom } from "../rooms/woordpuzzelRoom";
+import { Muur } from "../items/muur";
+import { WoordBord } from "../characters/woordenbord";
+import { Kast } from "../items/kast";
+import { Flashback9Room } from "../rooms/Flashbackroom9";
+import { EliasCharacter } from "../characters/EliasCharacter";
 
 /**
  * Implementation of the game service used to operate the game engine
@@ -30,14 +35,18 @@ export class GameService extends BaseGameService<PlayerSession> {
         super("game");
 
         // Rooms
+        this.registerGameObject(Flashback9Room);
         this.registerGameObject(StartupRoom);
         this.registerGameObject(Flashback7Room);
         this.registerGameObject(FlashbackRoom2);
         this.registerGameObject(kamer5);
         this.registerGameObject(Tvkamer);
-        this.registerGameObject(Kamer6);
 
         // Items
+        this.registerGameObject(WoordBord);
+        this.registerGameObject(Muur);
+        this.registerGameObject(Kast);
+        this.registerGameObject(WoordPuzzelRoom);
         this.registerGameObject(ContractItem);
         this.registerGameObject(PenItem);
         this.registerGameObject(TVItem);
@@ -47,6 +56,7 @@ export class GameService extends BaseGameService<PlayerSession> {
         this.registerGameObject(MysteriousMan);
         this.registerGameObject(ShadowmanCharacter);
         this.registerGameObject(RenCharacter);
+        this.registerGameObject(EliasCharacter);
 
         // Actions
         this.registerAction(PickUpAction);
@@ -80,8 +90,13 @@ export class GameService extends BaseGameService<PlayerSession> {
             signedContract: false,
             tvaan: false,
             nextRoomType: "",
-            previousRoom: "",
             tvOff: false,
+            previousRoom: "",
+            penPuzzel: false,
+            viewedWall: false,
+            searchingHint: false,
+            penPicked_2: false,
+            woordPuzzelklaar: false,
         };
     }
 

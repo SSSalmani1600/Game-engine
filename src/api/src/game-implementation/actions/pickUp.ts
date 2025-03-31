@@ -14,7 +14,7 @@ export class PickUpAction extends Action {
     }
 
     public name(): string {
-        return "Pick Up";
+        return "Oppakken";
     }
 
     public execute(_alias: string, gameobjcects: GameObject[]): ActionResult | undefined {

@@ -49,8 +49,9 @@ export class RemoteItem extends Item implements Open, nextRoom {
         playerSession.currentRoom = "kamer6";
 
         return new TextActionResult([
-            "Je drukt op de rode knop. De tv gaat uit",
-            "en je verlaat de kamer. Je komt in een nieuwe kamer terecht.",
+            `De geur van koude lucht en papier vulde de bank, terwijl ik daar stond, mijn hart bonzend in mijn borst. Stapels brieven lagen voor me—onbetaalde rekeningen, dreigende waarschuwingen. Mijn handen trilden. Wat nu?
+        Uit mijn ooghoek zag ik iemand staan, een man in een donkere capuchon. Hij keek niet naar de brieven, maar naar mij. Zijn blik drukte zwaar op mijn schouders.
+        Plots voelde ik een hand op mijn schouder. Mijn adem stokte. Langzaam draaide ik me om.`,
         ]);
     }
 }

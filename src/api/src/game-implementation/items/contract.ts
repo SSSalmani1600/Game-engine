@@ -20,9 +20,9 @@ export class ContractItem extends Item implements Examine, PickUp, Sign {
 
     public examine(): ActionResult | undefined {
         if (gameService.getPlayerSession().contractPicked) {
-            return new TextActionResult(["gepakt!"]);
+            return new TextActionResult(["Het contract bevat een overdracht van rechten en eigendommen van \"De Ondernemer\" aan \"De Investeerder\". Ontbinding is niet mogelijk en niet-naleving heeft gevolgen. Door te tekenen bevestigt de ondernemer instemming en erkenning van schuld. Dit is de enige uitweg uit de val van schulden en eenzaamheid."]);
         }
-        return new TextActionResult(["niet gepakt"]);
+        return new TextActionResult(["De schaduwman bood ons een contract aan. Het zou handig zijn als je het oppakt en leest."]);
     }
 
     public pickUp(): ActionResult | undefined {
@@ -54,7 +54,7 @@ Door te tekenen erken ik ook mijn schuld en geef ik wat verschuldigd is.\n
 De ondergetekende, hierna "De Ondernemer", draagt hierbij alle rechten en eigendommen over aan "De Investeerder".
 Vanwege de huidige omstandigheden is deze overeenkomst de enige uitweg. Ontbinding is niet mogelijk. Niet-naleving heeft gevolgen.
 Door te tekenen bevestigt De Ondernemer volledig begrip en vrijwillige instemming.Door te tekenen erken ik ook mijn schuld en geef ik wat verschuldigd is.
--[Ruimte voor handtekening: [Leeg]]-`,
+-[Ruimte voor handtekening: [Leeg]]- (pak eerst de pen)`,
         ]);
     }
 

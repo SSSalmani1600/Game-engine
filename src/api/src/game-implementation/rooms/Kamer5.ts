@@ -21,7 +21,7 @@ export class kamer5 extends Room {
     }
 
     public images(): string[] {
-        const result: string[] = ["kamer3-door-open"];
+        const result: string[] = ["kamer5"];
 
         return result;
     }
