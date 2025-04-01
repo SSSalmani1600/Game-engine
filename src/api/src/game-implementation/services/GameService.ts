@@ -20,6 +20,7 @@ import { RemoteItem } from "../items/RemoteItem";
 import { Flashback9Room } from "../rooms/Flashbackroom9";
 import { EliasCharacter } from "../characters/EliasCharacter";
 import { Kamer10 } from "../rooms/Kamer10";
+import { Viskas } from "../characters/Viskas";
 /**
  * Implementation of the game service used to operate the game engine
  */
@@ -52,6 +53,7 @@ export class GameService extends BaseGameService<PlayerSession> {
         this.registerGameObject(ShadowmanCharacter);
         this.registerGameObject(RenCharacter);
         this.registerGameObject(EliasCharacter);
+        this.registerGameObject(Viskas);
 
 
         // Actions
