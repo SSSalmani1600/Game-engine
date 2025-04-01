@@ -1,4 +1,5 @@
 import { css, html } from "../helpers/webComponents";
+import { KeypadService } from "../services/KeypadService";
 
 const styles: string = css`
     .modal {
@@ -62,6 +63,8 @@ const styles: string = css`
 `;
 
 export class KeypadComponent extends HTMLElement {
+private _keypadService: KeypadService = new KeypadService();
+
     private inputValue: string = "";
 
     public constructor() {
