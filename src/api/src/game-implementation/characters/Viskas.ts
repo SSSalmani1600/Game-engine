@@ -9,11 +9,11 @@ export class Viskas extends Character {
     private vraagIndex: number = 0;
 
     private kamerNamen: string[] = [
-        "De kamer van beslissingen",
-        "De mistige gang",
-        "De geheime boekenplank",
-        "De wiskundige val",
-        "De ontrafelende volgorde"
+        "De kamer van beslissingen", // Correct voor vraag 1
+        "De mistige gang",           // Correct voor vraag 2
+        "De geheime boekenplank",    // Correct voor vraag 3
+        "De wiskundige val",         // Correct voor vraag 4
+        "De ontrafelende volgorde"   // Correct voor vraag 5
     ];
 
     public constructor() {
@@ -25,10 +25,15 @@ export class Viskas extends Character {
     }
 
     public talk(choiceId?: number): ActionResult {
+        const keuzes = this.generateChoices();
+
         if (choiceId !== undefined) {
-            // 🔑 Correcte vergelijking op index
-            if (choiceId - 1 === this.vraagIndex) {
-                this.vraagIndex++;
+            // Haal de gekozen tekst en het juiste antwoord op
+            const gekozenTekst = this.kamerNamen[choiceId - 1]; // -1 omdat choiceId 1-gebaseerd is
+            const juisteTekst = this.kamerNamen[this.vraagIndex]; // Gebruik vraagIndex voor het juiste antwoord
+
+            if (gekozenTekst === juisteTekst) {
+                this.vraagIndex++; // Ga naar de volgende vraag
 
                 if (this.vraagIndex >= this.kamerNamen.length) {
                     return new TextActionResult([
@@ -46,24 +51,26 @@ export class Viskas extends Character {
                     this.generateChoices()
                 );
             } else {
+                // Blijf bij dezelfde vraag als het antwoord fout is
                 return new TalkActionResult(
                     this,
                     [
                         "Nee... dat klopt niet. Denk goed na en probeer het opnieuw.",
                         `Wat was de naam van kamer ${this.vraagIndex + 1}?`
                     ],
-                    this.generateChoices()
+                    keuzes
                 );
             }
         }
 
+        // Eerste keer starten
         return new TalkActionResult(
             this,
             [
                 "Welkom in de laatste uitdaging.",
                 `Wat was de naam van kamer ${this.vraagIndex + 1}?`
             ],
-            this.generateChoices()
+            keuzes
         );
     }
 
@@ -73,4 +80,3 @@ export class Viskas extends Character {
         });
     }
 }
-    
