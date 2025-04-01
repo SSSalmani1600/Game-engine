@@ -26,8 +26,8 @@ export class Viskas extends Character {
 
     public talk(choiceId?: number): ActionResult {
         if (choiceId !== undefined) {
-            const correcteIndex = this.vraagIndex;
-            if (choiceId - 1 === correcteIndex) {
+            // 🔑 Correcte vergelijking op index
+            if (choiceId - 1 === this.vraagIndex) {
                 this.vraagIndex++;
 
                 if (this.vraagIndex >= this.kamerNamen.length) {
@@ -73,3 +73,4 @@ export class Viskas extends Character {
         });
     }
 }
+    

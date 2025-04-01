@@ -4,7 +4,7 @@ import { Room } from "../../game-base/gameObjects/Room";
 import { GameObject } from "../../game-base/gameObjects/GameObject";
 import { Viskas } from "../characters/Viskas";
 import { TalkAction } from "../../game-base/actions/TalkAction";
-import { Action } from "../../game-base/actions/Action"; // <-- nodig voor returntype
+import { Action } from "../../game-base/actions/Action";
 
 export class Kamer10 extends Room {
     public static readonly Alias: string = "Kamer10";
@@ -30,10 +30,9 @@ export class Kamer10 extends Room {
         ];
     }
 
-    // ✅ Hier voeg je de actie toe door de actions()-methode te overschrijven
     public actions(): Action[] {
         return [
-            new TalkAction("Praat met Viskas", this.viskas) // ← werkt zoals in Kamer5
+            new TalkAction()
         ];
     }
 
