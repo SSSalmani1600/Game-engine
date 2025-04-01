@@ -4,6 +4,7 @@ import { TalkActionResult } from "../../game-base/actionResults/TalkActionResult
 import { TalkChoice } from "../../game-base/actions/TalkAction";
 import { gameService } from "../../global";
 import { TextActionResult } from "../../game-base/actionResults/TextActionResult";
+import { SwitchPageActionResult } from "../../game-implementation/actionResults/SwitchPageActionResult";
 
 export class Rekenbord extends Character {
     public static readonly Alias: string = "Rekenbord";
@@ -22,10 +23,7 @@ export class Rekenbord extends Character {
                 this,
                 ["Wat is 7 × 6?"],
                 [
-                    new TalkChoice(2, "42"),
-                    new TalkChoice(3, "36"),
-                    new TalkChoice(4, "48"),
-                    new TalkChoice(5, "40"),
+                    new TalkChoice(2, "Gebruik Keypad"),
                 ]
             );
         }
@@ -45,6 +43,10 @@ export class Rekenbord extends Character {
                     new TalkChoice(1, "Opnieuw proberen."),
                 ]
             );
+        }
+
+        if (choiceId === 2) {
+            return new SwitchPageActionResult("keypad");
         }
 
         return undefined;
