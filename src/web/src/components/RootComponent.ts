@@ -54,10 +54,10 @@ export class RootComponent extends HTMLElement {
     private renderCurrentPage(): HTMLElement {
         switch (this._currentPage) {
             case Page.Keypad:
-                return html`<game-keypad></game-keypad>`;
+                return html`<div><game-canvas></game-canvas><game-keypad></game-keypad></div>`;
 
             case Page.Canvas:
-                return html`<game-canvas></game-canvas><game-click></game-click>`;
+                return html`<game-canvas></game-canvas>`;
 
             default:
                 return html`<game-notfound page="${this._currentPage}"></game-notfound>`;

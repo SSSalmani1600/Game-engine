@@ -1,15 +1,28 @@
 import { css, html } from "../helpers/webComponents";
 
 const styles: string = css`
+    .modal {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: white;
+        padding: 20px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        border-radius: 8px;
+        z-index: 1000;
+        opacity: 1;
+        transition: opacity 0.3s ease;
+    }
     .keypad {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         gap: 5px;
-        width: 100px;
+        width: 120px;
     }
     button {
-        width: 30px;
-        height: 30px;
+        width: 40px;
+        height: 40px;
         font-size: 16px;
     }
 `;
@@ -21,7 +34,6 @@ export class KeypadComponent extends HTMLElement {
     }
 
     public connectedCallback(): void {
-        // this.attachShadow({ mode: "open" });
         this.render();
     }
 
@@ -41,17 +53,19 @@ export class KeypadComponent extends HTMLElement {
             <style>
                 ${styles}
             </style>
-            <div class="keypad">
-                <div><button>7</button></div>
-                <div><button>8</button></div>
-                <div><button>9</button></div>
-                <div><button>4</button></div>
-                <div><button>5</button></div>
-                <div><button>6</button></div>
-                <div><button>1</button></div>
-                <div><button>2</button></div>
-                <div><button>3</button></div>
-                <div><button>0</button></div>
+            <div class="modal">
+                <div class="keypad">
+                    <div><button data-value="7">7</button></div>
+                    <div><button data-value="8">8</button></div>
+                    <div><button data-value="9">9</button></div>
+                    <div><button data-value="4">4</button></div>
+                    <div><button data-value="5">5</button></div>
+                    <div><button data-value="6">6</button></div>
+                    <div><button data-value="1">1</button></div>
+                    <div><button data-value="2">2</button></div>
+                    <div><button data-value="3">3</button></div>
+                    <div><button data-value="0">0</button></div>
+                </div>
             </div>
         </div>`;
 
