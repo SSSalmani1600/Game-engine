@@ -1,9 +1,11 @@
 import { Request, Response } from "express";
 
 export class KeypadController {
-    public handleCheckNumber(_: Request, res: Response): void {
+    public checkCode(req: Request, res: Response): void {
+        const code: string = req.params.code;
+
         res.json({
-            hello: "world",
+            code: code,
         });
     }
 }

@@ -8,4 +8,4 @@ router.get("/", (_, res) => {
 });
 
 const keypadController: KeypadController = new KeypadController();
-router.get("/check-number", (req, res) => keypadController.handleCheckNumber(req, res));
+router.get("/check-code/:code", (req, res) => keypadController.checkCode(req, res));
