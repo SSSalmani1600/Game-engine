@@ -21,23 +21,14 @@ export class Kamer10 extends Room {
 
     public objects(): GameObject[] {
         return [
-            new Viskas()
+            new Viskas() // Viskas is nu de quizmaster en stelt vragen via talk()
         ];
     }
 
     public examine(): ActionResult {
         return new TextActionResult([
-            "Je betreedt de laatste kamer: De ontrafelende volgorde. De lucht trilt, alsof tijd zelf je op de proef stelt.",
-            "Voor je verschijnen vijf zwevende taferelen, elk een moment uit je reis.",
-            "Een stem zegt: 'Zet de herinneringen op volgorde. Begin bij het eerste wat je meemaakte.'",
-            "",
-            "1. De mistige gang: Een gang gevuld met rook, waar een klok achteruit tikte terwijl spiegelbeelden je nakeken.",
-            "2. De geheime boekenplank: Een bibliotheek waar je een sleutel vond tussen een dichtgeslagen boek.",
-            "3. De kamer van beslissingen: Een kamer waar een pen op de grond lag, en een geheimzinnige muur iets fluisterde.",
-            "4. De wiskundige val: Een koude kamer met een rood licht boven een bevroren bassin, waar cijfers op de vloer verschenen.",
-            "5. De ontrafelende volgorde: Een kamer met een gesloten deur die enkel openging toen je jouw naam fluisterde.",
-            "",
-            "Tik het commando: volgorde [nummers, gescheiden door spaties], bijvoorbeeld: volgorde 3 1 2 4 5"
+            "Viskas kijkt je aan en zegt: 'De herinneringen zijn verspreid. Alleen wie ze juist herkent, mag verder.'",
+            "Praat met Viskas om het spel te starten."
         ]);
     }
 }

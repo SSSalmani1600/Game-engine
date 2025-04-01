@@ -25,49 +25,46 @@ export class Viskas extends Character {
     }
 
     public talk(choiceId?: number): ActionResult {
-        const correctIndex = this.vraagIndex;
-
-        if (choiceId !== undefined && choiceId >= 1 && choiceId <= 5) {
-            if (choiceId - 1 === correctIndex) {
+        if (choiceId !== undefined) {
+            if (choiceId - 1 === this.vraagIndex) {
                 this.vraagIndex++;
                 if (this.vraagIndex >= this.kamerNamen.length) {
                     return new TextActionResult([
-                        "Je hebt alle herinneringen juist geplaatst. De waarheid is onthuld."
+                        "Viskas glimlacht: 'Je hebt het mysterie doorgrond.'",
+                        "De lucht verandert. Je voelt dat de laatste deur zich opent."
                     ]);
                 }
                 return new TalkActionResult(
                     this,
                     [
-                        "Juist! Volgende vraag...",
-                        `Wat is de naam van kamer ${this.vraagIndex + 1}?`
+                        "Juist! Volgende vraag:",
+                        `Wat was kamer ${this.vraagIndex + 1}?`
                     ],
                     this.generateChoices()
                 );
             } else {
-                return new TextActionResult([
-                    "Dat is niet de juiste kamer. Probeer het opnieuw."
-                ]);
+                return new TalkActionResult(
+                    this,
+                    [
+                        "Nee... dat klopt niet. Denk goed na en probeer het opnieuw.",
+                        `Wat was kamer ${this.vraagIndex + 1}?`
+                    ],
+                    this.generateChoices()
+                );
             }
         }
 
-        // Startvraag
         return new TalkActionResult(
             this,
             [
-                "Welkom, reiziger van herinneringen...",
-                `Weet jij nog wat de naam was van kamer ${this.vraagIndex + 1}?`
+                "Welkom in de laatste uitdaging...",
+                `Wat was kamer ${this.vraagIndex + 1}?`
             ],
             this.generateChoices()
         );
     }
 
     private generateChoices(): TalkChoice[] {
-        return [
-            new TalkChoice(1, "Kamer 1"),
-            new TalkChoice(2, "Kamer 2"),
-            new TalkChoice(3, "Kamer 3"),
-            new TalkChoice(4, "Kamer 4"),
-            new TalkChoice(5, "Kamer 5")
-        ];
+        return this.kamerNamen.map((naam, index) => new TalkChoice(index + 1, naam));
     }
 }
