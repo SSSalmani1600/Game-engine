@@ -3,12 +3,17 @@ import { TextActionResult } from "../../game-base/actionResults/TextActionResult
 import { Room } from "../../game-base/gameObjects/Room";
 import { GameObject } from "../../game-base/gameObjects/GameObject";
 import { Viskas } from "../characters/Viskas";
+import { TalkAction } from "../../game-base/actions/TalkAction";
+import { Action } from "../../game-base/actions/Action"; // <-- nodig voor returntype
 
 export class Kamer10 extends Room {
     public static readonly Alias: string = "Kamer10";
 
+    private viskas: Viskas;
+
     public constructor() {
         super(Kamer10.Alias);
+        this.viskas = new Viskas();
     }
 
     public name(): string {
@@ -21,7 +26,14 @@ export class Kamer10 extends Room {
 
     public objects(): GameObject[] {
         return [
-            new Viskas() // Viskas is nu de quizmaster en stelt vragen via talk()
+            this.viskas
+        ];
+    }
+
+    // ✅ Hier voeg je de actie toe door de actions()-methode te overschrijven
+    public actions(): Action[] {
+        return [
+            new TalkAction("Praat met Viskas", this.viskas) // ← werkt zoals in Kamer5
         ];
     }
 

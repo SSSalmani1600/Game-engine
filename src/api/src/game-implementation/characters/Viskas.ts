@@ -26,19 +26,22 @@ export class Viskas extends Character {
 
     public talk(choiceId?: number): ActionResult {
         if (choiceId !== undefined) {
-            if (choiceId - 1 === this.vraagIndex) {
+            const correcteIndex = this.vraagIndex;
+            if (choiceId - 1 === correcteIndex) {
                 this.vraagIndex++;
+
                 if (this.vraagIndex >= this.kamerNamen.length) {
                     return new TextActionResult([
                         "Viskas glimlacht: 'Je hebt het mysterie doorgrond.'",
                         "De lucht verandert. Je voelt dat de laatste deur zich opent."
                     ]);
                 }
+
                 return new TalkActionResult(
                     this,
                     [
                         "Juist! Volgende vraag:",
-                        `Wat was kamer ${this.vraagIndex + 1}?`
+                        `Wat was de naam van kamer ${this.vraagIndex + 1}?`
                     ],
                     this.generateChoices()
                 );
@@ -47,7 +50,7 @@ export class Viskas extends Character {
                     this,
                     [
                         "Nee... dat klopt niet. Denk goed na en probeer het opnieuw.",
-                        `Wat was kamer ${this.vraagIndex + 1}?`
+                        `Wat was de naam van kamer ${this.vraagIndex + 1}?`
                     ],
                     this.generateChoices()
                 );
@@ -57,14 +60,16 @@ export class Viskas extends Character {
         return new TalkActionResult(
             this,
             [
-                "Welkom in de laatste uitdaging...",
-                `Wat was kamer ${this.vraagIndex + 1}?`
+                "Welkom in de laatste uitdaging.",
+                `Wat was de naam van kamer ${this.vraagIndex + 1}?`
             ],
             this.generateChoices()
         );
     }
 
     private generateChoices(): TalkChoice[] {
-        return this.kamerNamen.map((naam, index) => new TalkChoice(index + 1, naam));
+        return this.kamerNamen.map((naam, index) => {
+            return new TalkChoice(index + 1, naam);
+        });
     }
 }
