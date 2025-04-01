@@ -2,6 +2,8 @@ import { ActionResult } from "../../game-base/actionResults/ActionResult";
 import { TextActionResult } from "../../game-base/actionResults/TextActionResult";
 import { Room } from "../../game-base/gameObjects/Room";
 import { GameObject } from "../../game-base/gameObjects/GameObject";
+import { Viskas } from "../characters/Viskas";
+
 
 export class Kamer10 extends Room {
     public static readonly Alias: string = "Kamer10";
@@ -37,4 +39,4 @@ export class Kamer10 extends Room {
             "Tik het commando: volgorde [nummers, gescheiden door spaties], bijvoorbeeld: volgorde 3 1 2 4 5"
         ]);
     }
-    
+}
