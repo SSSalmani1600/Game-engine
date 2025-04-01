@@ -4,8 +4,8 @@ import { TextActionResult } from "../../game-base/actionResults/TextActionResult
 import { TalkChoice } from "../../game-base/actions/TalkAction";
 import { Character } from "../../game-base/gameObjects/Character";
 
-export class HerinneringsMeesterCharacter extends Character {
-    public static readonly Alias: string = "HerinneringsMeester";
+export class Viskas extends Character {
+    public static readonly Alias: string = "Viskas";
     private vraagIndex: number = 0;
 
     private kamerNamen: string[] = [
@@ -17,11 +17,11 @@ export class HerinneringsMeesterCharacter extends Character {
     ];
 
     public constructor() {
-        super(HerinneringsMeesterCharacter.Alias);
+        super(Viskas.Alias);
     }
 
     public name(): string {
-        return "Herinneringsmeester";
+        return "Viskas";
     }
 
     public talk(choiceId?: number): ActionResult {

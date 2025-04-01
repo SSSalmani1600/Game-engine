@@ -4,7 +4,6 @@ import { Room } from "../../game-base/gameObjects/Room";
 import { GameObject } from "../../game-base/gameObjects/GameObject";
 import { Viskas } from "../characters/Viskas";
 
-
 export class Kamer10 extends Room {
     public static readonly Alias: string = "Kamer10";
 
@@ -21,7 +20,9 @@ export class Kamer10 extends Room {
     }
 
     public objects(): GameObject[] {
-        return [];
+        return [
+            new Viskas()
+        ];
     }
 
     public examine(): ActionResult {
