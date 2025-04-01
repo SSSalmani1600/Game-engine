@@ -24,10 +24,21 @@ const styles: string = css`
         width: 40px;
         height: 40px;
         font-size: 16px;
+        color: black;
+    }
+    .display {
+        font-size: 20px;
+        margin-bottom: 10px;
+        text-align: center;
+        padding: 10px;
+        background: #000000;
+        border-radius: 5px;
     }
 `;
 
 export class KeypadComponent extends HTMLElement {
+    private inputValue: string = "";
+
     public constructor() {
         super();
         this.attachShadow({ mode: "open" });
@@ -54,6 +65,7 @@ export class KeypadComponent extends HTMLElement {
                 ${styles}
             </style>
             <div class="modal">
+                <div class="display">${this.inputValue}</div>
                 <div class="keypad">
                     <div><button data-value="7">7</button></div>
                     <div><button data-value="8">8</button></div>
@@ -80,10 +92,19 @@ export class KeypadComponent extends HTMLElement {
                 if (target instanceof HTMLButtonElement) {
                     const value: string | undefined = target.dataset.value;
                     if (value !== undefined) {
+                        this.inputValue += value;
+                        this.updateDisplay();
                         document.dispatchEvent(new CustomEvent("keypadInput", { detail: value }));
                     }
                 }
             });
         });
+    }
+
+    private updateDisplay(): void {
+        const displayElement: HTMLElement | null = this.shadowRoot?.querySelector(".display") ?? null;
+        if (displayElement) {
+            displayElement.textContent = this.inputValue;
+        }
     }
 }
