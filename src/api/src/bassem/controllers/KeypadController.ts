@@ -4,8 +4,15 @@ export class KeypadController {
     public checkCode(req: Request, res: Response): void {
         const code: string = req.params.code;
 
-        res.json({
-            code: code,
-        });
+        if (code === "1234") {
+            res.json({
+                correct: true,
+            });
+        }
+        else {
+            res.json({
+                correct: false,
+            });
+        };
     }
 }

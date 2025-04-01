@@ -63,7 +63,7 @@ const styles: string = css`
 `;
 
 export class KeypadComponent extends HTMLElement {
-private _keypadService: KeypadService = new KeypadService();
+    private keypadService: KeypadService = new KeypadService();
 
     private inputValue: string = "";
 
@@ -141,9 +141,18 @@ private _keypadService: KeypadService = new KeypadService();
 
         const submitButton: HTMLButtonElement | null = element.querySelector(".submit-button");
         if (submitButton) {
-            submitButton.addEventListener("click", () => {
-            // api endpoint call
-                // this.removeKeypad();
+            submitButton.addEventListener("click", async () => {
+                const isCodeCorrect: boolean = await this.keypadService.checkCode(this.inputValue);
+
+                if (isCodeCorrect) {
+                    console.log("Correct code!");
+                    this.removeKeypad();
+                }
+                else {
+                    console.log("Incorrect code!");
+                    this.inputValue = "";
+                    this.updateDisplay();
+                }
             });
         }
     }
