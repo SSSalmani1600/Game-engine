@@ -34,6 +34,31 @@ const styles: string = css`
         background: #000000;
         border-radius: 5px;
     }
+    .action-buttons {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 10px;
+    }
+    .close-button {
+        background: red;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+    .submit-button {
+        background: green;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+        cursor: pointer;
+    }
 `;
 
 export class KeypadComponent extends HTMLElement {
@@ -76,7 +101,11 @@ export class KeypadComponent extends HTMLElement {
                     <div><button data-value="1">1</button></div>
                     <div><button data-value="2">2</button></div>
                     <div><button data-value="3">3</button></div>
-                    <div><button data-value="0">0</button></div>
+                </div>
+                <div class="action-buttons">
+                    <button class="close-button">X</button>
+                    <button data-value="0">0</button>
+                    <button class="submit-button">Submit</button>
                 </div>
             </div>
         </div>`;
@@ -99,6 +128,27 @@ export class KeypadComponent extends HTMLElement {
                 }
             });
         });
+
+        const closeButton: HTMLButtonElement | null = element.querySelector(".close-button");
+        if (closeButton) {
+            closeButton.addEventListener("click", () => {
+                this.removeKeypad();
+            });
+        }
+
+        const submitButton: HTMLButtonElement | null = element.querySelector(".submit-button");
+        if (submitButton) {
+            submitButton.addEventListener("click", () => {
+            // api endpoint call
+                // this.removeKeypad();
+            });
+        }
+    }
+
+    private removeKeypad(): void {
+        if (this.shadowRoot) {
+            this.shadowRoot.innerHTML = "";
+        }
     }
 
     private updateDisplay(): void {
