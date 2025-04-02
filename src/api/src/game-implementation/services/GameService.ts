@@ -2,6 +2,9 @@ import { BaseGameService } from "../../game-base/services/BaseGameService";
 import { GameObject } from "../../game-base/gameObjects/GameObject";
 import { StartupRoom } from "../rooms/StartupRoom";
 import { PlayerSession } from "../types";
+import { FlashbackRoom } from "../rooms/FlashbackRoom";
+import { RekensomRoom } from "../rooms/RekensomRoom8";
+import { CalculatorItem } from "../items/CalculatorItem";
 import { Flashback7Room } from "../rooms/Flashback7Room";
 import { kamer5 } from "../rooms/Kamer5";
 import { Tvkamer } from "../rooms/Tvkamer";
@@ -28,6 +31,7 @@ import { Joker } from "../characters/jokerCharacter";
 import { Deur } from "../items/door";
 import { TvRemote } from "../items/TvRemote";
 
+import { Rekenbord } from "../characters/RekenBord";
 /**
  * Implementation of the game service used to operate the game engine
  */
@@ -41,6 +45,11 @@ export class GameService extends BaseGameService<PlayerSession> {
         // Rooms
         this.registerGameObject(Flashback9Room);
         this.registerGameObject(StartupRoom);
+        this.registerGameObject(FlashbackRoom);
+        this.registerGameObject(RekensomRoom);
+
+        // Items
+        this.registerGameObject(CalculatorItem);
         this.registerGameObject(Flashback7Room);
         this.registerGameObject(FlashbackRoom2);
         this.registerGameObject(kamer5);
@@ -65,6 +74,7 @@ export class GameService extends BaseGameService<PlayerSession> {
         this.registerGameObject(RenCharacter);
         this.registerGameObject(Joker);
         this.registerGameObject(EliasCharacter);
+        this.registerGameObject(Rekenbord);
 
         // Actions
         this.registerAction(PickUpAction);
@@ -111,6 +121,10 @@ export class GameService extends BaseGameService<PlayerSession> {
             searchingHint: false,
             penPicked_2: false,
             woordPuzzelklaar: false,
+            knowsAboutBoard: false,
+            Flashback7Done: false,
+            Flashback7ChangePic: false,
+            RekensomSolved: false,
         };
     }
 
