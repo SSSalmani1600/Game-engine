@@ -8,9 +8,10 @@ import { GameObject } from "../../game-base/gameObjects/GameObject";
 import { Room } from "../../game-base/gameObjects/Room";
 import { gameService } from "../../global";
 import { Rekenbord } from "../characters/RekenBord";
-import { BordItem } from "../items/BordItem";
+import { CalculatorItem } from "../items/CalculatorItem";
 import { PlayerSession } from "../types";
 import { Flashback9Room } from "./Flashbackroom9";
+import { OpenAction } from "../actions/OpenAction";
 
 export class RekensomRoom extends Room implements Simple {
     public static readonly Alias: string = "RekensomRoom";
@@ -34,7 +35,7 @@ export class RekensomRoom extends Room implements Simple {
 
     public objects(): GameObject[] {
         return [
-            new BordItem(),
+            new CalculatorItem(),
             new Rekenbord(),
         ];
     }
@@ -45,6 +46,7 @@ export class RekensomRoom extends Room implements Simple {
         const actions: Action[] = [
             new ExamineAction(),
             new TalkAction(),
+            new OpenAction(),
         ];
 
         if (playerSession.RekensomSolved) {
