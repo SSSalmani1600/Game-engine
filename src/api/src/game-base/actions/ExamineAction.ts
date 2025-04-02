@@ -33,7 +33,7 @@ export class ExamineAction extends Action {
      * @inheritdoc
      */
     public name(): string {
-        return "Examine";
+        return "Examineren";
     }
 
     /**
