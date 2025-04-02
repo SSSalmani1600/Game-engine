@@ -23,15 +23,7 @@ export class EliasCharacter extends Character {
             return new TalkActionResult(
                 this,
                 ["Ik was ooit zoals jij. Op zoek naar antwoorden."],
-                [new TalkChoice(3, "Wat is er met je gebeurd?"), new TalkChoice(2, "Waarom help je me?")]
-            );
-        }
-
-        if (_choiceId === 2) {
-            return new TalkActionResult(
-                this,
-                ["Omdat ik geloof dat iedereen een tweede kans verdient."],
-                [new TalkChoice(3, "Wat is er met je gebeurd?"), new TalkChoice(4, "Wat is de laatste stap?")]
+                [new TalkChoice(3, "Wat is er met je gebeurd?")]
             );
         }
 
@@ -42,11 +34,10 @@ export class EliasCharacter extends Character {
                     "Ik was gevangen in mijn eigen verleden. Mijn fouten achtervolgden me.",
                     "Maar ik vond een manier om verder te gaan. Nu is het jouw beurt.",
                 ],
-                [new TalkChoice(4, "Wat is de laatste stap?")]
+                [new TalkChoice(4, "Ik ben er klaar voor.")]
             );
         }
 
-        // Laatste keuze - activeert de kamer-doorstap
         if (_choiceId === 4) {
             gameService.getPlayerSession().Flashback9Done = true;
 
