@@ -20,6 +20,15 @@ export class NpcController {
                     - Hint: Het is bekend als de stad van de liefde en de Eiffeltoren. 🗼`,
             });
         }
+        else if (code === "rekenkamer") {
+            res.json({
+                correct: true,
+                message: `
+                **Hints voor de vragen:**
+                
+                - Er ligt een rekenmachine in de kamer, maak daar gebruik van`,
+            });
+        }
         else {
             res.json({
                 correct: false,
