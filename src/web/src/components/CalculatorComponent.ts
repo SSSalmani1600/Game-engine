@@ -1,4 +1,5 @@
 import { css, html } from "../helpers/webComponents";
+import { CalculatorService } from "../services/CalculatorService";
 
 const styles: string = css`
     .modal {
@@ -63,6 +64,7 @@ const styles: string = css`
 `;
 
 export class CalculatorComponent extends HTMLElement {
+    private CalculatorService: CalculatorService = new CalculatorService();
     private inputValue: string = "";
 
     public constructor() {
@@ -127,7 +129,7 @@ export class CalculatorComponent extends HTMLElement {
                 if (target instanceof HTMLButtonElement) {
                     const value: string | undefined = target.dataset.value;
                     if (value !== undefined) {
-                        this.handleInput(value);
+                        void this.handleInput(value);
                     }
                 }
             });
@@ -141,14 +143,14 @@ export class CalculatorComponent extends HTMLElement {
         }
     }
 
-    private handleInput(value: string): void {
+    private async handleInput(value: string): Promise<void> {
         if (value === "C") {
             this.inputValue = "";
         }
         else if (value === "=") {
             try {
-                // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
-                this.inputValue = eval(this.inputValue).toString();
+                const result: string = await this.CalculatorService.calculate(this.inputValue);
+                this.inputValue = result;
             }
             catch {
                 this.inputValue = "Error";

@@ -1,8 +1,17 @@
-// import { Request, Response } from "express";
-// import { RekensomRoom } from "../../game-implementation/rooms/RekensomRoom8";
+import { Request, Response } from "express";
 
-export class KeypadController {
-    public Calculator(): void {
-        return undefined;
+export class CalculatorController {
+    public calculateSom(req: Request, res: Response): void {
+        const som: string = req.params.som;
+
+        try {
+            // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+            const result: number = eval(som);
+            res.json({ somAntwoord: result.toString() });
+            console.log(`Received calculation request with som: ${som}`);
+        }
+        catch {
+            res.status(400).json({ error: "Invalid calculation" });
+        }
     }
 }

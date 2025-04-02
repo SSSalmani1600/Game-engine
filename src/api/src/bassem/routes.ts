@@ -1,11 +1,11 @@
 import { Router } from "express";
-// import { CalculatorController } from "./controllers/CalculatorController";
+import { CalculatorController } from "../bassem/controllers/CalculatorController";
 
 export const router: Router = Router();
 
 router.get("/", (_, res) => {
-    res.send("welcome to Calculator api");
+    res.send("Welcome to Calculator API");
 });
 
-// const CalculatorController: CalculatorController = new CalculatorController();
-// router.get("/check-code/:code", (req, res) => CalculatorController.checkCode(req, res));
+const calculatorController: CalculatorController = new CalculatorController();
+router.get("/calculate-som/:som", (req, res) => calculatorController.calculateSom(req, res));
