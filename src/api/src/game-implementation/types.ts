@@ -20,4 +20,5 @@ export type PlayerSession = {
     tvaan: boolean;
     tvOff: boolean;
     previousRoom: string;
+    Flashback9Done: boolean;
 };

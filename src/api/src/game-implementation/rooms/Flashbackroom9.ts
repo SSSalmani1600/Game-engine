@@ -3,16 +3,21 @@ import { TextActionResult } from "../../game-base/actionResults/TextActionResult
 import { Action } from "../../game-base/actions/Action";
 import { ExamineAction } from "../../game-base/actions/ExamineAction";
 import { TalkAction } from "../../game-base/actions/TalkAction";
-import { SimpleAction } from "../../game-base/actions/SimpleAction"; // toegevoegd
+import { SimpleAction } from "../../game-base/actions/SimpleAction";
 import { GameObject } from "../../game-base/gameObjects/GameObject";
 import { Room } from "../../game-base/gameObjects/Room";
 import { EliasCharacter } from "../characters/EliasCharacter";
+import { gameService } from "../../global";
+import { PlayerSession } from "../types";
+import { Kamer10 } from "./Kamer10";
 
 export class Flashback9Room extends Room {
     public static readonly Alias: string = "Flashback9";
+    private elias: EliasCharacter;
 
     public constructor() {
         super(Flashback9Room.Alias);
+        this.elias = new EliasCharacter();
         console.log("Flashback9Room is geregistreerd!");
     }
 
@@ -32,15 +37,33 @@ export class Flashback9Room extends Room {
 
     public objects(): GameObject[] {
         return [
-            new EliasCharacter(),
+            this.elias,
         ];
     }
 
     public actions(): Action[] {
-        return [
+        const playerSession: PlayerSession = gameService.getPlayerSession();
+
+        const actions: Action[] = [
             new ExamineAction(),
             new TalkAction(),
-            new SimpleAction("Ga naar de volgende kamer", "Volgende kamer"),
         ];
+
+        if (playerSession.Flashback9Done) {
+            actions.push(new SimpleAction("Flashback9Room", "Ga naar de volgende kamer"));
+        }
+
+        return actions;
+    }
+
+    public simple(alias: string): ActionResult | undefined {
+        if (alias === "Flashback9Room") {
+            const room: Room = new Kamer10();
+
+            gameService.getPlayerSession().currentRoom = room.alias;
+
+            return room.examine();
+        }
+        return undefined;
     }
 }
