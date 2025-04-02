@@ -41,9 +41,9 @@ export class TalkAction extends Action {
     public name(): string {
         const playerSession: PlayerSession = gameService.getPlayerSession();
         if (playerSession.currentRoom === WoordPuzzelRoom.Alias) {
-            return "Go To";
+            return "Ga naar";
         }
-        return "Talk To";
+        return "Praat met";
     }
 
     /**

@@ -14,7 +14,7 @@ export class MysteriousMan extends Character {
     }
 
     public name(): string {
-        return "Mysterious Man";
+        return "Mysterieuze man";
     }
 
     public talk(choiceId?: number): ActionResult | undefined {

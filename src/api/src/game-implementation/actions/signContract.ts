@@ -14,7 +14,7 @@ export class SignAction extends Action {
     }
 
     public name(): string {
-        return "Sign";
+        return "Teken";
     }
 
     public execute(_alias: string, gameobjcects: GameObject[]): ActionResult | undefined {
