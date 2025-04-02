@@ -4,7 +4,7 @@ import { StartupRoom } from "../rooms/StartupRoom";
 import { PlayerSession } from "../types";
 import { FlashbackRoom } from "../rooms/FlashbackRoom";
 import { RekensomRoom } from "../rooms/RekensomRoom8";
-import { BordItem } from "../items/BordItem";
+import { CalculatorItem } from "../items/CalculatorItem";
 import { Flashback7Room } from "../rooms/Flashback7Room";
 import { kamer5 } from "../rooms/Kamer5";
 import { Tvkamer } from "../rooms/Tvkamer";
@@ -46,7 +46,7 @@ export class GameService extends BaseGameService<PlayerSession> {
         this.registerGameObject(RekensomRoom);
 
         // Items
-        this.registerGameObject(BordItem);
+        this.registerGameObject(CalculatorItem);
         this.registerGameObject(Flashback7Room);
         this.registerGameObject(FlashbackRoom2);
         this.registerGameObject(kamer5);

@@ -1,5 +1,4 @@
 import { css, html } from "../helpers/webComponents";
-import { KeypadService } from "../services/KeypadService";
 
 const styles: string = css`
     .modal {
@@ -15,11 +14,11 @@ const styles: string = css`
         opacity: 1;
         transition: opacity 0.3s ease;
     }
-    .keypad {
+    .calculator {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(4, 1fr);
         gap: 5px;
-        width: 120px;
+        width: 160px;
     }
     button {
         width: 40px;
@@ -30,9 +29,10 @@ const styles: string = css`
     .display {
         font-size: 20px;
         margin-bottom: 10px;
-        text-align: center;
+        text-align: right;
         padding: 10px;
         background: #000000;
+        color: white;
         border-radius: 5px;
     }
     .action-buttons {
@@ -61,9 +61,8 @@ const styles: string = css`
         cursor: pointer;
     }
 `;
-export class KeypadComponent extends HTMLElement {
-    private keypadService: KeypadService = new KeypadService();
 
+export class CalculatorComponent extends HTMLElement {
     private inputValue: string = "";
 
     public constructor() {
@@ -80,34 +79,39 @@ export class KeypadComponent extends HTMLElement {
             return;
         }
 
-        const element: HTMLElement = this.renderKeypad();
+        const element: HTMLElement = this.renderCalculator();
         this.shadowRoot.innerHTML = "";
         this.shadowRoot.appendChild(element);
     }
 
-    private renderKeypad(): HTMLElement {
+    private renderCalculator(): HTMLElement {
         const element: HTMLElement = html`
         <div>
             <style>
                 ${styles}
             </style>
             <div class="modal">
-                <div class="display">${this.inputValue}</div>
-                <div class="keypad">
-                    <div><button data-value="7">7</button></div>
-                    <div><button data-value="8">8</button></div>
-                    <div><button data-value="9">9</button></div>
-                    <div><button data-value="4">4</button></div>
-                    <div><button data-value="5">5</button></div>
-                    <div><button data-value="6">6</button></div>
-                    <div><button data-value="1">1</button></div>
-                    <div><button data-value="2">2</button></div>
-                    <div><button data-value="3">3</button></div>
+                <div class="display">${this.inputValue || "0"}</div>
+                <div class="calculator">
+                    <button data-value="7">7</button>
+                    <button data-value="8">8</button>
+                    <button data-value="9">9</button>
+                    <button data-value="/">/</button>
+                    <button data-value="4">4</button>
+                    <button data-value="5">5</button>
+                    <button data-value="6">6</button>
+                    <button data-value="*">*</button>
+                    <button data-value="1">1</button>
+                    <button data-value="2">2</button>
+                    <button data-value="3">3</button>
+                    <button data-value="-">-</button>
+                    <button data-value="0">0</button>
+                    <button data-value="C">C</button>
+                    <button data-value="=">=</button>
+                    <button data-value="+">+</button>
                 </div>
                 <div class="action-buttons">
                     <button class="close-button">X</button>
-                    <button data-value="0">0</button>
-                    <button class="submit-button">Submit</button>
                 </div>
             </div>
         </div>`;
@@ -123,9 +127,7 @@ export class KeypadComponent extends HTMLElement {
                 if (target instanceof HTMLButtonElement) {
                     const value: string | undefined = target.dataset.value;
                     if (value !== undefined) {
-                        this.inputValue += value;
-                        this.updateDisplay();
-                        document.dispatchEvent(new CustomEvent("keypadInput", { detail: value }));
+                        this.handleInput(value);
                     }
                 }
             });
@@ -134,27 +136,31 @@ export class KeypadComponent extends HTMLElement {
         const closeButton: HTMLButtonElement | null = element.querySelector(".close-button");
         if (closeButton) {
             closeButton.addEventListener("click", () => {
-                this.removeKeypad();
-            });
-        }
-
-        const submitButton: HTMLButtonElement | null = element.querySelector(".submit-button");
-        if (submitButton) {
-            submitButton.addEventListener("click", async () => {
-                const isCodeCorrect: boolean = await this.keypadService.checkCode(this.inputValue);
-
-                if (isCodeCorrect) {
-                    this.removeKeypad();
-                }
-                else {
-                    this.inputValue = "";
-                    this.updateDisplay();
-                }
+                this.removeCalculator();
             });
         }
     }
 
-    private removeKeypad(): void {
+    private handleInput(value: string): void {
+        if (value === "C") {
+            this.inputValue = "";
+        }
+        else if (value === "=") {
+            try {
+                // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
+                this.inputValue = eval(this.inputValue).toString();
+            }
+            catch {
+                this.inputValue = "Error";
+            }
+        }
+        else {
+            this.inputValue += value;
+        }
+        this.updateDisplay();
+    }
+
+    private removeCalculator(): void {
         if (this.shadowRoot) {
             this.shadowRoot.innerHTML = "";
         }
@@ -163,7 +169,7 @@ export class KeypadComponent extends HTMLElement {
     private updateDisplay(): void {
         const displayElement: HTMLElement | null = this.shadowRoot?.querySelector(".display") ?? null;
         if (displayElement) {
-            displayElement.textContent = this.inputValue;
+            displayElement.textContent = this.inputValue || "0";
         }
     }
 }
