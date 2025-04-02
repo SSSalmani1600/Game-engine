@@ -25,21 +25,17 @@ export class Kamer10 extends Room {
     }
 
     public objects(): GameObject[] {
-        return [
-            this.viskas
-        ];
+        return [this.viskas];
     }
 
     public actions(): Action[] {
-        return [
-            new TalkAction()
-        ];
+        return [new TalkAction()];
     }
 
     public examine(): ActionResult {
         return new TextActionResult([
             "Viskas kijkt je aan en zegt: 'De herinneringen zijn verspreid. Alleen wie ze juist herkent, mag verder.'",
-            "Praat met Viskas om het spel te starten."
+            "Praat met Viskas om het spel te starten.",
         ]);
     }
 }

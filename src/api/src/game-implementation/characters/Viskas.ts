@@ -6,15 +6,6 @@ import { Character } from "../../game-base/gameObjects/Character";
 
 export class Viskas extends Character {
     public static readonly Alias: string = "Viskas";
-    private vraagIndex: number = 0;
-
-    private kamerNamen: string[] = [
-        "De kamer van beslissingen", // Correct voor vraag 1
-        "De mistige gang", // Correct voor vraag 2
-        "De geheime boekenplank", // Correct voor vraag 3
-        "De wiskundige val", // Correct voor vraag 4
-        "De ontrafelende volgorde", // Correct voor vraag 5
-    ];
 
     public constructor() {
         super(Viskas.Alias);
@@ -25,76 +16,90 @@ export class Viskas extends Character {
     }
 
     public talk(choiceId?: number): ActionResult {
-        console.log(`Huidige vraagIndex: ${this.vraagIndex}`);
-        console.log(`Gekozen choiceId: ${choiceId}`);
-
-        // Als de speler een keuze maakt
-        if (choiceId !== undefined) {
-            // Controleer of de keuze geldig is
-            if (choiceId < 1 || choiceId > this.kamerNamen.length) {
-                console.log("Ongeldige keuze ontvangen.");
-                return new TalkActionResult(
-                    this,
-                    [
-                        "Ongeldige keuze. Probeer het opnieuw.",
-                        `Wat was de naam van kamer ${this.vraagIndex + 1}?`,
-                    ],
-                    this.generateChoices()
-                );
-            }
-
-            // Haal de gekozen tekst en het juiste antwoord op
-            const gekozenTekst = this.kamerNamen[choiceId - 1]; // -1 omdat choiceId 1-gebaseerd is
-            const juisteTekst = this.kamerNamen[this.vraagIndex]; // Gebruik vraagIndex voor het juiste antwoord
-
-            console.log(`Gekozen tekst: ${gekozenTekst}`);
-            console.log(`Juiste tekst: ${juisteTekst}`);
-
-            if (gekozenTekst === juisteTekst) {
-                console.log("Correct antwoord gegeven.");
-                this.vraagIndex++; // Ga naar de volgende vraag
-
-                if (this.vraagIndex >= this.kamerNamen.length) {
-                    console.log("Alle vragen correct beantwoord.");
-                    return new TextActionResult([
-                        "Viskas glimlacht: 'Je hebt het mysterie doorgrond.'",
-                        "De lucht verandert. Je voelt dat de laatste deur zich opent.",
-                    ]);
-                }
-
-                return new TalkActionResult(
-                    this,
-                    ["Juist! Volgende vraag:", `Wat was de naam van kamer ${this.vraagIndex + 1}?`],
-                    this.generateChoices()
-                );
-            }
-            else {
-                console.log("Fout antwoord gegeven.");
-                // Blijf bij dezelfde vraag als het antwoord fout is
-                return new TalkActionResult(
-                    this,
-                    [
-                        "Nee... dat klopt niet. Denk goed na en probeer het opnieuw.",
-                        `Wat was de naam van kamer ${this.vraagIndex + 1}?`,
-                    ],
-                    this.generateChoices()
-                );
-            }
+        if (choiceId === 1) {
+            return new TalkActionResult(
+                this,
+                ["Wat was de naam van kamer 1?"],
+                [
+                    new TalkChoice(3, "De kamer van beslissingen"),
+                    new TalkChoice(4, "De mistige gang"),
+                    new TalkChoice(5, "De geheime boekenplank"),
+                    new TalkChoice(6, "De wiskundige val"),
+                ]
+            );
         }
 
-        // Start de quiz
-        console.log("Start de eerste vraag.");
+        if (choiceId === 3) {
+            return new TalkActionResult(
+                this,
+                [
+                    "Correct! Kamer 1 was inderdaad 'De kamer van beslissingen'.",
+                    "Wat was de naam van kamer 2?",
+                ],
+                [
+                    new TalkChoice(7, "De mistige gang"),
+                    new TalkChoice(8, "De geheime boekenplank"),
+                    new TalkChoice(9, "De ontrafelende volgorde"),
+                    new TalkChoice(10, "De kamer van beslissingen"),
+                ]
+            );
+        }
+
+        if (choiceId === 7) {
+            return new TalkActionResult(
+                this,
+                ["Goed gedaan! Kamer 2 was 'De mistige gang'.", "Wat was de naam van kamer 3?"],
+                [
+                    new TalkChoice(11, "De geheime boekenplank"),
+                    new TalkChoice(12, "De wiskundige val"),
+                    new TalkChoice(13, "De mistige gang"),
+                    new TalkChoice(14, "De ontrafelende volgorde"),
+                ]
+            );
+        }
+
+        if (choiceId === 11) {
+            return new TalkActionResult(
+                this,
+                ["Precies! Kamer 3 was 'De geheime boekenplank'.", "Wat was de naam van kamer 4?"],
+                [
+                    new TalkChoice(15, "De wiskundige val"),
+                    new TalkChoice(16, "De kamer van beslissingen"),
+                    new TalkChoice(17, "De mistige gang"),
+                    new TalkChoice(18, "De ontrafelende volgorde"),
+                ]
+            );
+        }
+
+        if (choiceId === 15) {
+            return new TalkActionResult(
+                this,
+                ["Juist! Kamer 4 was 'De wiskundige val'.", "Laatste vraag: Wat was de naam van kamer 5?"],
+                [
+                    new TalkChoice(19, "De ontrafelende volgorde"),
+                    new TalkChoice(20, "De geheime boekenplank"),
+                    new TalkChoice(21, "De kamer van beslissingen"),
+                    new TalkChoice(22, "De mistige gang"),
+                ]
+            );
+        }
+
+        if (choiceId === 19) {
+            return new TextActionResult([
+                "Gefeliciteerd! Je hebt alle kamers correct onthouden.",
+                "Viskas knikt goedkeurend. De waarheid is onthuld.",
+            ]);
+        }
+
+        // Foute antwoorden
+        if ([4, 5, 6, 8, 9, 10, 12, 13, 14, 16, 17, 18, 20, 21, 22].includes(choiceId!)) {
+            return new TextActionResult(["Hmm, dat is niet juist. Probeer het opnieuw en denk goed na."]);
+        }
+
         return new TalkActionResult(
             this,
-            ["Welkom in de laatste uitdaging.", `Wat was de naam van kamer ${this.vraagIndex + 1}?`],
-            this.generateChoices()
+            ["Welkom bij de test van herinnering.", "Ben je klaar om te starten?"],
+            [new TalkChoice(1, "Start de test")]
         );
-    }
-
-    private generateChoices(): TalkChoice[] {
-        // Genereer keuzes voor de speler
-        return this.kamerNamen.map((naam, index) => {
-            return new TalkChoice(index + 1, naam);
-        });
     }
 }

@@ -3,6 +3,7 @@ import { TextActionResult } from "../../game-base/actionResults/TextActionResult
 import { Action } from "../../game-base/actions/Action";
 import { ExamineAction } from "../../game-base/actions/ExamineAction";
 import { TalkAction } from "../../game-base/actions/TalkAction";
+import { SimpleAction } from "../../game-base/actions/SimpleAction"; // toegevoegd
 import { GameObject } from "../../game-base/gameObjects/GameObject";
 import { Room } from "../../game-base/gameObjects/Room";
 import { EliasCharacter } from "../characters/EliasCharacter";
@@ -39,6 +40,7 @@ export class Flashback9Room extends Room {
         return [
             new ExamineAction(),
             new TalkAction(),
+            new SimpleAction("Ga naar de volgende kamer", "Volgende kamer"),
         ];
     }
 }
