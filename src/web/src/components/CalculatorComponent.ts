@@ -2,10 +2,10 @@ import { css, html } from "../helpers/webComponents";
 
 const styles: string = css`
     .modal {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
+        position: fixed;
+        bottom: 20px; 
+        left: 20px; 
+        transform: none;
         background: white;
         padding: 20px;
         box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
