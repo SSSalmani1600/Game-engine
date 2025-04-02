@@ -17,33 +17,93 @@ export class Rekenbord extends Character {
     }
 
     public talk(choiceId?: number): ActionResult | undefined {
+        // Vraag 1
         if (!choiceId || choiceId === 1) {
             return new TalkActionResult(
                 this,
-                ["Wat is 7 × 6?"],
+                ["Wat is 234 + 392?"],
                 [
-                    new TalkChoice(2, "42"),
-                    new TalkChoice(3, "36"),
-                    new TalkChoice(4, "48"),
-                    new TalkChoice(5, "40"),
+                    new TalkChoice(3, "620"),
+                    new TalkChoice(2, "626"), // Correct antwoord
+                    new TalkChoice(5, "610"),
+                    new TalkChoice(4, "630"),
                 ]
             );
         }
 
         if (choiceId === 2) {
-            gameService.getPlayerSession().RekensomSolved = true;
-            return new TextActionResult([
-                "Dat klopt! Goed gedaan!",
-            ]);
+            return new TalkActionResult(
+                this,
+                ["Dat klopt! Goed gedaan!"],
+                [new TalkChoice(6, "Volgende vraag.")]
+            );
         }
 
-        if (choiceId === 3 || choiceId === 4 || choiceId === 5) {
+        if ([3, 4, 5].includes(choiceId)) {
             return new TalkActionResult(
                 this,
                 ["Helaas, dat is niet correct. Probeer het opnieuw."],
+                [new TalkChoice(1, "Opnieuw proberen.")]
+            );
+        }
+
+        // Vraag 2
+        if (choiceId === 6) {
+            return new TalkActionResult(
+                this,
+                ["Wat is 9 × 54?"],
                 [
-                    new TalkChoice(1, "Opnieuw proberen."),
+                    new TalkChoice(10, "480"),
+                    new TalkChoice(8, "450"),
+                    new TalkChoice(7, "486"), // Correct antwoord
+                    new TalkChoice(9, "500"),
                 ]
+            );
+        }
+
+        if (choiceId === 7) {
+            return new TalkActionResult(
+                this,
+                ["Dat klopt! Goed gedaan!"],
+                [new TalkChoice(11, "Volgende vraag.")]
+            );
+        }
+
+        if ([8, 9, 10].includes(choiceId)) {
+            return new TalkActionResult(
+                this,
+                ["Helaas, dat is niet correct. Probeer het opnieuw."],
+                [new TalkChoice(6, "Opnieuw proberen.")]
+            );
+        }
+
+        // Vraag 3
+        if (choiceId === 11) {
+            return new TalkActionResult(
+                this,
+                ["Wat is 231 ÷ 7?"],
+                [
+                    new TalkChoice(14, "34"),
+                    new TalkChoice(12, "33"), // Correct antwoord
+                    new TalkChoice(15, "31"),
+                    new TalkChoice(13, "32"),
+                ]
+            );
+        }
+
+        if (choiceId === 12) {
+            gameService.getPlayerSession().RekensomSolved = true;
+            return new TextActionResult([
+                "Dat klopt! Goed gedaan!",
+                "Je kan nu naar de volgende kamer.",
+            ]);
+        }
+
+        if ([13, 14, 15].includes(choiceId)) {
+            return new TalkActionResult(
+                this,
+                ["Helaas, dat is niet correct. Probeer het opnieuw."],
+                [new TalkChoice(11, "Opnieuw proberen.")]
             );
         }
 
