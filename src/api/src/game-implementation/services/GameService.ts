@@ -23,6 +23,10 @@ import { WoordBord } from "../characters/woordenbord";
 import { Kast } from "../items/kast";
 import { Flashback9Room } from "../rooms/Flashbackroom9";
 import { EliasCharacter } from "../characters/EliasCharacter";
+import { puzzelKamer6 } from "../rooms/puzzelKamer6";
+import { Joker } from "../characters/jokerCharacter";
+import { Deur } from "../items/door";
+import { TvRemote } from "../items/TvRemote";
 
 /**
  * Implementation of the game service used to operate the game engine
@@ -41,6 +45,7 @@ export class GameService extends BaseGameService<PlayerSession> {
         this.registerGameObject(FlashbackRoom2);
         this.registerGameObject(kamer5);
         this.registerGameObject(Tvkamer);
+        this.registerGameObject(puzzelKamer6);
 
         // Items
         this.registerGameObject(WoordBord);
@@ -51,11 +56,14 @@ export class GameService extends BaseGameService<PlayerSession> {
         this.registerGameObject(PenItem);
         this.registerGameObject(TVItem);
         this.registerGameObject(RemoteItem);
+        this.registerGameObject(Deur);
+        this.registerGameObject(TvRemote);
 
         // Characters
         this.registerGameObject(MysteriousMan);
         this.registerGameObject(ShadowmanCharacter);
         this.registerGameObject(RenCharacter);
+        this.registerGameObject(Joker);
         this.registerGameObject(EliasCharacter);
 
         // Actions
@@ -78,6 +86,12 @@ export class GameService extends BaseGameService<PlayerSession> {
      */
     public createNewPlayerSession(): PlayerSession {
         return {
+            completedJokerPuzzle: false,
+            knowsAboutdoor: false,
+            completedMultiSelect: false,
+            someCondition: false,
+            puzzleCompleted: false,
+            hasCompletedAllPuzzles: false,
             currentRoom: StartupRoom.Alias,
             inventory: [],
             knowsAboutTV: false,
