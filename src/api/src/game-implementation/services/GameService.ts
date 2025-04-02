@@ -27,8 +27,6 @@ import { Kast } from "../items/kast";
 import { Flashback9Room } from "../rooms/Flashbackroom9";
 import { EliasCharacter } from "../characters/EliasCharacter";
 import { Rekenbord } from "../characters/RekenBord";
-import { KeypadItem } from "../items/KeypadItem";
-
 /**
  * Implementation of the game service used to operate the game engine
  */
@@ -61,7 +59,6 @@ export class GameService extends BaseGameService<PlayerSession> {
         this.registerGameObject(PenItem);
         this.registerGameObject(TVItem);
         this.registerGameObject(RemoteItem);
-        this.registerGameObject(KeypadItem);
 
         // Characters
         this.registerGameObject(MysteriousMan);
