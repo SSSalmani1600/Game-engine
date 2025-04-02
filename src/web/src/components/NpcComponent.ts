@@ -88,7 +88,7 @@ export class NpcComponent extends HTMLElement {
 
         submitButton.addEventListener("click", async () => {
             if (!inputElement.value.trim()) {
-                this.showFeedback("🔑 Please enter a code", feedbackDiv);
+                this.showFeedback("🔑 Voer een code in", feedbackDiv);
                 return;
             }
 
