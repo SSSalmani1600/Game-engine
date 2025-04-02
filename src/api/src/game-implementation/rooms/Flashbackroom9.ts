@@ -3,7 +3,7 @@ import { TextActionResult } from "../../game-base/actionResults/TextActionResult
 import { Action } from "../../game-base/actions/Action";
 import { ExamineAction } from "../../game-base/actions/ExamineAction";
 import { TalkAction } from "../../game-base/actions/TalkAction";
-import { SimpleAction } from "../../game-base/actions/SimpleAction";
+import { SimpleAction, Simple } from "../../game-base/actions/SimpleAction";
 import { GameObject } from "../../game-base/gameObjects/GameObject";
 import { Room } from "../../game-base/gameObjects/Room";
 import { EliasCharacter } from "../characters/EliasCharacter";
@@ -11,7 +11,7 @@ import { gameService } from "../../global";
 import { PlayerSession } from "../types";
 import { Kamer10 } from "./Kamer10";
 
-export class Flashback9Room extends Room {
+export class Flashback9Room extends Room implements Simple {
     public static readonly Alias: string = "Flashback9";
     private elias: EliasCharacter;
 
