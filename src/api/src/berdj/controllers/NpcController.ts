@@ -4,16 +4,26 @@ export class NpcController {
     public CheckCode(req: Request, res: Response): void {
         const code: string = req.params.code;
 
-        if (code === "studykamer1") {
-            res.json ({
+        if (code === "studiekamer") {
+            res.json({
                 correct: true,
-                message: "test",
+                message: `
+                **Hints voor de vragen:**
+                
+                1. **Vraag 1:** 
+                    - Hint: Ze worden vaak de ‘krachtcentrales’ van de cel genoemd. ⚡
+                
+                2. **Vraag 2:**
+                    - Hint: Het was een van de grootste oorlogen in de geschiedenis, vaak aangeduid als 'de oorlog die een einde zou maken aan alle oorlogen'. 🌍
+
+                3. **Vraag 3:**
+                    - Hint: Het is bekend als de stad van de liefde en de Eiffeltoren. 🗼`,
             });
         }
         else {
-            res.json ({
+            res.json({
                 correct: false,
-                message: "Incorrect code. Try again!",
+                message: "Ongeldige code. Probeer het opnieuw!",
             });
         }
     }
