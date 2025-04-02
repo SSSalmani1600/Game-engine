@@ -4,6 +4,12 @@
  * @remarks Can only contain JSON data types
  */
 export type PlayerSession = {
+    completedJokerPuzzle: unknown;
+    knowsAboutdoor: boolean;
+    completedMultiSelect: boolean;
+    someCondition: unknown;
+    puzzleCompleted: boolean;
+    hasCompletedAllPuzzles: unknown;
     penPicked: boolean;
     /** Alias of the room the player is in */
     currentRoom: string;
