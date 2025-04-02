@@ -13,4 +13,4 @@ router.get("/", (_, res) => {
 // Forward endpoints to other routers
 router.use("/game", gameRouter);
 
-router.use("/keypad", CalculatorRouter);
+router.use("/calculator", CalculatorRouter);
