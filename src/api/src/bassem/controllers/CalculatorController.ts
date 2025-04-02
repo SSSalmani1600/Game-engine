@@ -8,7 +8,6 @@ export class CalculatorController {
             // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
             const result: number = eval(som);
             res.json({ somAntwoord: result.toString() });
-            console.log(`Received calculation request with som: ${som}`);
         }
         catch {
             res.status(400).json({ error: "Invalid calculation" });

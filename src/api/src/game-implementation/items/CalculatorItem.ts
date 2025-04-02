@@ -22,7 +22,7 @@ export class CalculatorItem extends Item implements Examine, Open {
 
     public examine(): ActionResult | undefined {
         return new TextActionResult([
-            "Rekenmachine. handige tool om te hebben.",
+            "Rekenmachine, handige tool om te hebben.",
             "Je kunt het gebruiken om de sommen op te lossen.",
         ]);
     }
