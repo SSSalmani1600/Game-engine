@@ -113,7 +113,6 @@ export class GameService extends BaseGameService<PlayerSession> {
             Flashback7Done: false,
             Flashback7ChangePic: false,
             RekensomSolved: false,
-            somAntwoord: "",
         };
     }
 
