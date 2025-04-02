@@ -18,7 +18,7 @@ export class puzzelKamer6 extends Room {
     }
 
     public name(): string {
-        return "flashback";
+        return "studiekamer";
     }
 
     public images(): string[] {
