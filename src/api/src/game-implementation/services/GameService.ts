@@ -40,8 +40,6 @@ export class GameService extends BaseGameService<PlayerSession> {
         this.registerGameObject(Flashback9Room);
         this.registerGameObject(Kamer10);
 
-
-
         // Items
         this.registerGameObject(ContractItem);
         this.registerGameObject(PenItem);
@@ -54,7 +52,6 @@ export class GameService extends BaseGameService<PlayerSession> {
         this.registerGameObject(RenCharacter);
         this.registerGameObject(EliasCharacter);
         this.registerGameObject(Viskas);
-
 
         // Actions
         this.registerAction(PickUpAction);

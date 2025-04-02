@@ -25,9 +25,7 @@ export class Flashback9Room extends Room {
 
     public examine(): ActionResult | undefined {
         return new TextActionResult([
-            `De kamer was donker, slechts zwak verlicht door de glans van oude foto’s aan de muur. Mijn ademhaling versnelde toen mijn ogen de gezichten herkenden. Een vrouw. Een kind. Mijn vrouw. Mijn dochter. Een golf van emotie overspoelde me. 
-            Hoe lang was het geleden sinds ik hen voor het laatst had gezien? Sinds ik hen had verloren? Mijn vingers gleden over de vergeelde foto's, en herinneringen stroomden terug, door de barrière in mijn geest heen. 
-            Dit was waarvoor ik alles had gedaan, en toch had ik hen in mijn blinde ambitie weggejaagd. Maar misschien... misschien was het nog niet te laat. Misschien kon ik ontsnappen. Terugkeren naar wat echt belangrijk was.`,
+            "De kamer was schemerig, verlicht door oude foto's aan de muur. Mijn adem stokte toen ik hun gezichten herkende — mijn vrouw, mijn dochter. Herinneringen braken door de muur in mijn hoofd. Hierom had ik alles gedaan… en alles verloren. Maar misschien was het nog niet te laat. Misschien kon ik nog terug.",
         ]);
     }
 

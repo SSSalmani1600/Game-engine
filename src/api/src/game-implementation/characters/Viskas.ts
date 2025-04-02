@@ -10,10 +10,10 @@ export class Viskas extends Character {
 
     private kamerNamen: string[] = [
         "De kamer van beslissingen", // Correct voor vraag 1
-        "De mistige gang",           // Correct voor vraag 2
-        "De geheime boekenplank",    // Correct voor vraag 3
-        "De wiskundige val",         // Correct voor vraag 4
-        "De ontrafelende volgorde"   // Correct voor vraag 5
+        "De mistige gang", // Correct voor vraag 2
+        "De geheime boekenplank", // Correct voor vraag 3
+        "De wiskundige val", // Correct voor vraag 4
+        "De ontrafelende volgorde", // Correct voor vraag 5
     ];
 
     public constructor() {
@@ -37,7 +37,7 @@ export class Viskas extends Character {
                     this,
                     [
                         "Ongeldige keuze. Probeer het opnieuw.",
-                        `Wat was de naam van kamer ${this.vraagIndex + 1}?`
+                        `Wat was de naam van kamer ${this.vraagIndex + 1}?`,
                     ],
                     this.generateChoices()
                 );
@@ -58,26 +58,24 @@ export class Viskas extends Character {
                     console.log("Alle vragen correct beantwoord.");
                     return new TextActionResult([
                         "Viskas glimlacht: 'Je hebt het mysterie doorgrond.'",
-                        "De lucht verandert. Je voelt dat de laatste deur zich opent."
+                        "De lucht verandert. Je voelt dat de laatste deur zich opent.",
                     ]);
                 }
 
                 return new TalkActionResult(
                     this,
-                    [
-                        "Juist! Volgende vraag:",
-                        `Wat was de naam van kamer ${this.vraagIndex + 1}?`
-                    ],
+                    ["Juist! Volgende vraag:", `Wat was de naam van kamer ${this.vraagIndex + 1}?`],
                     this.generateChoices()
                 );
-            } else {
+            }
+            else {
                 console.log("Fout antwoord gegeven.");
                 // Blijf bij dezelfde vraag als het antwoord fout is
                 return new TalkActionResult(
                     this,
                     [
                         "Nee... dat klopt niet. Denk goed na en probeer het opnieuw.",
-                        `Wat was de naam van kamer ${this.vraagIndex + 1}?`
+                        `Wat was de naam van kamer ${this.vraagIndex + 1}?`,
                     ],
                     this.generateChoices()
                 );
@@ -88,10 +86,7 @@ export class Viskas extends Character {
         console.log("Start de eerste vraag.");
         return new TalkActionResult(
             this,
-            [
-                "Welkom in de laatste uitdaging.",
-                `Wat was de naam van kamer ${this.vraagIndex + 1}?`
-            ],
+            ["Welkom in de laatste uitdaging.", `Wat was de naam van kamer ${this.vraagIndex + 1}?`],
             this.generateChoices()
         );
     }
