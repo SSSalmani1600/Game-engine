@@ -1,3 +1,4 @@
+import { RekensomRoom } from "../../game-implementation/rooms/RekensomRoom8";
 import { WoordPuzzelRoom } from "../../game-implementation/rooms/woordpuzzelRoom";
 import { PlayerSession } from "../../game-implementation/types";
 import { gameService } from "../../global";
@@ -42,6 +43,10 @@ export class TalkAction extends Action {
         const playerSession: PlayerSession = gameService.getPlayerSession();
         if (playerSession.currentRoom === WoordPuzzelRoom.Alias) {
             return "Ga naar";
+        }
+
+        if (playerSession.currentRoom === RekensomRoom.Alias) {
+            return "interacteer met";
         }
         return "Praat met";
     }

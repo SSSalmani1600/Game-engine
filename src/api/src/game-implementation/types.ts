@@ -25,6 +25,8 @@ export type PlayerSession = {
     searchingHint: boolean;
     penPicked_2: boolean;
     woordPuzzelklaar: boolean;
+    knowsAboutBoard: boolean;
     Flashback7Done: boolean;
     Flashback7ChangePic: boolean;
+    RekensomSolved: boolean;
 };
