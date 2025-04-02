@@ -4,12 +4,20 @@ import { TalkActionResult } from "../../game-base/actionResults/TalkActionResult
 import { TalkChoice } from "../../game-base/actions/TalkAction";
 import { gameService } from "../../global";
 import { TextActionResult } from "../../game-base/actionResults/TextActionResult";
+import { Examine } from "../../game-base/actions/ExamineAction";
 
-export class Rekenbord extends Character {
+export class Rekenbord extends Character implements Examine {
     public static readonly Alias: string = "Rekenbord";
 
     public constructor() {
         super(Rekenbord.Alias);
+    }
+
+    public examine(): ActionResult | undefined {
+        return new TextActionResult([
+            "Het rekenbord ziet eruit als een oud schoolbord, met krijt en een spons erbij.",
+            "Er staan enkele wiskundige sommen op geschreven.",
+        ]);
     }
 
     public name(): string {
