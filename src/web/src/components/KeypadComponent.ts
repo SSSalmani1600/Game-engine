@@ -61,7 +61,6 @@ const styles: string = css`
         cursor: pointer;
     }
 `;
-
 export class KeypadComponent extends HTMLElement {
     private keypadService: KeypadService = new KeypadService();
 
@@ -145,11 +144,9 @@ export class KeypadComponent extends HTMLElement {
                 const isCodeCorrect: boolean = await this.keypadService.checkCode(this.inputValue);
 
                 if (isCodeCorrect) {
-                    console.log("Correct code!");
                     this.removeKeypad();
                 }
                 else {
-                    console.log("Incorrect code!");
                     this.inputValue = "";
                     this.updateDisplay();
                 }

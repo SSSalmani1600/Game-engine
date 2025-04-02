@@ -29,4 +29,5 @@ export type PlayerSession = {
     Flashback7Done: boolean;
     Flashback7ChangePic: boolean;
     RekensomSolved: boolean;
+    somAntwoord: string;
 };

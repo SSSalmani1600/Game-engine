@@ -3,13 +3,14 @@ import { TextActionResult } from "../../game-base/actionResults/TextActionResult
 import { Action } from "../../game-base/actions/Action";
 import { ExamineAction } from "../../game-base/actions/ExamineAction";
 import { Simple, SimpleAction } from "../../game-base/actions/SimpleAction";
-import { TalkAction } from "../../game-base/actions/TalkAction";
+// import { TalkAction } from "../../game-base/actions/TalkAction";
 import { GameObject } from "../../game-base/gameObjects/GameObject";
 import { Room } from "../../game-base/gameObjects/Room";
 import { gameService } from "../../global";
 import { OpenAction } from "../actions/OpenAction";
-import { Rekenbord } from "../characters/RekenBord";
+// import { Rekenbord } from "../characters/RekenBord";
 import { BordItem } from "../items/BordItem";
+import { KeypadItem } from "../items/KeypadItem";
 import { PlayerSession } from "../types";
 import { Flashback9Room } from "./Flashbackroom9";
 
@@ -36,8 +37,16 @@ export class RekensomRoom extends Room implements Simple {
     public objects(): GameObject[] {
         return [
             new BordItem(),
-            new Rekenbord(),
+            new KeypadItem(),
+            // new Rekenbord(),
         ];
+    }
+
+    public solvePuzzle(code: string): boolean {
+        const playerSession: PlayerSession = gameService.getPlayerSession();
+        const somAntwoord: PlayerSession = playerSession.somAntwoord;
+console.log("somAntwoord", somAntwoord);
+        return false;
     }
 
     public actions(): Action[] {
@@ -45,8 +54,9 @@ export class RekensomRoom extends Room implements Simple {
 
         const actions: Action[] = [
             new ExamineAction(),
-            new TalkAction(),
+            // new TalkAction(),
             new OpenAction(),
+            new SimpleAction("checkanswer", "check answer"),
         ];
 
         if (playerSession.RekensomSolved) {
@@ -74,6 +84,24 @@ export class RekensomRoom extends Room implements Simple {
 
             return room.examine();
         }
+
+        if (alias === "checkanswer") {
+            const playerSession: PlayerSession = gameService.getPlayerSession();
+
+            if (this.solvePuzzle(code)) {
+                playerSession.RekensomSolved = true;
+                return new TextActionResult([
+                    "Dat klopt! Goed gedaan!",
+                    "De deur naar de volgende kamer is nu open.",
+                ]);
+            }
+            else {
+                return new TextActionResult([
+                    "Dat is niet het juiste antwoord. Probeer het opnieuw.",
+                ]);
+            }
+        }
+
         return undefined;
     }
 }

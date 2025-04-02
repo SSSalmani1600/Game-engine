@@ -3,8 +3,8 @@ import { ActionResult } from "../../game-base/actionResults/ActionResult";
 import { Item } from "../../game-base/gameObjects/Item";
 import { Examine } from "../../game-base/actions/ExamineAction";
 import { gameService } from "../../global";
-import { SwitchPageActionResult } from "../actionResults/SwitchPageActionResult";
 import { Open } from "../actions/OpenAction";
+import { PlayerSession } from "../types";
 
 export class BordItem extends Item implements Examine, Open {
     public static readonly Alias: string = "BordItem";
@@ -18,16 +18,20 @@ export class BordItem extends Item implements Examine, Open {
     }
 
     public open(): ActionResult | undefined {
-        return new SwitchPageActionResult("keypad");
+        return undefined;
     }
 
     public examine(): ActionResult | undefined {
-        gameService.getPlayerSession().knowsAboutBoard = true;
+        const playerSession: PlayerSession = gameService.getPlayerSession();
+        if (playerSession.RekensomSolved) {
+            return new TextActionResult([
+                "Dat klopt! Goed gedaan!",
+                "De deur naar de volgende kamer is nu open.",
+            ]);
+        }
         return new TextActionResult([
-            `
-            Een groot bord met een rekensom erop.
-            Wat is 203 + 234?
-            `,
+            "Een groot bord met een rekensom erop.",
+            "Wat is 7 × 6?",
         ]);
     }
 }

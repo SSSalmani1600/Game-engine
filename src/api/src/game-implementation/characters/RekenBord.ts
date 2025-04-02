@@ -29,24 +29,34 @@ export class Rekenbord extends Character {
         }
 
         if (choiceId === 2) {
-            gameService.getPlayerSession().RekensomSolved = true;
-            return new TextActionResult([
-                "Dat klopt! Goed gedaan!",
-            ]);
-        }
-
-        if (choiceId === 3 || choiceId === 4 || choiceId === 5) {
-            return new TalkActionResult(
-                this,
-                ["Helaas, dat is niet correct. Probeer het opnieuw."],
-                [
-                    new TalkChoice(1, "Opnieuw proberen."),
-                ]
-            );
-        }
-
-        if (choiceId === 2) {
             return new SwitchPageActionResult("keypad");
+            gameService.getPlayerSession().RekensomSolved = true;
+        }
+
+        if (gameService.getPlayerSession().RekensomSolved) {
+            // eslint-disable-next-line @typescript-eslint/typedef
+            const rekenbord = gameService.getGameObjectByAlias(Rekenbord.Alias);
+            if (rekenbord) {
+                return gameService.executeAction("talk:Rekenbord:3", [rekenbord]);
+            }
+        }
+
+        if (choiceId === 3) {
+            if (gameService.getPlayerSession().RekensomSolved) {
+                return new TextActionResult([
+                    "Dat klopt! Goed gedaan!",
+                    "De deur naar de volgende kamer is nu open.",
+                ]);
+            }
+            else {
+                return new TalkActionResult(
+                    this,
+                    ["Helaas, dat is niet correct. Probeer het opnieuw."],
+                    [
+                        new TalkChoice(2, "Gebruik Keypad"),
+                    ]
+                );
+            }
         }
 
         return undefined;
