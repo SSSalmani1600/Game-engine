@@ -1,6 +1,7 @@
 **Software Testplan**
 
 **Kamer 5**
+
 In kamer 5 is er een karakter genaamd Ren en een tv. De beschikbare acties zijn:
 - **Examine** (onderzoeken)
 - **Open** (openen)
@@ -29,6 +30,7 @@ In de flashback kamer is er een afstandsbediening (remote). De beschikbare actie
 ---
 
 **Kamer 6**
+
 In kamer 6 is er een karakter genaamd Joker, een deur en een afstandsbediening (remote). De beschikbare acties zijn:
 - **Examine** (onderzoeken)
 - **Open** (openen)
@@ -40,7 +42,7 @@ In kamer 6 is er een karakter genaamd Joker, een deur en een afstandsbediening (
 2. Tijdens het oplossen van de puzzel moet je met Ren praten (**TalkAction**) om hulp te krijgen.
 3. Als je een fout antwoord kiest, krijg je de melding *"Helaas, probeer opnieuw."* en verschijnt er een knop met *"Probeer opnieuw"*.
 4. Na het correct oplossen van de puzzel, kun je de deur openen met de **OpenAction**.
-5. Wanneer je de afstandsbediening onderzoekt (**ExamineAction**), krijg je een code. Deze code kan worden gebruikt in de **NpcCompente** voor hints.
+5. Wanneer je de afstandsbediening onderzoekt (**ExamineAction**), krijg je een code. Deze code kan worden gebruikt in de **NpcComponent** voor hints.
 6. **Foutmeldingen:**
    - Als je de **TalkAction** op de deur probeert, krijg je de melding: *"It doesn’t make sense."*
    - Als je de **OpenAction** op Joker probeert, krijg je dezelfde melding: *"It doesn’t make sense."*
@@ -50,10 +52,45 @@ In kamer 6 is er een karakter genaamd Joker, een deur en een afstandsbediening (
 
 ---
 
-**NpcCompente**
-De **NpcCompente** geeft hints om puzzels op te lossen.
+**NpcComponent**
+De **NpcComponent** geeft hints om puzzels op te lossen.
 
 **Testscenario:**
 1. Als je de juiste code invoert, krijg je een hint om je te helpen met het oplossen van de puzzel.
 2. Als je geen code invoert, krijg je een melding: *"Voer een code in."*
 3. Als je een verkeerde code invoert, krijg je een melding: *"Foute code."*
+
+---
+
+**Kamer 7**
+
+In kamer 7 is er een karakter genaamd mysterieuze man. De beschikbare acties zijn: 
+- **Examineren** 
+- **Praat met**
+- **Volgende kamer**
+
+**Testscenario:**
+Om de kamer te voltooien moet je de dialoog met de mystereuze man character doorlopen.
+Je krijgt meerdere dialoog opties waarmee je kan communiceren met de character.
+Bij elke keuze krijg je een logische reactie van de character.
+Wanneer je de dialoog doorloopt krijg je de knop **Volgende kamer** te zien.
+Wanneer je op de knop drukt ga je naar de volgende kamer.
+
+---
+
+**Kamer 8**
+
+In de kamer heb je twee items: Reken bord en een rekenmachine: De beschikbare acties zijn:
+- **Examineren** 
+- **Interacteer met**
+- **Open**
+- **Volgende kamer**
+
+**Testscenario:**
+Om de kamer te voltooien je de reken sommen oplossen.
+je krijgt 3 verschillende sommen en per som krijg je 4 keuzes.
+Wanneer je de som oplost krijg je een melding dat je de som goed hebt opgelost.
+Wanneer je de som fout oplost krijg je een melding dat je het fout hebt.
+Wanner je de som fout oplost krijg je de optie om het opnieuw te proberen.
+Je kan een rekenmachine op het scherm openen die je kan gebruiken om de sommen op te lossen.
+Wanneer je alle sommen oplost krijg je de knop **Volgende kamer** te zien.
