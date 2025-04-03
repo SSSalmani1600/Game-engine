@@ -76,7 +76,7 @@ export class NpcComponent extends HTMLElement {
                 }
             </style>
             <div class="npc-container">
-                <input type="text" class="npc-input" placeholder="Enter secret code..." />
+                <input type="text" class="npc-input" placeholder="Voer de geheime code in..." />
                 <button class="npc-submit">Verify Code</button>
                 <div class="feedback"></div>
             </div>
