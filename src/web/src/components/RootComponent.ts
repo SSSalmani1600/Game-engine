@@ -53,9 +53,11 @@ export class RootComponent extends HTMLElement {
      */
     private renderCurrentPage(): HTMLElement {
         switch (this._currentPage) {
-            // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+            case Page.Calculator:
+                return html`<div><game-canvas></game-canvas><game-calculator></game-calculator></div>`;
+
             case Page.Canvas:
-                return html`<game-canvas></game-canvas><game-click></game-click>`;
+                return html`<game-canvas></game-canvas>`;
 
             default:
                 return html`<game-notfound page="${this._currentPage}"></game-notfound>`;

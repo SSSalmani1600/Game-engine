@@ -46,7 +46,7 @@ export class RemoteItem extends Item implements Open, nextRoom {
 
         playerSession.previousRoom = playerSession.currentRoom;
 
-        playerSession.currentRoom = "Flashback7";
+        playerSession.currentRoom = "kamer6";
 
         return new TextActionResult([
             `De geur van koude lucht en papier vulde de bank, terwijl ik daar stond, mijn hart bonzend in mijn borst. Stapels brieven lagen voor me—onbetaalde rekeningen, dreigende waarschuwingen. Mijn handen trilden. Wat nu?
