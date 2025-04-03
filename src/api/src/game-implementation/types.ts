@@ -26,6 +26,7 @@ export type PlayerSession = {
     tvaan: boolean;
     tvOff: boolean;
     previousRoom: string;
+    Flashback9Done: boolean;
     penPuzzel: boolean;
     viewedWall: boolean;
     searchingHint: boolean;

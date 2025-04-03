@@ -161,47 +161,291 @@ Opdracht: Onderzoek de datastroom in jouw applicatie en gebruik deze inzichten o
 
 ## Beveiliging van de infrastructuur
 
-### Stap 6: Beveiliging van systemen
-Om systemen veilig in te richten, kunnen de volgende maatregelen worden genomen:
-### *Bronnen:* 
-- [1](https://expressjs.com/en/advanced/best-practice-security.html)
-- [2](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Website_security)  
-- [3](https://www.youtube.com/watch?v=dZ2CkvxuWIo)
-- [4](https://www.youtube.com/watch?v=6NlsWDjIS7w)
-- [5](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html)
+**Stap 6: Omschrijf hoe de systemen veilig ingericht kunnen worden**
+``` mark down
+De Express.js-server biedt mogelijkheden om de infrastructuur veiliger te maken. Onderzoek en beschrijf welke beveiligingen je kunt implementeren, zoals:
 
-#### HTTPS
-- Alle communicatie tussen de server en de gebruiker wordt versleuteld met HTTPS. Dit voorkomt dat gegevens worden onderschept of gemanipuleerd tijdens de overdracht.
-- **HSTS (HTTP Strict Transport Security)**: Wij **willen** HSTS implementeren om ervoor te zorgen dat browsers altijd HTTPS gebruiken. Dit voorkomt downgrade-aanvallen.
+- bron: https://expressjs.com/en/advanced/best-practice-security.html
+- video: https://www.youtube.com/watch?v=dZ2CkvxuWIo
+- Video: https://www.youtube.com/watch?v=6NlsWDjIS7w
+## 1. Gebruik Transport Layer Security (TLS)
 
-#### Inputvalidatie
-- Gebruikersinvoer wordt gecontroleerd en gefilterd om schadelijke gegevens, zoals SQL-injecties en cross-site scripting (XSS), te voorkomen. Dit zorgt ervoor dat alleen veilige en verwachte gegevens worden verwerkt.
+### Wat is TLS?
+Transport Layer Security (TLS) is de opvolger van SSL en zorgt voor versleutelde communicatie tussen client en server. Dit voorkomt dat gevoelige gegevens, zoals wachtwoorden en persoonlijke informatie, onderschept worden door aanvallers.
 
-#### Rate limiting
-- Het aantal verzoeken dat een gebruiker binnen een bepaalde periode kan indienen, wordt beperkt. Dit helpt overbelasting van de server te voorkomen en beschermt tegen misbruik, zoals brute-force aanvallen en DDoS-aanvallen.
+### Waarom is TLS belangrijk?
+Zelfs als een verzoek via Ajax of een POST-aanroep niet zichtbaar is in de browser, kan het nog steeds kwetsbaar zijn voor man-in-the-middle (MITM) aanvallen en pakket sniffing als het onbeveiligd wordt verzonden.
 
-#### CORS (Cross-Origin Resource Sharing)
-- De CORS-instellingen zijn aangepast om alleen verzoeken van specifieke, vertrouwde domeinen toe te staan.
-- **Betekenis van `access-control-allow-origin: *`**:  
-  De header `access-control-allow-origin: *` staat toe dat verzoeken vanaf **elk domein** worden toegestaan. Dit betekent dat elke website of applicatie toegang heeft tot je API. Hoewel dit handig kan zijn tijdens ontwikkeling, is het **onveilig voor productieomgevingen**, omdat het kwaadwillende websites in staat stelt gevoelige gegevens te benaderen of misbruik te maken van je API.
-- **Onze aanpak**:  
-  Wij willen de CORS-instellingen aanpassen om alleen verzoeken van specifieke, vertrouwde domeinen toe te staan. Dit beperkt de toegang tot je API en verhoogt de beveiliging.
+-   Environment variables: Gebruik .env-bestanden om gevoelige gegevens zoals wachtwoorden en API-keys veilig te beheren. 
+```
+## Hoe systemen veilig ingericht kunnen worden
 
-#### Environment variables
-- Gevoelige gegevens, zoals wachtwoorden en API-sleutels, worden opgeslagen in `.env`-bestanden. Dit voorkomt dat deze informatie in de broncode terechtkomt en maakt het beheer en de beveiliging ervan eenvoudiger.
+Een Express.js-server biedt diverse mogelijkheden om de infrastructuur te beveiligen. Hieronder worden de belangrijkste maatregelen beschreven over waarom elke stap essentieel is voor de veiligheid.
 
-#### Database en login
-- Momenteel wordt er **geen database** gebruikt in dit project. Daarom zijn maatregelen zoals SQL-injectiepreventie niet van toepassing.
-- Als we in de toekomst een database **willen gebruiken**, zullen we aanvullende beveiligingsmaatregelen implementeren, zoals:
-  - Het hashen van wachtwoorden.
-  - Het gebruik van prepared statements.
+---
 
-#### Onderbouwing met bronnen
-- **HTTPS en HSTS**: Gebaseerd op [Express.js Security Best Practices](https://expressjs.com/en/advanced/best-practice-security.html), die het belang van HTTPS en HSTS benadrukken.
-- **CORS**: Gebaseerd op [MDN Web Docs: CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS), die uitleggen waarom `access-control-allow-origin: *` onveilig is.
-- **Rate limiting**: Gebaseerd op [kinsta: api-rate-limiting](https://kinsta.com/nl/kennisbank/api-rate-limiting/), die het belang van rate limiting voor beveiliging benadrukt.
-- **Inputvalidatie**: Gebaseerd op [OWASP Input Validation](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html), die het belang van inputvalidatie benadrukt.
-- **Environment variables**: Gebaseerd op [12 Factor App: Config](https://12factor.net/config), die het gebruik van omgevingsvariabelen aanbevelen voor het opslaan van gevoelige gegevens.
+### 1. Inputvalidatie
+
+**Waarom het veilig is:**  
+Ongevalideerde gebruikersinput is een van de meest voorkomende kwetsbaarheden in webapplicaties. Het kan leiden tot injectie-aanvallen zoals SQL-injectie, waarbij aanvallers schadelijke SQL-query's injecteren, of cross-site scripting (XSS), waarbij kwaadaardige scripts worden uitgevoerd in de browser van de gebruiker. Door input te valideren en te sanitiseren, wordt voorkomen dat onverwachte of schadelijke data wordt verwerkt.
+
+**Hoe het werkt:**  
+- Bibliotheken zoals `express-validator` controleren of de invoer voldoet aan verwachte patronen (bijvoorbeeld een geldig e-mailadres of telefoonnummer).  
+- Sanitisatie verwijdert of vervangt ongewenste karakters, zoals HTML-tags of JavaScript-code, die gebruikt kunnen worden voor XSS-aanvallen.  
+- Parameterized queries of ORM's zoals Sequelize voorkomen SQL-injecties door ervoor te zorgen dat gebruikersinput niet rechtstreeks in SQL-query's wordt ingevoegd.
+
+**Voorbeeld:**  
+```javascript
+const { body, validationResult } = require("express-validator");
+app.post("/user", [
+    body("email").isEmail(),
+    body("password").isLength({ min: 8 })
+], (req, res) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+        return res.status(400).json({ errors: errors.array() });
+    }
+    // Verwerk veilige invoer
+});
+```
+
+---
+
+### 2. Rate Limiting
+
+**Waarom het veilig is:**  
+Rate limiting beschermt tegen misbruik en Denial-of-Service (DoS)-aanvallen door het aantal aanvragen per gebruiker of IP-adres te beperken. Zonder rate limiting kan een aanvaller duizenden verzoeken per seconde sturen, waardoor de server overbelast raakt en onbeschikbaar wordt voor legitieme gebruikers.
+
+**Hoe het werkt:**  
+- De `express-rate-limit` middleware houdt bij hoeveel verzoeken een IP-adres heeft gedaan binnen een bepaalde tijd (bijvoorbeeld 100 verzoeken per 15 minuten).  
+- Als de limiet wordt overschreden, krijgt de gebruiker een foutmelding en wordt verdere toegang tijdelijk geblokkeerd.
+
+**Voorbeeld:**  
+```javascript
+const rateLimit = require("express-rate-limit");
+const limiter = rateLimit({
+    windowMs: 15 * 60 * 1000, // 15 minuten
+    max: 100, // Max 100 verzoeken per IP
+    message: "Te veel verzoeken, probeer het later opnieuw."
+});
+app.use(limiter);
+```
+
+---
+
+### 3. CORS (Cross-Origin Resource Sharing)
+
+**Waarom het veilig is:**  
+CORS-beperkingen voorkomen dat externe domeinen ongeautoriseerde toegang krijgen tot de API. Zonder CORS-beperkingen kan een kwaadwillende website verzoeken sturen naar jouw API, wat kan leiden tot datalekken of misbruik van functionaliteiten.
+
+**Hoe het werkt:**  
+- De `cors`-middleware bepaalt welke domeinen toegang hebben tot de API.  
+- Alleen verzoeken van vertrouwde domeinen (bijvoorbeeld `https://jouwdomein.com`) worden toegestaan.  
+- Methoden zoals `GET`, `POST`, `PUT` en `DELETE` kunnen worden beperkt tot specifieke use cases.
+
+**Voorbeeld:**  
+```javascript
+const cors = require("cors");
+app.use(cors({
+    origin: "https://jouwdomein.com", // Alleen verzoeken van dit domein toestaan
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    credentials: true
+}));
+```
+
+---
+
+### 4. Environment Variables
+
+**Waarom het veilig is:**  
+Gevoelige gegevens zoals API-sleutels, wachtwoorden en database-URL's mogen nooit in de code worden opgeslagen, omdat dit risico's met zich meebrengt als de code wordt gelekt of gepubliceerd. Environment variables zorgen ervoor dat deze gegevens veilig worden opgeslagen en alleen toegankelijk zijn voor geautoriseerde processen.
+
+**Hoe het werkt:**  
+- Gevoelige gegevens worden opgeslagen in een `.env`-bestand, dat niet wordt meegestuurd met de code (bijvoorbeeld via `.gitignore`).  
+- De `dotenv`-bibliotheek laadt deze variabelen tijdens runtime, zodat ze beschikbaar zijn in de applicatie.
+
+**Voorbeeld:**  
+```javascript
+require("dotenv").config();
+const dbPassword = process.env.DB_PASSWORD;
+```
+
+
+---
+
+## 2. Valideer en filter gebruikersinvoer
+
+### Waarom is dit belangrijk?
+Een van de meest voorkomende oorzaken van beveiligingslekken in webapplicaties is onvoldoende validatie van gebruikersinvoer. Dit kan leiden tot aanvallen zoals:
+- SQL-injectie
+- Cross-Site Scripting (XSS)
+- Command Injection
+
+### Hoe bescherm je je app?
+- Gebruik bibliotheken zoals `express-validator` of `Joi` voor inputvalidatie.
+- Escape gebruikersinvoer bij database-interacties om SQL-injecties te voorkomen.
+- Strip onveilige HTML en JavaScript uit invoervelden om XSS-aanvallen te blokkeren.
+- Sta alleen verwachte invoertypes toe (bijvoorbeeld: e-mailadressen mogen geen speciale tekens bevatten).
+
+---
+
+## 3. Beperk verzoeken met rate limiting
+
+### Wat is rate limiting?
+Rate limiting voorkomt dat kwaadwillenden je server overbelasten met een groot aantal verzoeken, wat kan leiden tot:
+- Brute-force aanvallen (op login-systemen)
+- Denial-of-Service (DoS) aanvallen
+
+### Hoe implementeer je rate limiting?
+Gebruik een middleware zoals `express-rate-limit` om het aantal verzoeken per IP te beperken.
+
+```javascript
+const rateLimit = require("express-rate-limit");
+
+const limiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minuten
+  max: 100, // Max 100 verzoeken per IP per window
+  message: "Te veel verzoeken, probeer het later opnieuw."
+});
+
+app.use(limiter);
+```
+
+---
+
+## 4. Beheer Cross-Origin Resource Sharing (CORS) zorgvuldig
+
+### Wat is CORS?
+CORS bepaalt welke domeinen verzoeken mogen maken naar je server. Als dit niet goed is geconfigureerd, kunnen kwaadwillenden gevoelige gegevens stelen via kwaadaardige websites.
+
+### Hoe implementeer je een veilige CORS-configuratie?
+Gebruik het `cors`-pakket in Express en beperk toegang tot vertrouwde domeinen:
+
+```javascript
+const cors = require("cors");
+
+app.use(cors({
+  origin: "https://vertrouwd-domein.com",
+  methods: ["GET", "POST"],
+  credentials: true
+}));
+```
+
+Gebruik **geen** `origin: "*"` in productie, tenzij je bewust een publieke API bouwt.
+
+---
+
+## 5. Gebruik Helmet voor extra beveiliging
+
+### Wat is Helmet?
+Helmet is een middleware die helpt beschermen tegen veelvoorkomende beveiligingsrisico’s door belangrijke HTTP-headers in te stellen.
+
+### Hoe gebruik je Helmet?
+
+```javascript
+const helmet = require("helmet");
+app.use(helmet());
+```
+
+### Welke beveiligingen biedt Helmet?
+- **Content-Security-Policy** → voorkomt XSS-aanvallen.
+- **Strict-Transport-Security (HSTS)** → dwingt HTTPS af.
+- **X-Frame-Options** → voorkomt Clickjacking.
+- **X-XSS-Protection** → helpt tegen Cross-Site Scripting.
+
+Met Helmet kun je eenvoudig beveiligingsheaders aanpassen of uitschakelen als dat nodig is.
+
+---
+
+## 6. Beheer gevoelige gegevens met omgevingsvariabelen
+
+### Waarom is dit belangrijk?
+Sleutels, wachtwoorden en API-tokens mogen nooit in de codebase staan. Als ze in een publiek toegankelijke repository belanden, kunnen aanvallers ze misbruiken.
+
+### Hoe bescherm je gevoelige gegevens?
+- Gebruik een `.env`-bestand om configuratiegegevens op te slaan.
+- Voeg het bestand toe aan `.gitignore` zodat het niet in versiebeheer belandt.
+
+**Voorbeeld .env-bestand:**
+```plaintext
+DB_USER=mydatabaseuser
+DB_PASS=superveiligwachtwoord
+JWT_SECRET=geheimejwtkey
+```
+
+En laad deze variabelen in je app:
+```javascript
+require('dotenv').config();
+console.log(process.env.DB_USER);
+```
+
+---
+
+## 7. Vermijd kwetsbare versies van Express en dependencies
+
+### Waarom is dit belangrijk?
+Oude en niet-ondersteunde versies van Express en andere pakketten bevatten vaak beveiligingslekken die niet meer worden opgelost.
+
+### Hoe zorg je voor veilige dependencies?
+- Gebruik altijd de nieuwste stabiele versie van Express.
+- Controleer kwetsbaarheden met:
+
+```bash
+npm audit
+```
+
+- Gebruik een tool zoals Snyk om updates te monitoren en automatisch patches toe te passen.
+
+---
+
+## 8. Beperk fingerprinting van je server
+
+### Wat is fingerprinting?
+Fingerprinting is een techniek waarbij aanvallers ontdekken welke software je server gebruikt op basis van headers en foutmeldingen.
+
+### Hoe verminder je fingerprinting?
+- Verwijder de `X-Powered-By` header die verraadt dat je Express gebruikt:
+
+```javascript
+app.disable("x-powered-by");
+```
+
+- Gebruik aangepaste foutmeldingen in plaats van standaard Express-404/500 berichten:
+
+```javascript
+app.use((req, res, next) => {
+  res.status(404).send("Pagina niet gevonden");
+});
+
+app.use((err, req, res, next) => {
+  console.error(err.stack);
+  res.status(500).send("Er is een fout opgetreden");
+});
+```
+
+---
+
+## 9. Gebruik cookies veilig
+
+### Waarom is dit belangrijk?
+Cookies kunnen misbruikt worden bij Cross-Site Request Forgery (CSRF) en session hijacking.
+
+### Hoe zorg je voor veilige cookies?
+- Gebruik veilige sessiebeheer middleware zoals `express-session`.
+- Stel `Secure`, `HttpOnly` en `SameSite` flags in:
+
+```javascript
+app.use(session({
+  secret: 'eensterkewachtwoordzin',
+  resave: false,
+  saveUninitialized: true,
+  cookie: {
+    secure: true, // Alleen via HTTPS
+    httpOnly: true, // Geen toegang via JavaScript
+    sameSite: 'strict' // Geen cross-site requests
+  }
+}));
+```
 # Realiseren
 
 In dit hoofdstuk beschrijf je hoe het project live wordt gezet op de HBO-ICT.Cloud, welke beveiligingsmaatregelen je implementeert, en hoe je omgaat met de inrichting van de database.

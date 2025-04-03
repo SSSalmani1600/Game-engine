@@ -20,6 +20,8 @@ import { nextRoomAction } from "../actions/NextRoomAction";
 import { RenCharacter } from "../characters/RenCharacter";
 import { TVItem } from "../items/TvItem";
 import { RemoteItem } from "../items/RemoteItem";
+import { Kamer10 } from "../rooms/Kamer10";
+import { Viskas } from "../characters/Viskas";
 import { WoordPuzzelRoom } from "../rooms/woordpuzzelRoom";
 import { Muur } from "../items/muur";
 import { WoordBord } from "../characters/woordenbord";
@@ -54,6 +56,8 @@ export class GameService extends BaseGameService<PlayerSession> {
         this.registerGameObject(FlashbackRoom2);
         this.registerGameObject(kamer5);
         this.registerGameObject(Tvkamer);
+        this.registerGameObject(Flashback9Room);
+        this.registerGameObject(Kamer10);
         this.registerGameObject(puzzelKamer6);
 
         // Items
@@ -72,6 +76,8 @@ export class GameService extends BaseGameService<PlayerSession> {
         this.registerGameObject(MysteriousMan);
         this.registerGameObject(ShadowmanCharacter);
         this.registerGameObject(RenCharacter);
+        this.registerGameObject(EliasCharacter);
+        this.registerGameObject(Viskas);
         this.registerGameObject(Joker);
         this.registerGameObject(EliasCharacter);
         this.registerGameObject(Rekenbord);
@@ -115,6 +121,7 @@ export class GameService extends BaseGameService<PlayerSession> {
             tvaan: false,
             nextRoomType: "",
             tvOff: false,
+            Flashback9Done: false,
             previousRoom: "",
             penPuzzel: false,
             viewedWall: false,
