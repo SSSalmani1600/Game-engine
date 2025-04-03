@@ -10,7 +10,6 @@ export const router: Router = Router();
 router.get("/", (_, res) => {
     res.send("Welcome to the API!");
 });
-
 // Forward endpoints to other routers
 router.use("/game", gameRouter);
 

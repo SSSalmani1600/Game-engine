@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { gameService } from "../global";
 import { GameController } from "./controllers/GameController";
+import { router as inventoryRouter } from "./ramazan/routes";
 
 // Create a router
 export const router: Router = Router();
@@ -18,3 +19,4 @@ router.use(gameService.createPlayerSessionMiddleware());
 
 router.get("/state", (req, res) => gameController.handleStateRequest(req, res));
 router.post("/action", (req, res) => gameController.handleActionRequest(req, res));
+router.use("/ramazan", inventoryRouter);

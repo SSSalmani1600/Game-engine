@@ -30,8 +30,8 @@ export type PlayerSession = {
     penPuzzel: boolean;
     viewedWall: boolean;
     searchingHint: boolean;
-    penPicked_2: boolean;
     woordPuzzelklaar: boolean;
+    brilPicked: boolean;
     knowsAboutBoard: boolean;
     Flashback7Done: boolean;
     Flashback7ChangePic: boolean;

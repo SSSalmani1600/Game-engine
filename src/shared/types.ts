@@ -66,3 +66,10 @@ export type ExecuteActionRequest = {
     /** Aliases of the game objects to execute the action on */
     objects?: string[];
 };
+
+/**
+ * Response van de inventory API
+ */
+export type InventoryResponse = {
+    inventory: string[];
+};

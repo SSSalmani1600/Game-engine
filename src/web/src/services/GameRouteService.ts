@@ -1,4 +1,4 @@
-import { ExecuteActionRequest, GameState } from "@shared/types";
+import { ExecuteActionRequest, GameState, InventoryResponse } from "@shared/types";
 import { BaseRouteService } from "./BaseRouteService";
 
 /**
@@ -12,6 +12,10 @@ export class GameRouteService extends BaseRouteService {
      */
     public async getGameState(): Promise<GameState> {
         return this.getJsonApi<GameState>("game/state");
+    }
+
+    public async getInventory(): Promise<InventoryResponse> {
+        return this.getJsonApi<InventoryResponse>("game/ramazan/get-inventory");
     }
 
     /**
