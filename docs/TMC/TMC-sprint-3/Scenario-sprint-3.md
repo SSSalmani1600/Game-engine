@@ -1,4 +1,4 @@
-# TMC Proces Test – The Locked Rooms (Gebaseerd op Feedback Sprint 3)
+# TMC Proces Test – The Locked Rooms
 
 **Doel van de test**  
 Deze test valideert of alle feedback uit de guerillatest (Bram, Hermon en Helio) correct is verwerkt in de spelervaring van *The Locked Rooms*. De test simuleert een volledige playthrough, met focus op examine, pacing, hints, dialogen, inventory en UI.
