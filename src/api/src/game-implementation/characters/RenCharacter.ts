@@ -6,7 +6,7 @@ import { TalkChoice } from "../../game-base/actions/TalkAction";
 import { gameService } from "../../global";
 
 export class RenCharacter extends Character {
-    public static readonly Alias: string = "ren";
+    public static readonly Alias: string = "Ren";
 
     public constructor() {
         super(RenCharacter.Alias);

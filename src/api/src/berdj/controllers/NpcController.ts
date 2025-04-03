@@ -1,3 +1,6 @@
+/**
+ * "author: Berdj"
+ */
 import { Request, Response } from "express";
 
 export class NpcController {

@@ -42,7 +42,7 @@ const styles: string = css`
   }
 
   .header img {
-    height: 160px;
+    height: 313px;
     object-fit: cover;
     border-radius: 10px;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7);
