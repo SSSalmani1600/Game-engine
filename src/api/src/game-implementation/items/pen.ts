@@ -35,7 +35,7 @@ export class PenItem extends Item implements Examine, PickUp {
         }
 
         if (playerSession.penPicked) {
-            return new TextActionResult(["Je hebt de pen gepakt, druk nu op \"tekken\" om te tekenen"]);
+            return new TextActionResult(["Je hebt de pen gepakt, druk nu op \"teken\" om te tekenen"]);
         }
 
         playerSession.penPicked = true;
@@ -44,6 +44,6 @@ export class PenItem extends Item implements Examine, PickUp {
         playerSession.inventory.push(PenItem.Alias);
         console.log("INVENTORY AFTER:", playerSession.inventory);
 
-        return new TextActionResult(["Je hebt de pen gepakt, druk nu op \"tekken\" om te tekenen"]);
+        return new TextActionResult(["Je hebt de pen gepakt, druk nu op \"teken\" om te tekenen"]);
     }
 }
