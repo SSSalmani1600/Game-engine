@@ -20,7 +20,7 @@ export class NpcController {
                     - Hint: Het is bekend als de stad van de liefde en de Eiffeltoren. 🗼`,
             });
         }
-        else if (code === "rekenkamer") {
+        else if (code === "RekensomRoom") {
             res.json({
                 correct: true,
                 message: `
