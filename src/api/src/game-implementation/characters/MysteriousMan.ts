@@ -4,9 +4,9 @@ import { TalkActionResult } from "../../game-base/actionResults/TalkActionResult
 import { TalkChoice } from "../../game-base/actions/TalkAction";
 import { TextActionResult } from "../../game-base/actionResults/TextActionResult";
 import { gameService } from "../../global";
-// import { PlayerSession } from "../types";
+import { Examine } from "../../game-base/actions/ExamineAction";
 
-export class MysteriousMan extends Character {
+export class MysteriousMan extends Character implements Examine {
     public static readonly Alias: string = "MysteriousMan";
 
     public constructor() {
@@ -15,6 +15,12 @@ export class MysteriousMan extends Character {
 
     public name(): string {
         return "Mysterieuze man";
+    }
+
+    public examine(): ActionResult | undefined {
+        return new TextActionResult([
+            "Een mysterieuze man staat achter je, gehuld in een donkere capuchon.",
+        ]);
     }
 
     public talk(choiceId?: number): ActionResult | undefined {
