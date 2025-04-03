@@ -23,6 +23,7 @@ import { WoordBord } from "../characters/woordenbord";
 import { Kast } from "../items/kast";
 import { Flashback9Room } from "../rooms/Flashbackroom9";
 import { EliasCharacter } from "../characters/EliasCharacter";
+import { BrilItem } from "../items/bril";
 
 /**
  * Implementation of the game service used to operate the game engine
@@ -51,6 +52,7 @@ export class GameService extends BaseGameService<PlayerSession> {
         this.registerGameObject(PenItem);
         this.registerGameObject(TVItem);
         this.registerGameObject(RemoteItem);
+        this.registerGameObject(BrilItem);
 
         // Characters
         this.registerGameObject(MysteriousMan);
@@ -95,8 +97,8 @@ export class GameService extends BaseGameService<PlayerSession> {
             penPuzzel: false,
             viewedWall: false,
             searchingHint: false,
-            penPicked_2: false,
             woordPuzzelklaar: false,
+            brilPicked: false,
         };
     }
 
@@ -120,5 +122,24 @@ export class GameService extends BaseGameService<PlayerSession> {
         playerSession.currentRoom = newRoomAlias;
 
         this.updateGameState(); // ✅ Force game state update so UI updates properly
+    }
+
+    // In your GameService class
+    public addToInventory(itemAlias: string): void {
+        const playerSession: PlayerSession = this.getPlayerSession();
+        if (!playerSession.inventory.includes(itemAlias)) {
+            playerSession.inventory.push(itemAlias);
+            this.updateGameState();
+        }
+    }
+
+    public removeFromInventory(itemAlias: string): void {
+        const playerSession: PlayerSession = this.getPlayerSession();
+        playerSession.inventory = playerSession.inventory.filter(alias => alias !== itemAlias);
+        this.updateGameState();
+    }
+
+    public getInventory(): string[] {
+        return [...this.getPlayerSession().inventory];
     }
 }

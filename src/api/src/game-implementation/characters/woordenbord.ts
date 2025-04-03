@@ -25,7 +25,8 @@ export class WoordBord extends Character implements Examine {
     public talk(_choiceId?: number): ActionResult | undefined {
         if (_choiceId === 1) {
             const playerSession: PlayerSession = gameService.getPlayerSession();
-            if (playerSession.penPicked_2) {
+
+            if (playerSession.brilPicked) {
                 return new TalkActionResult(
                     this,
                     [
@@ -35,7 +36,8 @@ export class WoordBord extends Character implements Examine {
                     [new TalkChoice(3, "Verlies"), new TalkChoice(4, "Eenzaamheid"), new TalkChoice(5, "Verleiding"), new TalkChoice(6, "Keuze")]
                 );
             }
-            return new TextActionResult(["Je moet eerst de pen pakken!"]);
+
+            return new TextActionResult(["Je moet eerst de bril pakken!"]);
         }
 
         if (_choiceId === 3) {

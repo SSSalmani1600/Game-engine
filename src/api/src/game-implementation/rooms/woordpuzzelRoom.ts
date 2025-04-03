@@ -7,13 +7,13 @@ import { GameObject } from "../../game-base/gameObjects/GameObject";
 import { Room } from "../../game-base/gameObjects/Room";
 import { PickUpAction } from "../actions/pickUp";
 import { Muur } from "../items/muur";
-import { PenItem } from "../items/pen";
 import { WoordBord } from "../characters/woordenbord";
 import { PlayerSession } from "../types";
 import { gameService } from "../../global";
 import { kamer5 } from "./Kamer5";
 import { Simple, SimpleAction } from "../../game-base/actions/SimpleAction";
 import { Kast } from "../items/kast";
+import { BrilItem } from "../items/bril";
 export class WoordPuzzelRoom extends Room implements Simple {
     public static readonly Alias: string = "WoordPuzzel";
 
@@ -36,7 +36,7 @@ export class WoordPuzzelRoom extends Room implements Simple {
             objects.push(new Kast());
         }
         if (playerSession.viewedWall) {
-            objects.push(new PenItem());
+            objects.push(new BrilItem());
         }
         return objects;
     }

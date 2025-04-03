@@ -5,7 +5,6 @@ import { TextActionResult } from "../../game-base/actionResults/TextActionResult
 import { ActionResult } from "../../game-base/actionResults/ActionResult";
 import { PickUp } from "../actions/pickUp";
 import { Examine } from "../../game-base/actions/ExamineAction";
-import { WoordPuzzelRoom } from "../rooms/woordpuzzelRoom";
 
 export class PenItem extends Item implements Examine, PickUp {
     public static readonly Alias: string = "Pen";
@@ -15,6 +14,7 @@ export class PenItem extends Item implements Examine, PickUp {
     }
 
     public name(): string {
+        // Check of de speler zich in de WoordPuzzelRoom bevindt
         return "Pen";
     }
 
@@ -29,11 +29,6 @@ export class PenItem extends Item implements Examine, PickUp {
         const playerSession: PlayerSession = gameService.getPlayerSession();
 
         // Check of de speler zich in de WoordPuzzelRoom bevindt
-        if (playerSession.currentRoom === WoordPuzzelRoom.Alias) {
-            playerSession.penPicked_2 = true;
-            playerSession.inventory.push(PenItem.Alias);
-            return new TextActionResult(["Je hebt de pen gepakt, je kan nu een woord gaan schrijven."]);
-        }
 
         if (!playerSession.knowsAboutPen) {
             return new TextActionResult(["Kan niet, lees eerst het contract"]);
@@ -44,7 +39,10 @@ export class PenItem extends Item implements Examine, PickUp {
         }
 
         playerSession.penPicked = true;
+
+        console.log("INVENTORY BEFORE:", playerSession.inventory);
         playerSession.inventory.push(PenItem.Alias);
+        console.log("INVENTORY AFTER:", playerSession.inventory);
 
         return new TextActionResult(["Je hebt de pen gepakt, druk nu op \"sign\" om te tekenen"]);
     }
