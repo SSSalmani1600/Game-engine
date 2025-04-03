@@ -7,3 +7,6 @@
 - **Visuele feedback toevoegen**: Afbeeldingen kunnen helpen om de sfeer te versterken en de speler meer in de game te trekken.
 - **Overgangen verbeteren**: Een knop toevoegen om naar de volgende kamer te gaan, zodat de speler meer controle heeft over de overgang.
 - **Tekst en interactie stroomlijnen**: Overbodige tekst vermijden en hoofdlettergebruik controleren.
+
+##
+

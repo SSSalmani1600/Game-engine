@@ -3,11 +3,15 @@ import { TextActionResult } from "../../game-base/actionResults/TextActionResult
 import { Action } from "../../game-base/actions/Action";
 import { ExamineAction } from "../../game-base/actions/ExamineAction";
 import { TalkAction } from "../../game-base/actions/TalkAction";
+import { SimpleAction, Simple } from "../../game-base/actions/SimpleAction";
 import { GameObject } from "../../game-base/gameObjects/GameObject";
 import { Room } from "../../game-base/gameObjects/Room";
 import { EliasCharacter } from "../characters/EliasCharacter";
+import { gameService } from "../../global";
+import { PlayerSession } from "../types";
+import { Kamer10 } from "./Kamer10";
 
-export class Flashback9Room extends Room {
+export class Flashback9Room extends Room implements Simple {
     public static readonly Alias: string = "Flashback9";
 
     public constructor() {
@@ -25,22 +29,34 @@ export class Flashback9Room extends Room {
 
     public examine(): ActionResult | undefined {
         return new TextActionResult([
-            `De kamer was donker, slechts zwak verlicht door de glans van oude foto’s aan de muur. Mijn ademhaling versnelde toen mijn ogen de gezichten herkenden. Een vrouw. Een kind. Mijn vrouw. Mijn dochter. Een golf van emotie overspoelde me. 
-            Hoe lang was het geleden sinds ik hen voor het laatst had gezien? Sinds ik hen had verloren? Mijn vingers gleden over de vergeelde foto's, en herinneringen stroomden terug, door de barrière in mijn geest heen. 
-            Dit was waarvoor ik alles had gedaan, en toch had ik hen in mijn blinde ambitie weggejaagd. Maar misschien... misschien was het nog niet te laat. Misschien kon ik ontsnappen. Terugkeren naar wat echt belangrijk was.`,
+            "De kamer was schemerig, verlicht door oude foto's aan de muur. Mijn adem stokte toen ik hun gezichten herkende — mijn vrouw, mijn dochter. Herinneringen braken door de muur in mijn hoofd. Hierom had ik alles gedaan… en alles verloren. Maar misschien was het nog niet te laat. Misschien kon ik nog terug.",
         ]);
     }
 
     public objects(): GameObject[] {
-        return [
-            new EliasCharacter(),
-        ];
+        return [new EliasCharacter()];
     }
 
     public actions(): Action[] {
-        return [
-            new ExamineAction(),
-            new TalkAction(),
-        ];
+        const playerSession: PlayerSession = gameService.getPlayerSession();
+
+        const actions: Action[] = [new ExamineAction(), new TalkAction()];
+
+        if (playerSession.Flashback9Done) {
+            actions.push(new SimpleAction("Flashback9Room", "Ga naar de volgende kamer"));
+        }
+
+        return actions;
+    }
+
+    public simple(alias: string): ActionResult | undefined {
+        if (alias === "Flashback9Room") {
+            const room: Room = new Kamer10();
+
+            gameService.getPlayerSession().currentRoom = room.alias;
+
+            return room.examine();
+        }
+        return undefined;
     }
 }

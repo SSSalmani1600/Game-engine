@@ -20,12 +20,19 @@ import { nextRoomAction } from "../actions/NextRoomAction";
 import { RenCharacter } from "../characters/RenCharacter";
 import { TVItem } from "../items/TvItem";
 import { RemoteItem } from "../items/RemoteItem";
+import { Kamer10 } from "../rooms/Kamer10";
+import { Viskas } from "../characters/Viskas";
 import { WoordPuzzelRoom } from "../rooms/woordpuzzelRoom";
 import { Muur } from "../items/muur";
 import { WoordBord } from "../characters/woordenbord";
 import { Kast } from "../items/kast";
 import { Flashback9Room } from "../rooms/Flashbackroom9";
 import { EliasCharacter } from "../characters/EliasCharacter";
+import { BrilItem } from "../items/bril";
+import { puzzelKamer6 } from "../rooms/puzzelKamer6";
+import { Joker } from "../characters/jokerCharacter";
+import { Deur } from "../items/door";
+import { TvRemote } from "../items/TvRemote";
 import { Rekenbord } from "../characters/RekenBord";
 /**
  * Implementation of the game service used to operate the game engine
@@ -49,6 +56,9 @@ export class GameService extends BaseGameService<PlayerSession> {
         this.registerGameObject(FlashbackRoom2);
         this.registerGameObject(kamer5);
         this.registerGameObject(Tvkamer);
+        this.registerGameObject(Flashback9Room);
+        this.registerGameObject(Kamer10);
+        this.registerGameObject(puzzelKamer6);
 
         // Items
         this.registerGameObject(WoordBord);
@@ -59,11 +69,17 @@ export class GameService extends BaseGameService<PlayerSession> {
         this.registerGameObject(PenItem);
         this.registerGameObject(TVItem);
         this.registerGameObject(RemoteItem);
+        this.registerGameObject(BrilItem);
+        this.registerGameObject(Deur);
+        this.registerGameObject(TvRemote);
 
         // Characters
         this.registerGameObject(MysteriousMan);
         this.registerGameObject(ShadowmanCharacter);
         this.registerGameObject(RenCharacter);
+        this.registerGameObject(EliasCharacter);
+        this.registerGameObject(Viskas);
+        this.registerGameObject(Joker);
         this.registerGameObject(EliasCharacter);
         this.registerGameObject(Rekenbord);
 
@@ -87,6 +103,12 @@ export class GameService extends BaseGameService<PlayerSession> {
      */
     public createNewPlayerSession(): PlayerSession {
         return {
+            completedJokerPuzzle: false,
+            knowsAboutdoor: false,
+            completedMultiSelect: false,
+            someCondition: false,
+            puzzleCompleted: false,
+            hasCompletedAllPuzzles: false,
             currentRoom: StartupRoom.Alias,
             inventory: [],
             knowsAboutTV: false,
@@ -100,12 +122,13 @@ export class GameService extends BaseGameService<PlayerSession> {
             tvaan: false,
             nextRoomType: "",
             tvOff: false,
+            Flashback9Done: false,
             previousRoom: "",
             penPuzzel: false,
             viewedWall: false,
             searchingHint: false,
-            penPicked_2: false,
             woordPuzzelklaar: false,
+            brilPicked: false,
             knowsAboutBoard: false,
             Flashback7Done: false,
             Flashback7ChangePic: false,
@@ -133,5 +156,24 @@ export class GameService extends BaseGameService<PlayerSession> {
         playerSession.currentRoom = newRoomAlias;
 
         this.updateGameState(); // ✅ Force game state update so UI updates properly
+    }
+
+    // In your GameService class
+    public addToInventory(itemAlias: string): void {
+        const playerSession: PlayerSession = this.getPlayerSession();
+        if (!playerSession.inventory.includes(itemAlias)) {
+            playerSession.inventory.push(itemAlias);
+            this.updateGameState();
+        }
+    }
+
+    public removeFromInventory(itemAlias: string): void {
+        const playerSession: PlayerSession = this.getPlayerSession();
+        playerSession.inventory = playerSession.inventory.filter(alias => alias !== itemAlias);
+        this.updateGameState();
+    }
+
+    public getInventory(): string[] {
+        return [...this.getPlayerSession().inventory];
     }
 }

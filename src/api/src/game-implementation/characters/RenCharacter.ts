@@ -4,9 +4,10 @@ import { TextActionResult } from "../../game-base/actionResults/TextActionResult
 import { TalkActionResult } from "../../game-base/actionResults/TalkActionResult";
 import { TalkChoice } from "../../game-base/actions/TalkAction";
 import { gameService } from "../../global";
+import { Examine } from "../../game-base/actions/ExamineAction";
 
-export class RenCharacter extends Character {
-    public static readonly Alias: string = "ren";
+export class RenCharacter extends Character implements Examine {
+    public static readonly Alias: string = "Ren";
 
     public constructor() {
         super(RenCharacter.Alias);
@@ -14,6 +15,12 @@ export class RenCharacter extends Character {
 
     public name(): string {
         return "Ren";
+    }
+
+    public examine(): ActionResult | undefined {
+        return new TextActionResult([
+            "Er staat een man staat achter je en achter him staat een tv.",
+        ]);
     }
 
     public talk(_choiceId?: number): ActionResult | undefined {
@@ -33,7 +40,7 @@ export class RenCharacter extends Character {
         }
         else if (_choiceId === 1 || _choiceId === 3) {
             gameService.getPlayerSession().knowsAboutTV = true;
-            return new TextActionResult(["in deze kamer staat een tv en met deze tv uw kant je leven zien"]);
+            return new TextActionResult(["In deze kamer staat een tv, die na het gesprek aan zal gaan, zodat je je leven kunt zien"]);
         }
         else {
             return new TalkActionResult(

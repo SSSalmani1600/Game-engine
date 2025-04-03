@@ -62,6 +62,7 @@ export class RekensomRoom extends Room implements Simple {
             De muren zijn kaal, op een groot bord in het midden na.
             Daarop staat een rekensom, in dikke, zwarte cijfers geschreven.
             Een zwak schijnend licht verlicht de kamer, net genoeg om de som duidelijk te zien.
+            Gebruik de rekensom code om de hint te krijgen.
             `,
         ]);
     }

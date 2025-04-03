@@ -16,7 +16,7 @@ export class Tvkamer extends Room {
     }
 
     public name(): string {
-        return "flasback";
+        return "tvflashback";
     }
 
     public images(): string[] {

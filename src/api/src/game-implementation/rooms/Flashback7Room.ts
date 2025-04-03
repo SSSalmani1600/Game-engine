@@ -9,7 +9,7 @@ import { Room } from "../../game-base/gameObjects/Room";
 import { gameService } from "../../global";
 import { MysteriousMan } from "../characters/MysteriousMan";
 import { PlayerSession } from "../types";
-import { Flashback9Room } from "./Flashbackroom9";
+import { RekensomRoom } from "./RekensomRoom8";
 export class Flashback7Room extends Room implements Simple {
     public static readonly Alias: string = "Flashback7";
     public constructor() {
@@ -53,14 +53,14 @@ export class Flashback7Room extends Room implements Simple {
         ];
 
         if (playerSession.Flashback7Done) {
-            actions.push(new SimpleAction("Flashback7Room", "next room"));
+            actions.push(new SimpleAction("RekensomRoom", "next room"));
         }
         return actions;
     }
 
     public simple(alias: string): ActionResult | undefined {
-        if (alias === "Flashback7Room") {
-            const room: Room = new Flashback9Room();
+        if (alias === "RekensomRoom") {
+            const room: Room = new RekensomRoom();
 
             gameService.getPlayerSession().currentRoom = room.alias;
 
