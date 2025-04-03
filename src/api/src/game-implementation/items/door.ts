@@ -36,7 +36,9 @@ export class Deur extends Item implements Examine, Open, nextRoom {
         const playerSession: PlayerSession = gameService.getPlayerSession();
         if (playerSession.knowsAboutdoor) {
             gameService.nextroom("Flashback7");
-            return new TextActionResult(["Je hebt de deur geopend. Je betreedt de volgende kamer."]);
+            return new TextActionResult([`De geur van koude lucht en papier vulde de bank, terwijl ik daar stond, mijn hart bonzend in mijn borst. Stapels brieven lagen voor me—onbetaalde rekeningen, dreigende waarschuwingen. Mijn handen trilden. Wat nu?
+            Uit mijn ooghoek zag ik iemand staan, een man in een donkere capuchon. Hij keek niet naar de brieven, maar naar mij. Zijn blik drukte zwaar op mijn schouders.
+            Plots voelde ik een hand op mijn schouder. Mijn adem stokte. Langzaam draaide ik me om.`]);
         }
         else {
             return new TextActionResult(["De deur is gesloten. Praat eerst met de Joker om de deur te openen."]);
