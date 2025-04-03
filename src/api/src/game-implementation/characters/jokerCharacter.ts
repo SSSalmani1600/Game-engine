@@ -1,12 +1,13 @@
 import { ActionResult } from "../../game-base/actionResults/ActionResult";
 import { TalkActionResult } from "../../game-base/actionResults/TalkActionResult";
 import { TextActionResult } from "../../game-base/actionResults/TextActionResult";
+import { Examine } from "../../game-base/actions/ExamineAction";
 import { TalkChoice } from "../../game-base/actions/TalkAction";
 import { Character } from "../../game-base/gameObjects/Character";
 import { gameService } from "../../global";
 import { PlayerSession } from "../types";
 
-export class Joker extends Character {
+export class Joker extends Character implements Examine {
     public static readonly Alias: string = "Joker";
     private currentQuestion: number = 1;
 
@@ -16,6 +17,12 @@ export class Joker extends Character {
 
     public name(): string {
         return "Joker";
+    }
+
+    public examine(): ActionResult | undefined {
+        return new TextActionResult([
+            "Er staat een man staat achter je en achter him staat een tv.",
+        ]);
     }
 
     public talk(choiceId?: number): ActionResult | undefined {

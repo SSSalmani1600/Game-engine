@@ -4,8 +4,9 @@ import { TextActionResult } from "../../game-base/actionResults/TextActionResult
 import { TalkActionResult } from "../../game-base/actionResults/TalkActionResult";
 import { TalkChoice } from "../../game-base/actions/TalkAction";
 import { gameService } from "../../global";
+import { Examine } from "../../game-base/actions/ExamineAction";
 
-export class RenCharacter extends Character {
+export class RenCharacter extends Character implements Examine {
     public static readonly Alias: string = "Ren";
 
     public constructor() {
@@ -14,6 +15,12 @@ export class RenCharacter extends Character {
 
     public name(): string {
         return "Ren";
+    }
+
+    public examine(): ActionResult | undefined {
+        return new TextActionResult([
+            "Er staat een man staat achter je en achter him staat een tv.",
+        ]);
     }
 
     public talk(_choiceId?: number): ActionResult | undefined {
