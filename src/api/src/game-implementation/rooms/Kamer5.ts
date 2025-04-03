@@ -17,11 +17,11 @@ export class kamer5 extends Room {
     }
 
     public name(): string {
-        return "Kamer 5";
+        return "flashback";
     }
 
     public images(): string[] {
-        const result: string[] = ["kamer3-door-open"];
+        const result: string[] = ["kamer5"];
 
         return result;
     }

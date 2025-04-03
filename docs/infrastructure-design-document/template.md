@@ -17,39 +17,49 @@ Om een IT-infrastructuur te ontwerpen, moet je twee belangrijke onderdelen besch
 
 ## Organisatorische Context
 
-**Stap 1: Beschrijf de organisatorische context**
+# Stap 1: Beschrijf de organisatorische context
 
-Voorbeelden van processen in een text-based adventure game:
+## Voorbeelden van processen in een text-based adventure game:
 
-**Voorbeelden van contextonderdelen in dit project:**
+### Voorbeelden van contextonderdelen in dit project:
 
-1.  Opdracht en opdrachtgever
+1. **Opdracht en opdrachtgever**:
+   - De game wordt ontwikkeld als **Proof of Concept** voor **Game Studio Luca Stars**. Dit betekent dat we een werkend prototype maken om te testen of het idee haalbaar is en of het aantrekkelijk is voor spelers.
+   - **Stakeholders**, zoals de **Product Owner (P.O.)** en **CTO**, bepalen de inhoudelijke en technische eisen van de game. Zij zorgen ervoor dat het project de juiste richting opgaat en voldoen aan de technische normen.
 
-    -   De game wordt ontwikkeld als Proof of Concept voor Game Studio Luca Stars.
+2. **Gebruikers en hun rollen**:
+   - **Spelers** gebruiken de game, slaan voortgang op en hervatten het spel. De spelers zijn de eindgebruikers en de belangrijkste doelgroep van de game.
+   - **Ontwikkelteam** werkt aan de gamefunctionaliteit, backend (serverkant van de game) en database (waar alle gegevens van de speler en voortgang worden opgeslagen).
+   - **Docenten & begeleiders** begeleiden het ontwikkelproces en beoordelen het eindproduct om ervoor te zorgen dat het voldoet aan de academische en technische eisen.
 
-    -   Stakeholders zoals de Product Owner (P.O.) en CTO bepalen de inhoudelijke en technische eisen.
+## Vragen om de context te beschrijven:
 
-2.  Gebruikers en hun rollen
+1. **Wie zijn de gebruikers van de infrastructuur?**
+   - De gebruikers van de infrastructuur zijn de **spelers**, die de game spelen en hun voortgang opslaan, en het **ontwikkelteam**, dat de backend en infrastructuur van de game beheert en ontwikkelt.
 
-    -   Spelers: Gebruiken de game, slaan voortgang op en hervatten het spel.
+2. **Welke acties voeren zij uit? Hoe vaak?**
+   - **Spelers** voeren acties uit zoals het spelen van de game, het oplossen van raadsels en het opslaan van voortgang. Dit gebeurt elke keer als zij de game spelen.
+   - **Ontwikkelteam** voert acties uit zoals het ontwikkelen van gamefunctionaliteit, het testen van de game en het beheren van de database. Dit gebeurt dagelijks.
+   - **Docenten en begeleiders** beoordelen het eindproduct en geven feedback, meestal aan het einde van een ontwikkelperiode of na belangrijke mijlpalen.
 
-    -   Ontwikkelteam: Werkt aan gamefunctionaliteit, backend en database.
+3. **Welke bedrijfsdoelen ondersteunt de infrastructuur?**
+   - De infrastructuur ondersteunt de bedrijfsdoelen van **Game Studio Luca Stars** door de game te ontwikkelen en te testen, de prestaties te optimaliseren en feedback van gebruikers te verzamelen om de game verder te verbeteren.
+   - De infrastructuur ondersteunt ook het **onderwijsdoel** van de opleiding door studenten de mogelijkheid te bieden om praktische ervaring op te doen in gameontwikkeling en infrastructuurbeheer.
 
-    -   Docenten & begeleiders: Begeleiden het ontwikkelproces en beoordelen het eindproduct.
+4. **Welke interacties vinden plaats tussen gebruikers en de infrastructuur?**
+   - **Spelers** hebben interactie met de frontend van de game (de gebruikersinterface), die de gegevens van de speler verwerkt en opslaat in de backend. De backend communiceert met de database om voortgang op te slaan.
+   - **Ontwikkelteam** werkt aan het verbeteren van de backend van de game, test de interacties tussen de frontend en backend, en beheert de database waar de gegevens van de spelers worden opgeslagen.
+   - **Docenten en begeleiders** hebben interactie met de infrastructuur door het beoordelen van de voortgang van het project en het geven van feedback op de implementatie.
 
-Vragen om de context te beschrijven:
+5. **Hoe worden gegevens verwerkt, opgeslagen en beveiligd binnen de infrastructuur?**
+   - **Gegevensverwerking**: De gegevens van de speler, zoals voortgang en raadsels, worden verwerkt via de backend van de game, die de acties van de speler ontvangt en de juiste gegevens naar de database stuurt.
+   - **Gegevensopslag**: De gegevens worden opgeslagen in **JSON-bestanden** voor nu, maar het kan later worden uitgebreid naar een SQL-database. Gegevens zoals de kamer waar de speler zich bevindt en items in hun inventaris worden opgeslagen.
+   - **Beveiliging**: De gegevens van de speler worden beveiligd door HTTPS voor veilige communicatie tussen frontend en backend. Er worden ook **environment variables** gebruikt voor gevoelige gegevens zoals API-sleutels.
 
--   Wie zijn de gebruikers van de infrastructuur?
-
--   Welke acties voeren zij uit? Hoe vaak?
-
--   Welke bedrijfsdoelen ondersteunt de infrastructuur?
-
--   Welke interacties vinden plaats tussen gebruikers en de infrastructuur?
-
--   Hoe worden gegevens verwerkt, opgeslagen en beveiligd binnen de infrastructuur?
-
--   Welke eisen of verwachtingen stellen stakeholders aan de infrastructuur?
+6. **Welke eisen of verwachtingen stellen stakeholders aan de infrastructuur?**
+   - **Game Studio Luca Stars** verwacht een robuuste en schaalbare infrastructuur die in staat is om de voortgang van meerdere spelers tegelijk op te slaan en snel te reageren op gebruikersinteracties.
+   - **Docenten en begeleiders** stellen eisen aan de technische kwaliteit van de code, de documentatie en de werking van de infrastructuur. Ze willen zien dat het project voldoet aan academische normen en dat de game gebruiksvriendelijk en technisch goed opgebouwd is.
+   - **Spelers** verwachten een snelle en betrouwbare game-ervaring zonder onderbrekingen of verlies van voortgang.
 
 ## Technische Context
 
@@ -81,31 +91,27 @@ Bij het ontwerpen van de infrastructuur moet je de vereisten, standaarden, en ri
 
 ### Functionele vereisten
 
--   Minstens 100 gelijktijdige spelers kunnen de game spelen.
-
--   Gebruikers kunnen als de P.O. dit wil voortgang opslaan en hervatten op verschillende apparaten.
-
--   De game is toegankelijk via een webbrowser met een centrale database, of wellicht ook via een app.
+- De game is een singleplayer-ervaring, dus er speelt altijd maar één speler tegelijk.
+- De voortgang van de speler wordt automatisch opgeslagen. Dit gebeurt via de browser session en vereist geen handmatige acties van de speler.
+- De game is alleen speelbaar via een webbrowser.
+- NPC-interacties en puzzels moeten correct functioneren en soepel verlopen zonder bugs.
 
 ### Technische vereisten
 
--   De API ondersteunt veilige communicatie via HTTPS.
-
--   Data wordt centraal opgeslagen in een database.
-
--   Er is een schaalbare infrastructuur om groeiende spelersaantallen aan te kunnen.
+- De game bestaat uit een backend API en een frontend web folder, beide geschreven in TypeScript.
+- De game maakt gebruik van de LucaStars Game Engine.
+- Spelerdata wordt niet centraal opgeslagen, behalve de persoonlijke saves in de browser session.
+- De infrastructuur hoeft niet schaalbaar te zijn voor meerdere gebruikers, aangezien het een singleplayer-game betreft.
+- Er is geen encryptie of andere beveiliging vereist voor gebruikersdata, omdat er geen gevoelige informatie wordt opgeslagen.
 
 ### Standaarden en richtlijnen
 
--   Volg industriepraktijken zoals OWASP-beveiligingsrichtlijnen voor veilige API's.
-
--   Gebruik coding standards voor TypeScript en Node.js, zoals de ESLint-configuratie in de HBO-ICT Knowledgebase.
+- De code volgt de coding standards voor TypeScript en Node.js, zoals de ESLint-configuratie in de HBO-ICT Knowledgebase.
 
 ### Wetten en regelgeving
 
--   Voldoe aan privacywetten zoals de AVG (GDPR) bij het opslaan van gebruikersdata.
-
-Tip: Controleer of alle vereisten testbaar zijn. Testbaarheid helpt je later in het project om succes te meten en eventuele aanpassingen te maken. Raadpleeg de HBO-ICT Knowledgebase voor meer details over standaarden en richtlijnen.
+- De game voldoet aan de privacywetten zoals de AVG (GDPR) bij het opslaan van gebruikersdata.
+- Er zijn geen specifieke leeftijdsbeperkingen of andere juridische vereisten van toepassing op de game.
 
 # Infrastructuur
 
@@ -127,13 +133,13 @@ Teamgegevens
 
 Vul hieronder de specifieke gegevens in die voor jouw team van toepassing zijn:
 
--   Frontend URL: \<URL van team\>
+-   Frontend URL: https://daapuuqiidii17-pb3sea2425.hbo-ict.cloud
 
--   Backend URL: \<URL van API-server\>
+-   Backend URL: https://daapuuqiidii17-pb3sea2425.hbo-ict.cloud/api/
 
--   MySQL-server: \<Serveradres\>
+-   MySQL-server: db.hbo-ict.cloud:3366
 
--   Poorten: Controleer en documenteer welke poorten door je team worden gebruikt voor database- en API-communicatie.
+-   Poorten: 3001 (API), 3000 (WEB), 3366 (MySQL)
 
 ## Communicatie en sequence diagram
 
@@ -446,116 +452,202 @@ In dit hoofdstuk beschrijf je hoe het project live wordt gezet op de HBO-ICT.Clo
 
 ## Deployen op de HBO-ICT.Cloud
 
-**Stap 7: Omschrijf hoe je het project uitrolt op de HBO-ICT.Cloud en welke methode je gebruikt:**
+## 7. Handmatig uitrollen op de HBO-ICT.Cloud
 
-1.  CI/CD-pipeline\
-    Als je een CI/CD-pipeline gebruikt:
+### **Stap 1: CI/CD-pipeline**
+1. We zorgen ervoor dat we op de **main** branch zitten in onze lokale repository.
+2. Voer `npm install` uit om alle dependencies up-to-date te maken.
+3. Vervolgens draaien we `npm run build` om de applicatie te bouwen.
+4. Na een succesvolle build wordt er een `dist` map gegenereerd met daarin:
+   - `dist/web/` → voor de frontend
+   - `dist/api/` → voor de backend
 
-    -   Beschrijf hoe de pipeline is opgezet:
+### **Stap 2: Verbinding maken met HBO-ICT.Cloud**
+1. We openen **FileZilla** en maken verbinding met de **HBO-ICT.Cloud** via **SFTP**.
+2. Na verbinding zien we de mappen: `dev` en `live`.
+   - We gebruiken de `live` map voor de productieversie die altijd werkt en die gepresenteerd wordt tijdens de sprint review.
 
-        -   Automatisch bouwen van frontend en backend.
+### **Stap 3: Uploaden van bestanden**
+1. **Frontend**:
+   - We navigeren naar `/live/wwwroot/`.
+   - Vervolgens uploaden we **`index.html` bestand en de `assets` map uit `dist/web/`**.
 
-        -   Deployen naar de HBO-ICT.Cloud.
+2. **Backend**:
+   - We navigeren naar `/live/app/`.
+   - Vervolgens uploaden we **`index.js` en `index.js.map` bestanden uit `dist/api/`**.
 
-    -   Vermeld configuraties, zoals een .gitlab-ci.yml-bestand of andere pipelines.
+### **Stap 4: Herstarten en controleren**
+1. We gaan naar de HBO-ICT.Cloud omgeving en herstarten deze.
+2. Daarna controleren we of de applicatie correct werkt door een test uit te voeren op de live versie.
 
-2.  Handmatige deployment (FTP)\
-    Als je handmatig deployt:
-
-    -   Frontend: Bouw de frontend (bijvoorbeeld met npm run build) en upload de bestanden naar de cloud.
-
-    -   Backend: Upload de backend-code naar de HBO-ICT.Cloud en configureer deze met de benodigde .env-variabelen.
-
-    -   Controleer de verbindingen: Zorg ervoor dat de frontend, backend, en database correct samenwerken.
+---
 
 ## Beveiligingsmaatregelen
 
-**Stap 8: Omschrijf welke maatregelen je implementeert**
-
-Hoewel HTTPS standaard is geactiveerd op de HBO-ICT.Cloud, zijn aanvullende beveiligingen nodig voor de backend en database.
-
-- bron: https://expressjs.com/en/advanced/best-practice-security.html
-- video: https://www.youtube.com/watch?v=dZ2CkvxuWIo
-- Video: https://www.youtube.com/watch?v=6NlsWDjIS7w
-
----
-
-## 1. **Environment Variables (`.env`)**
-- **Wat**: Gebruik van een `.env`-bestand om gevoelige gegevens zoals databasewachtwoorden en API-sleutels veilig op te slaan.
-- **Implementatie**:
-  ```javascript
-  require('dotenv').config();
-  const express = require('express');
-  const app = express();
-
-  const dbPassword = process.env.DB_PASSWORD; // Gebruik de variabele uit .env
-  const apiKey = process.env.API_KEY;
-  ```
-- **Reden voor HBO-ICT.Cloud**:
-  - **Veiligheid**: Gevoelige gegevens staan niet in de code, waardoor ze niet per ongeluk kunnen worden gelekt.
-  - **Gemak**: Het is makkelijk om verschillende instellingen te gebruiken voor development, testen en productie.
-  - **Goede gewoonte**: Het is een standaard manier om gevoelige informatie te beschermen, wat past bij wat we leren in de HBO-ICT.Cloud.
+| Maatregel           | Omschrijving                                                       |
+|---------------------|---------------------------------------------------------------------|
+| **HTTPS**           | Verzekert dat de communicatie tussen frontend en backend veilig is.|
+| **CORS**            | Beheert welke domeinen toegang hebben tot de server.               |
+| **Environment Variables** | Gebruikt om gevoelige gegevens op te slaan, zoals API-sleutels. |
+| **Rate Limiting**   | Beperkt het aantal aanvragen per gebruiker om overbelasting te voorkomen.|
+| **Authenticatie**   | Voorkomt dat onbevoegden toegang krijgen tot de applicatie.        |
+| **API**             | Beperkt de communicatie tussen frontend en backend.                |
 
 ---
-
-## 2. **Helmet**
-- **Wat**: Helmet is een middel dat helpt bij het instellen van beveiligingsheaders om de app veiliger te maken.
-- **Implementatie**:
-  ```javascript
-  const helmet = require('helmet');
-  const express = require('express');
-  const app = express();
-
-  app.use(helmet());
-  ```
-- **Reden voor HBO-ICT.Cloud**:
-  - **Bescherming tegen aanvallen**: Helpt bij het voorkomen van veelvoorkomende aanvallen zoals cross-site scripting (XSS) en clickjacking.
-  - **Makkelijk te gebruiken**: Het is eenvoudig toe te voegen en vereist weinig instellingen, wat handig is in een onderwijsomgeving.
-  - **Goede praktijk**: Het wordt aanbevolen in de Express.js-documentatie en past bij wat we leren over veilige softwareontwikkeling.
-
----
-
-### **Waarom deze keuzes voor de HBO-ICT.Cloud?**
-1. **Environment Variables**:
-   - **Veiligheid**: Voorkomt dat gevoelige informatie zoals wachtwoorden in de code terechtkomt.
-   - **Gemak**: Makkelijk te gebruiken en past goed bij wat we leren in de opleiding.
-   - **Flexibiliteit**: Handig voor verschillende omgevingen (development, testen, productie).
-
-2. **Helmet**:
-   - **Bescherming**: Helpt bij het voorkomen van veelvoorkomende aanvallen.
-   - **Eenvoud**: Makkelijk toe te voegen en vereist weinig instellingen.
-   - **Goede praktijk**: Past bij wat we leren over veilige softwareontwikkeling.
 
 ## Database-inrichting
 
-**Stap 9: Omschrijf welke gegevens je opslaat in de database en waarom, met aandacht voor "privacy by design":**
+Het project maakt gebruik van een **JSON-bestand** om gegevens op te slaan, in plaats van een traditionele database. Dit bestand wordt aangemaakt wanneer de speler het spel voor het eerst speelt. Het bevat belangrijke informatie over de voortgang van de speler, zoals de kamer waarin ze zich bevinden en welke items ze hebben verzameld.
 
--   Data per tabel:
+### Voorbeeld van opgeslagen data:
 
-    -   Gegevens: Welke gegevens sla je op? Voeg een ERD toe.
+| Gegevens       | Reden voor opslaan                                                        |
+|----------------|---------------------------------------------------------------------------|
+| **lastAction** | Gebruikt om de laatste actie van de speler terug te halen bij herstarten. |
+| **currentRoom**| Houdt bij in welke kamer de speler zich bevindt wanneer het spel opnieuw wordt geopend. |
+| **inventory**  | Houdt bij welke items de speler heeft verzameld.                         |
+| **rooms**      | Slaat kamer-specifieke informatie op, zoals de status van puzzels.        |
 
-    -   Waarom: Waarom heb je deze gegevens nodig?
+Deze structuur zorgt ervoor dat de speler zijn voortgang kan opslaan en het spel kan voortzetten zonder verlies van gegevens.
 
--   Privacy by design:
+## Beveiligingsmaatregelen
 
-    -   Minimaliseer opgeslagen data: sla alleen op wat nodig is voor de functionaliteit.
+# Stap 8: Beveiligingsmaatregelen voor de Backend  
 
-    -   Gebruik versleuteling (bijv. hashing voor wachtwoorden).
+Hoewel HTTPS standaard is geactiveerd op de HBO-ICT.Cloud, zijn aanvullende maatregelen nodig om de backend te beveiligen. Dit document beschrijft de geplande maatregelen.  
 
-    -   Zorg dat gevoelige gegevens niet toegankelijk zijn zonder authenticatie.
+### Bronnen  
+- [1](https://expressjs.com/en/advanced/best-practice-security.html)  
+- [2](https://www.youtube.com/watch?v=dZ2CkvxuWIo)  
+- [3](https://www.youtube.com/watch?v=6NlsWDjIS7w)  
+
+---
+
+## Beveiligingsmaatregelen  
+
+Voor dit project is **geen database** in gebruik. Daarom zijn maatregelen zoals SQL-injectiepreventie niet van toepassing. De volgende beveiligingsmaatregelen **willen we implementeren**:  
+
+### **CORS-configuratie**  
+- **Wat we willen doen**:  
+  We willen de CORS-instellingen aanpassen om alleen verzoeken van specifieke, vertrouwde domeinen te accepteren.  
+- **Waarom**:  
+  Standaard staat CORS verzoeken vanaf elk domein toe (`access-control-allow-origin: *`), maar dit is onveilig voor productieomgevingen. Door alleen vertrouwde domeinen toe te staan, kunnen we de toegang tot onze API beperken en ongeautoriseerde toegang vanaf onbekende of schadelijke bronnen voorkomen.  
+
+### **Rate limiting**  
+- **Wat we willen doen**:  
+  We willen rate limiting toevoegen om het aantal verzoeken dat een gebruiker binnen een bepaalde tijd kan indienen te beperken.  
+- **Waarom**:  
+  Rate limiting beschermt de server tegen misbruik, zoals brute-force aanvallen en DDoS-aanvallen. Het voorkomt ook overbelasting van de server, waardoor de stabiliteit en prestaties van de applicatie worden gewaarborgd.  
+
+### **Environment variables**  
+- **Wat we willen doen**:  
+  We willen een `.env`-bestand gebruiken om gevoelige gegevens, zoals API-sleutels en wachtwoorden, veilig op te slaan.  
+- **Waarom**:  
+  Het opslaan van gevoelige gegevens in de broncode is onveilig, omdat deze informatie dan zichtbaar is voor iedereen die toegang heeft tot de code. Door gebruik te maken van een `.env`-bestand, kunnen we blootstelling van deze gegevens voorkomen en het beheer ervan eenvoudiger en veiliger maken.  
+
+---
+Deze maatregelen zullen helpen bij het waarborgen van een veilige en stabiele backend. 
+---
+
+## Database-inrichting
+
+**Stap 9: Omschrijving van de gegevensopslag**
+
+**Niet van toepassing:** Op dit moment maakt de game geen gebruik van een database om gegevens op te slaan.
+
+**Voorbeeld bij gebruik van een database:**
+
+Indien er een database gebruikt zou worden, zou de structuur er als volgt uit kunnen zien:
+
+### Data per tabel
+
+**1. Gebruikers**  
+- ID (uniek, integer, primary key)  
+- Gebruikersnaam (string, uniek)  
+- E-mailadres (string, uniek)  
+- Wachtwoord (gehasht, string)  
+- Aangemaakte datum (timestamp)  
+
+**Waarom?**  
+Deze gegevens zijn nodig om spelers te identificeren, in te laten loggen en hun voortgang op te slaan. Wachtwoorden worden gehasht opgeslagen voor extra beveiliging.
+
+**2. Spelvoortgang**  
+- ID (uniek, integer, primary key)  
+- Gebruiker_ID (foreign key naar Gebruikers)  
+- Level (integer)  
+- Score (integer)  
+- Laatste opgeslagen datum (timestamp)  
+
+**Waarom?**  
+Deze gegevens zorgen ervoor dat spelers hun voortgang kunnen bewaren en later verder kunnen spelen.
+
+**3. In-game aankopen**  
+- ID (uniek, integer, primary key)  
+- Gebruiker_ID (foreign key naar Gebruikers)  
+- Productnaam (string)  
+- Bedrag (decimal)  
+- Aankoopdatum (timestamp)  
+
+**Waarom?**  
+Als de game microtransacties heeft, worden deze gegevens opgeslagen om aankopen te beheren en ondersteuning te bieden bij vragen.
+
+
+### Privacy by design
+
+1. **Minimalisatie van gegevens**  
+   - Alleen noodzakelijke gegevens worden opgeslagen. Bijvoorbeeld, wachtwoorden worden niet als platte tekst bewaard, maar gehasht.
+   
+2. **Versleuteling en beveiliging**  
+   - Wachtwoorden worden gehasht met bcrypt of Argon2.
+   - Gevoelige gegevens (zoals e-mails) worden versleuteld.
+   
+3. **Beperkte toegang**  
+   - Alleen geauthenticeerde gebruikers kunnen hun eigen gegevens inzien.
+   - Beheerders hebben alleen toegang tot noodzakelijke gegevens.
+   - SQL-injectiepreventie en rolgebaseerde toegang worden toegepast.
+
 
 ## Implementatieplan
 
-**Stap 10: Stel een implementatieplan op met duidelijke stappen**
+### 1. Backend Configureren
+- **Omgeving opzetten:** Ik installeer en configureer Node.js en TypeScript.
+- **Projectstructuur:** Ik organiseer de backend volgens best practices (bijv. met Express en TypeScript).
+- **API-routes:** Ik definieer en implementeer API-endpoints.
+- **Middleware:** Ik implementeer middleware voor logging, foutafhandeling en beveiliging (bijv. CORS, Helmet).
+- **Testen:** Ik voer unit- en integratietests uit met Jest of Mocha.
 
-1.  Backend configureren
+### 2. Frontend Uploaden
+- **Project opzetten:** Ik gebruik een framework html met TypeScript.
+- **CSS-optimalisatie:** Ik minimaliseer en combineer CSS-bestanden om de laadtijden van de website te versnellen.
+- **Hosting:** Ik upload de bestanden naar een hostingprovider of een CDN (bijv. Vercel, Netlify).
+- **Routing & State Management:** Ik implementeer client-side routing (React Router, Angular Router) en state management (Redux, Zustand, of context API).
+- **Hosting:** Ik zet de bestanden op een lokale server (localhost) voor ontwikkeling en testen.
 
-2.  Frontend uploaden
+### 3. Database-inrichting *(Niet van toepassing, maar een voorbeeld indien nodig)*
+Momenteel gebruik ik geen database in de applicatie. Indien een database nodig zou zijn, zou de inrichting er als volgt uit kunnen zien:
 
-3.  Database-inrichting
+**Voorbeeld database-inrichting:**
 
-4.  Beveiliging implementeren
+- **Gebruikers**  
+  - `id` (integer, primary key, auto-increment)  
+  - `gebruikersnaam` (string, uniek)  
+  - `email` (string, uniek)  
+  - `wachtwoord` (string, gehasht)  
+  
+- **Spelvoortgang**  
+  - `id` (integer, primary key)  
+  - `gebruiker_id` (foreign key naar Gebruikers)  
+  - `level` (integer)  
+  - `score` (integer)  
 
-5.  Controle en afronding
+### 4. Beveiliging Implementeren
+- **Authenticatie & Autorisatie:** Ik implementeer JWT-tokens of OAuth voor gebruikersbeheer.
+- **Input Validatie:** Ik gebruik Zod of Joi om invoervalidatie te implementeren.
+- **HTTPS:** Ik zorg voor SSL/TLS-certificaten voor veilige communicatie.
+- **Gevoelige gegevens:** Ik hash wachtwoorden met bcrypt of Argon2.
 
-Dit hoofdstuk richt zich op een efficiënte en veilige uitrol van de applicatie. Door de stappen systematisch te volgen, zorg je voor een goed functionerende infrastructuur. **Tip:** Raadpleeg de HBO-ICT Knowledgebase voor voorbeelden van configuratie en deployment-methoden.
+### 5. Controle en Afronding
+- **Eindtesten:** Ik voer functionele en performance tests uit.
+- **Logging & Monitoring:** Ik gebruik tools zoals Winston, Datadog of Sentry voor foutopsporing en monitoring.
+- **Deployment:** Ik zet CI/CD pipelines op met GitHub Actions of GitLab CI/CD.
+- **Documentatie:** Ik zorg voor duidelijke technische documentatie voor toekomstige ontwikkelaars.

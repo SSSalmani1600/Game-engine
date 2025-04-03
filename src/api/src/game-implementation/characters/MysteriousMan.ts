@@ -2,6 +2,9 @@ import { ActionResult } from "../../game-base/actionResults/ActionResult";
 import { Character } from "../../game-base/gameObjects/Character";
 import { TalkActionResult } from "../../game-base/actionResults/TalkActionResult";
 import { TalkChoice } from "../../game-base/actions/TalkAction";
+import { TextActionResult } from "../../game-base/actionResults/TextActionResult";
+import { gameService } from "../../global";
+// import { PlayerSession } from "../types";
 
 export class MysteriousMan extends Character {
     public static readonly Alias: string = "MysteriousMan";
@@ -11,7 +14,7 @@ export class MysteriousMan extends Character {
     }
 
     public name(): string {
-        return "MysteriousMan";
+        return "Mysterieuze man";
     }
 
     public talk(choiceId?: number): ActionResult | undefined {
@@ -99,30 +102,20 @@ export class MysteriousMan extends Character {
         }
 
         if (choiceId === 7) {
-            return new TalkActionResult(
-                this,
-                [
-                    "Goed. Maar onthoud, er is altijd een prijs.",
-                ],
-                [
-                    new TalkChoice(8, "[NAAR VOLGENDE KAMER]"),
-                ]
-            );
+            gameService.getPlayerSession().Flashback7Done = true;
+            return new TextActionResult([
+                "Goed. Maar onthoud, er is altijd een prijs."]);
         }
 
         if (choiceId === 8) {
-            return new TalkActionResult(
-                this,
-                [
-                    "Ik ben de enige die je kan helpen. Je hebt geen andere keuze.",
-                ],
-                [
-                    new TalkChoice(7, "[NAAR VOLGENDE KAMER]"),
-                ]
-            );
+            gameService.getPlayerSession().Flashback7Done = true;
+            return new TextActionResult([
+                "Ik ben de enige die je kan helpen. Je hebt geen andere keuze.",
+            ]);
         }
 
-        // Standaard reactie voor de eerste dialoog
+        gameService.getPlayerSession().Flashback7ChangePic = true;
+
         return new TalkActionResult(
             this,
             ["Zware lasten heb je op je schouders hè?"],

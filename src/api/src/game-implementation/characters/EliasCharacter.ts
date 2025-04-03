@@ -22,8 +22,22 @@ export class EliasCharacter extends Character {
         if (_choiceId === 1) {
             return new TalkActionResult(
                 this,
-                ["Ik was ooit zoals jij. Op zoek naar antwoorden."],
-                [new TalkChoice(3, "Wat is er met je gebeurd?")]
+                [
+                    "Je bent verdwaald in je eigen herinneringen... Maar waarom ben je hier?",
+                    "-Elias kijkt je doordringend aan, zijn ogen weerspiegelen iets onverklaarbaars.-",
+                ],
+                [new TalkChoice(2, "Ik weet het niet..."), new TalkChoice(3, "Wie ben jij?")]
+            );
+        }
+
+        if (_choiceId === 2) {
+            return new TalkActionResult(
+                this,
+                [
+                    "Herinneringen kunnen een vloek of een zegen zijn. Maar de waarheid... die ligt altijd verborgen in de schaduw.",
+                    "-Zijn stem klinkt zacht, maar met een zekere urgentie.-",
+                ],
+                [new TalkChoice(4, "Welke waarheid?"), new TalkChoice(5, "Laat me met rust.")]
             );
         }
 
@@ -31,8 +45,8 @@ export class EliasCharacter extends Character {
             return new TalkActionResult(
                 this,
                 [
-                    "Ik was gevangen in mijn eigen verleden. Mijn fouten achtervolgden me.",
-                    "Maar ik vond een manier om verder te gaan. Nu is het jouw beurt.",
+                    "Ik ben slechts een gids in deze vergane wereld van herinneringen. Mijn rol is niet om je antwoorden te geven, maar om je de juiste vragen te laten stellen.",
+                    "-Hij glimlacht, maar er schuilt iets melancholisch in zijn uitdrukking.-",
                 ],
                 [new TalkChoice(4, "Ik ben er klaar voor.")]
             );
@@ -46,17 +60,22 @@ export class EliasCharacter extends Character {
             }
 
             return new TextActionResult([
-                "Een gids. Of misschien gewoon een schim uit je verleden. Dat hangt van jou af.",
-                "Soms is het beter om niet alles te weten... Maar de antwoorden liggen hier, als je ze durft te vinden.",
-                "Ga naar de laatste kamer en ontdek de waarheid.",
-                "-Elias kijkt je strak aan.-",
+                "De waarheid ligt begraven in de mist van je herinneringen. Je moet verder zoeken, verder denken... maar wees gewaarschuwd, niet alles is wat het lijkt.",
+            ]);
+        }
+
+        if (_choiceId === 5) {
+            return new TextActionResult([
+                "Elias zwijgt en verdwijnt langzaam in de schaduwen. Je voelt een onbehaaglijk gevoel, alsof je iets belangrijks hebt gemist.",
             ]);
         }
 
         return new TalkActionResult(
             this,
-            ["Wat wil je weten, reiziger?"],
-            [new TalkChoice(1, "Wie ben jij?")]
+            [
+                "Elias kijkt je zwijgend aan, wachtend op je vraag...",
+            ],
+            [new TalkChoice(1, "Waar ben ik?"), new TalkChoice(3, "Wie ben jij?")]
         );
     }
 }

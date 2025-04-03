@@ -2,6 +2,9 @@ import { BaseGameService } from "../../game-base/services/BaseGameService";
 import { GameObject } from "../../game-base/gameObjects/GameObject";
 import { StartupRoom } from "../rooms/StartupRoom";
 import { PlayerSession } from "../types";
+import { FlashbackRoom } from "../rooms/FlashbackRoom";
+import { RekensomRoom } from "../rooms/RekensomRoom8";
+import { CalculatorItem } from "../items/CalculatorItem";
 import { Flashback7Room } from "../rooms/Flashback7Room";
 import { kamer5 } from "../rooms/Kamer5";
 import { Tvkamer } from "../rooms/Tvkamer";
@@ -17,10 +20,20 @@ import { nextRoomAction } from "../actions/NextRoomAction";
 import { RenCharacter } from "../characters/RenCharacter";
 import { TVItem } from "../items/TvItem";
 import { RemoteItem } from "../items/RemoteItem";
-import { Flashback9Room } from "../rooms/Flashbackroom9";
-import { EliasCharacter } from "../characters/EliasCharacter";
 import { Kamer10 } from "../rooms/Kamer10";
 import { Viskas } from "../characters/Viskas";
+import { WoordPuzzelRoom } from "../rooms/woordpuzzelRoom";
+import { Muur } from "../items/muur";
+import { WoordBord } from "../characters/woordenbord";
+import { Kast } from "../items/kast";
+import { Flashback9Room } from "../rooms/Flashbackroom9";
+import { EliasCharacter } from "../characters/EliasCharacter";
+import { puzzelKamer6 } from "../rooms/puzzelKamer6";
+import { Joker } from "../characters/jokerCharacter";
+import { Deur } from "../items/door";
+import { TvRemote } from "../items/TvRemote";
+
+import { Rekenbord } from "../characters/RekenBord";
 /**
  * Implementation of the game service used to operate the game engine
  */
@@ -32,19 +45,32 @@ export class GameService extends BaseGameService<PlayerSession> {
         super("game");
 
         // Rooms
+        this.registerGameObject(Flashback9Room);
         this.registerGameObject(StartupRoom);
+        this.registerGameObject(FlashbackRoom);
+        this.registerGameObject(RekensomRoom);
+
+        // Items
+        this.registerGameObject(CalculatorItem);
         this.registerGameObject(Flashback7Room);
         this.registerGameObject(FlashbackRoom2);
         this.registerGameObject(kamer5);
         this.registerGameObject(Tvkamer);
         this.registerGameObject(Flashback9Room);
         this.registerGameObject(Kamer10);
+        this.registerGameObject(puzzelKamer6);
 
         // Items
+        this.registerGameObject(WoordBord);
+        this.registerGameObject(Muur);
+        this.registerGameObject(Kast);
+        this.registerGameObject(WoordPuzzelRoom);
         this.registerGameObject(ContractItem);
         this.registerGameObject(PenItem);
         this.registerGameObject(TVItem);
         this.registerGameObject(RemoteItem);
+        this.registerGameObject(Deur);
+        this.registerGameObject(TvRemote);
 
         // Characters
         this.registerGameObject(MysteriousMan);
@@ -52,12 +78,23 @@ export class GameService extends BaseGameService<PlayerSession> {
         this.registerGameObject(RenCharacter);
         this.registerGameObject(EliasCharacter);
         this.registerGameObject(Viskas);
+        this.registerGameObject(Joker);
+        this.registerGameObject(EliasCharacter);
+        this.registerGameObject(Rekenbord);
 
         // Actions
         this.registerAction(PickUpAction);
         this.registerAction(SignAction);
         this.registerAction(OpenAction);
         this.registerAction(nextRoomAction);
+        this.registerAction(PickUpAction);
+    }
+
+    /**
+     * Update the game state to ensure the UI updates properly
+     */
+    private updateGameState(): void {
+        // Implementation of the game state update logic
     }
 
     /**
@@ -65,6 +102,12 @@ export class GameService extends BaseGameService<PlayerSession> {
      */
     public createNewPlayerSession(): PlayerSession {
         return {
+            completedJokerPuzzle: false,
+            knowsAboutdoor: false,
+            completedMultiSelect: false,
+            someCondition: false,
+            puzzleCompleted: false,
+            hasCompletedAllPuzzles: false,
             currentRoom: StartupRoom.Alias,
             inventory: [],
             knowsAboutTV: false,
@@ -77,9 +120,18 @@ export class GameService extends BaseGameService<PlayerSession> {
             signedContract: false,
             tvaan: false,
             nextRoomType: "",
-            previousRoom: "",
             tvOff: false,
             Flashback9Done: false,
+            previousRoom: "",
+            penPuzzel: false,
+            viewedWall: false,
+            searchingHint: false,
+            penPicked_2: false,
+            woordPuzzelklaar: false,
+            knowsAboutBoard: false,
+            Flashback7Done: false,
+            Flashback7ChangePic: false,
+            RekensomSolved: false,
         };
     }
 
@@ -92,8 +144,16 @@ export class GameService extends BaseGameService<PlayerSession> {
         return this.getGameObjectsByAliases(this.getPlayerSession().inventory);
     }
 
+    /**
+     * Move the player to the next room and update the game state
+     *
+     * @param newRoomAlias The alias of the room the player should move to
+     */
     public nextroom(newRoomAlias: string): void {
         const playerSession: PlayerSession = this.getPlayerSession();
+        playerSession.previousRoom = playerSession.currentRoom; // Store previous room
         playerSession.currentRoom = newRoomAlias;
+
+        this.updateGameState(); // ✅ Force game state update so UI updates properly
     }
 }

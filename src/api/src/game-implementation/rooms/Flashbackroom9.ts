@@ -13,11 +13,9 @@ import { Kamer10 } from "./Kamer10";
 
 export class Flashback9Room extends Room implements Simple {
     public static readonly Alias: string = "Flashback9";
-    private elias: EliasCharacter;
 
     public constructor() {
         super(Flashback9Room.Alias);
-        this.elias = new EliasCharacter();
         console.log("Flashback9Room is geregistreerd!");
     }
 
@@ -26,7 +24,7 @@ export class Flashback9Room extends Room implements Simple {
     }
 
     public images(): string[] {
-        return ["achtergrond"];
+        return ["Flashback9"];
     }
 
     public examine(): ActionResult | undefined {
@@ -36,18 +34,13 @@ export class Flashback9Room extends Room implements Simple {
     }
 
     public objects(): GameObject[] {
-        return [
-            this.elias,
-        ];
+        return [new EliasCharacter()];
     }
 
     public actions(): Action[] {
         const playerSession: PlayerSession = gameService.getPlayerSession();
 
-        const actions: Action[] = [
-            new ExamineAction(),
-            new TalkAction(),
-        ];
+        const actions: Action[] = [new ExamineAction(), new TalkAction()];
 
         if (playerSession.Flashback9Done) {
             actions.push(new SimpleAction("Flashback9Room", "Ga naar de volgende kamer"));

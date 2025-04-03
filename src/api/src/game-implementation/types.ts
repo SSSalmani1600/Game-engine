@@ -4,7 +4,13 @@
  * @remarks Can only contain JSON data types
  */
 export type PlayerSession = {
-    penPicked: unknown;
+    completedJokerPuzzle: unknown;
+    knowsAboutdoor: boolean;
+    completedMultiSelect: boolean;
+    someCondition: unknown;
+    puzzleCompleted: boolean;
+    hasCompletedAllPuzzles: unknown;
+    penPicked: boolean;
     /** Alias of the room the player is in */
     currentRoom: string;
     /** List of game object aliases the player owns */
@@ -21,4 +27,13 @@ export type PlayerSession = {
     tvOff: boolean;
     previousRoom: string;
     Flashback9Done: boolean;
+    penPuzzel: boolean;
+    viewedWall: boolean;
+    searchingHint: boolean;
+    penPicked_2: boolean;
+    woordPuzzelklaar: boolean;
+    knowsAboutBoard: boolean;
+    Flashback7Done: boolean;
+    Flashback7ChangePic: boolean;
+    RekensomSolved: boolean;
 };

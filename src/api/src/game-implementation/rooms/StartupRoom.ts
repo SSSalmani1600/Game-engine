@@ -26,7 +26,7 @@ export class StartupRoom extends Room implements Simple {
      * @inheritdoc
      */
     public name(): string {
-        return "The Locked Rooms; The Final Countdown";
+        return "Start";
     }
 
     /**

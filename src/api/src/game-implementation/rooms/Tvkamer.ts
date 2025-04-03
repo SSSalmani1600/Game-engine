@@ -5,7 +5,6 @@ import { Room } from "../../game-base/gameObjects/Room";
 import { RemoteItem } from "../items/RemoteItem";
 import { GameObject } from "../../game-base/gameObjects/GameObject";
 import { OpenAction } from "../actions/OpenAction";
-import { ExamineAction } from "../../game-base/actions/ExamineAction";
 
 export class Tvkamer extends Room {
     public static readonly Alias: string = "tvkamer";
@@ -17,11 +16,11 @@ export class Tvkamer extends Room {
     }
 
     public name(): string {
-        return "TV Kamer";
+        return "flasback";
     }
 
     public images(): string[] {
-        return ["tvkamer"];
+        return ["tv"];
     }
 
     public objects(): GameObject[] {
@@ -32,7 +31,6 @@ export class Tvkamer extends Room {
 
     public actions(): Action[] {
         return [
-            new ExamineAction(),
             new OpenAction(),
 
         ];
