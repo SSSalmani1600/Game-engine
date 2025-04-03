@@ -33,7 +33,7 @@ export class RenCharacter extends Character {
         }
         else if (_choiceId === 1 || _choiceId === 3) {
             gameService.getPlayerSession().knowsAboutTV = true;
-            return new TextActionResult(["in deze kamer staat een tv en met deze tv uw kant je leven zien"]);
+            return new TextActionResult(["in deze kamer staat een tv en met deze tv uw kant je leven zien nu je kan de tv aanzetten"]);
         }
         else {
             return new TalkActionResult(

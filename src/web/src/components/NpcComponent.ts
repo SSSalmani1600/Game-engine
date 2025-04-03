@@ -106,6 +106,6 @@ export class NpcComponent extends HTMLElement {
         element.classList.add("show");
         setTimeout(() => {
             element.classList.remove("show");
-        }, 6000);
+        }, 10000);
     }
 }
