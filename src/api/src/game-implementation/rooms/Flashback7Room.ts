@@ -53,7 +53,7 @@ export class Flashback7Room extends Room implements Simple {
         ];
 
         if (playerSession.Flashback7Done) {
-            actions.push(new SimpleAction("RekensomRoom", "next room"));
+            actions.push(new SimpleAction("RekensomRoom", "Volgende kamer"));
         }
         return actions;
     }
