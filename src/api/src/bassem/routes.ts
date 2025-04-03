@@ -8,4 +8,4 @@ router.get("/", (_, res) => {
 });
 
 const calculatorController: CalculatorController = new CalculatorController();
-router.get("/calculate-som/:som", (req, res) => calculatorController.calculateSom(req, res));
+router.get("/calculate-som", (req, res) => calculatorController.calculateSom(req, res));
