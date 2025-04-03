@@ -49,8 +49,9 @@ export class RemoteItem extends Item implements Open, nextRoom {
         playerSession.currentRoom = "kamer6";
 
         return new TextActionResult([
-            `Je staat op een kamer die je niet kent en er zit een persoon in de kamer. "]);
-    }`,
+            `
+            Je staat op een kamer die je niet kent en er zit een persoon in de kamer.
+            `,
         ]);
     }
 }
