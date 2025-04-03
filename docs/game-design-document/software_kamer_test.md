@@ -70,27 +70,28 @@ In kamer 7 is er een karakter genaamd mysterieuze man. De beschikbare acties zij
 - **Volgende kamer**
 
 **Testscenario:**
-Om de kamer te voltooien moet je de dialoog met de mystereuze man character doorlopen.
-Je krijgt meerdere dialoog opties waarmee je kan communiceren met de character.
-Bij elke keuze krijg je een logische reactie van de character.
-Wanneer je de dialoog doorloopt krijg je de knop **Volgende kamer** te zien.
-Wanneer je op de knop drukt ga je naar de volgende kamer.
+1. Om de kamer te voltooien, moet je de dialoog met de mysterieuze man doorlopen.
+2. Je krijgt meerdere dialoogopties waarmee je kunt communiceren met het karakter.
+3. Bij elke keuze krijg je een logische reactie van het karakter.
+4. De speler kan de kamer niet voltooien zonder met de mysterieuze man te praten.
+5. Wanneer je de dialoog volledig doorloopt, verschijnt de knop **Volgende kamer**.
+6. Wanneer je op de knop drukt, ga je naar de volgende kamer.
 
 ---
 
 **Kamer 8**
 
-In de kamer heb je twee items: Reken bord en een rekenmachine: De beschikbare acties zijn:
+In de kamer heb je twee objecten: een rekenbord en een rekenmachine. De beschikbare acties zijn:
 - **Examineren** 
 - **Interacteer met**
 - **Open**
 - **Volgende kamer**
 
 **Testscenario:**
-Om de kamer te voltooien je de reken sommen oplossen.
-je krijgt 3 verschillende sommen en per som krijg je 4 keuzes.
-Wanneer je de som oplost krijg je een melding dat je de som goed hebt opgelost.
-Wanneer je de som fout oplost krijg je een melding dat je het fout hebt.
-Wanner je de som fout oplost krijg je de optie om het opnieuw te proberen.
-Je kan een rekenmachine op het scherm openen die je kan gebruiken om de sommen op te lossen.
-Wanneer je alle sommen oplost krijg je de knop **Volgende kamer** te zien.
+1. Om de kamer te voltooien moet je de rekensommen oplossen.
+2. Je krijgt 3 verschillende sommen en per som krijg je 4 keuzes.
+3. Wanneer je een som correct oplost, krijg je een melding dat je de som goed hebt opgelost.
+4. Wanneer je een som fout oplost, krijg je een melding dat je het fout hebt.
+5. Als je een som fout oplost, krijg je de optie om het opnieuw te proberen.
+6. Je kunt een rekenmachine op het scherm openen die je kunt gebruiken om de sommen op te lossen.
+7. Wanneer je alle sommen correct oplost, krijg je de knop **Volgende kamer** te zien.
