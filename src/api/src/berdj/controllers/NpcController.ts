@@ -7,7 +7,7 @@ export class NpcController {
     public CheckCode(req: Request, res: Response): void {
         const code: string = req.params.code;
 
-        if (code === "studiekamer") {
+        if (code === "droom") {
             res.json({
                 correct: true,
                 message: `

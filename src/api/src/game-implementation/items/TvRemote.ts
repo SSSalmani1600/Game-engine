@@ -20,7 +20,7 @@ export class TvRemote extends Item implements Examine {
         const playerSession: PlayerSession = gameService.getPlayerSession();
         playerSession.viewedWall = true;
         return new TextActionResult([
-            "Je pakt de afstandsbediening op, en daarop staat de code studiekamer.",
+            "Je pakt de afstandsbediening op, en daarop staat de code 'droom'.",
         ]);
     }
 }

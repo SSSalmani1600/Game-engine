@@ -54,7 +54,7 @@ export class WoordPuzzelRoom extends Room implements Simple {
             actions.push(new PickUpAction(), new TalkAction());
         }
         if (playerSession.woordPuzzelklaar) {
-            actions.push(new SimpleAction("WoordPuzzel", "Next Room"));
+            actions.push(new SimpleAction("WoordPuzzel", "Volgende kamer"));
         }
         return actions;
     }

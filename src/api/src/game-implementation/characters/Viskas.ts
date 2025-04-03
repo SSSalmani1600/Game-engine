@@ -22,64 +22,64 @@ export class Viskas extends Character {
                 ["Wat was de naam van kamer 1?"],
                 [
                     new TalkChoice(3, "De kamer van beslissingen"),
-                    new TalkChoice(4, "De mistige gang"),
-                    new TalkChoice(5, "De geheime boekenplank"),
-                    new TalkChoice(6, "De wiskundige val"),
+                    new TalkChoice(4, "De studiekamer"),
+                    new TalkChoice(5, "De WoordPuzzel kamer"),
+                    new TalkChoice(6, "De RekensomRoom"),
                 ]
             );
         }
 
-        if (choiceId === 3) {
+        if (choiceId === 5) {
             return new TalkActionResult(
                 this,
                 [
-                    "Correct! Kamer 1 was inderdaad 'De kamer van beslissingen'.",
+                    "Correct! Kamer 1 was inderdaad 'De WoordPuzzel kamer'.",
                     "Wat was de naam van kamer 2?",
                 ],
                 [
-                    new TalkChoice(7, "De mistige gang"),
-                    new TalkChoice(8, "De geheime boekenplank"),
-                    new TalkChoice(9, "De ontrafelende volgorde"),
+                    new TalkChoice(7, "De WoordPuzzel kamer"),
+                    new TalkChoice(8, "De RekensomRoom"),
+                    new TalkChoice(9, "De studiekamer"),
                     new TalkChoice(10, "De kamer van beslissingen"),
                 ]
             );
         }
 
-        if (choiceId === 7) {
+        if (choiceId === 9) {
             return new TalkActionResult(
                 this,
-                ["Goed gedaan! Kamer 2 was 'De mistige gang'.", "Wat was de naam van kamer 3?"],
+                ["Goed gedaan! Kamer 2 was 'De studiekamer'.", "Wat was de naam van kamer 3?"],
                 [
-                    new TalkChoice(11, "De geheime boekenplank"),
-                    new TalkChoice(12, "De wiskundige val"),
-                    new TalkChoice(13, "De mistige gang"),
-                    new TalkChoice(14, "De ontrafelende volgorde"),
+                    new TalkChoice(11, "De kamer van beslissingen"),
+                    new TalkChoice(12, "De WoordPuzzel kamer"),
+                    new TalkChoice(13, "De studiekamer"),
+                    new TalkChoice(14, "De RekensomRoom"),
                 ]
             );
         }
 
-        if (choiceId === 11) {
+        if (choiceId === 14) {
             return new TalkActionResult(
                 this,
-                ["Precies! Kamer 3 was 'De geheime boekenplank'.", "Wat was de naam van kamer 4?"],
+                ["Precies! Kamer 3 was 'De RekensomRoom'.", "Wat was de naam van kamer 4?"],
                 [
-                    new TalkChoice(15, "De wiskundige val"),
+                    new TalkChoice(15, "De RekensomRoom"),
                     new TalkChoice(16, "De kamer van beslissingen"),
-                    new TalkChoice(17, "De mistige gang"),
-                    new TalkChoice(18, "De ontrafelende volgorde"),
+                    new TalkChoice(17, "De studiekamer"),
+                    new TalkChoice(18, "De WoordPuzzel kamer"),
                 ]
             );
         }
 
-        if (choiceId === 15) {
+        if (choiceId === 16) {
             return new TalkActionResult(
                 this,
-                ["Juist! Kamer 4 was 'De wiskundige val'.", "Laatste vraag: Wat was de naam van kamer 5?"],
+                ["Juist! Kamer 4 was 'De kamer van beslissingen'.", "Laatste vraag: Wat was de naam van kamer 5?"],
                 [
                     new TalkChoice(19, "De ontrafelende volgorde"),
-                    new TalkChoice(20, "De geheime boekenplank"),
+                    new TalkChoice(20, "De RekensomRoom"),
                     new TalkChoice(21, "De kamer van beslissingen"),
-                    new TalkChoice(22, "De mistige gang"),
+                    new TalkChoice(22, "De WoordPuzzel kamer"),
                 ]
             );
         }
