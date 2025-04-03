@@ -24,3 +24,13 @@
 - De game ziet er mooi uit.
 - De story flow is goed.
 - Flashbacks zijn goed uitgewerkt.
+
+
+## Feedback Helio
+
+- Echt een verhalend spel — als dat de bedoeling was: goed gedaan!
+- Weinig plaatjes.
+- Voor iemand die niet graag leest, kan het snel verwarrend zijn doordat de acties niet altijd logisch aansluiten op het spel.
+- Inventory doet eigenlijk niets: je zou deze bijvoorbeeld altijd open kunnen laten zodat je ziet wat je hebt.
+- Hint code-systeem kan verwarrend zijn. Probeer duidelijker te maken hoe je deze moet gebruiken en wanneer.
+- Weinig plaatjes, maar dat past wel goed bij het genre.
