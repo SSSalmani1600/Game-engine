@@ -1,0 +1,16 @@
+import { Request, Response } from "express";
+
+export class CalculatorController {
+    public calculateSom(req: Request, res: Response): void {
+        const som: string = req.params.som;
+
+        try {
+            // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+            const result: number = eval(som);
+            res.json({ somAntwoord: result.toString() });
+        }
+        catch {
+            res.status(400).json({ error: "Invalid calculation" });
+        }
+    }
+}

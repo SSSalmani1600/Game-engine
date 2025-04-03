@@ -6,88 +6,119 @@ import { Page } from "../enums/Page";
 
 /** CSS affecting the {@link CanvasComponent} */
 const styles: string = css`
-    :host {
-        font-family: "Onesize";
-        width: 100%;
-        max-width: 1024px;
-        height: 100%;
-        display: grid;
-        grid-template-columns: 1fr;
-        grid-template-rows: auto calc(35vh + 10px) minmax(calc(35vh + 10px), 1fr) auto;
-        grid-column-gap: 0px;
-        grid-row-gap: 0px;
-    }
+  :host {
+    font-family: "Georgia", serif;
+    width: 100%;
+    max-width: 1024px;
+    height: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr auto;
+    padding: 16px;
+    gap: 12px;
+    background: radial-gradient(ellipse at center, #121212 0%, #0a0a0a 100%);
+    color: #f8f8f8;
+    box-sizing: border-box;
+  }
 
-    .title {
-        text-align: center;
-        margin-top: 10px;
-        overflow: auto;
-    }
+  .title {
+    text-align: center;
+    font-size: 26px;
+    font-weight: bold;
+    padding: 12px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+    color: #f39c12;
+    text-shadow: 0 0 4px rgba(243, 156, 18, 0.4);
+    letter-spacing: 1px;
+  }
 
-    .header {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        position: relative;
-        margin-top: 10px;
-    }
+  .header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
 
-    .header img {
-        width: auto;
-        height: 100%;
-        image-rendering: pixelated;
-    }
+  .header img {
+    height: 313px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7);
+    filter: brightness(0.85);
+  }
 
-    .header img:nth-child(n + 2) {
-        position: absolute;
-    }
+  .content {
+    background-color: rgba(255, 255, 255, 0.03);
+    padding: 18px;
+    border-radius: 10px;
+    line-height: 1.7;
+    font-size: 17px;
+    font-style: italic;
+    box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.02);
+    overflow-y: auto;
+  }
 
-    .content {
-        flex-grow: 1;
-        overflow: auto;
-        margin-top: 10px;
-        padding: 0 10px;
-    }
+  .content p {
+    margin-bottom: 12px;
+    color: #e0e0e0;
+  }
 
-    .content p {
-        margin: 0 0 10px 0;
-    }
+  .footer {
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
 
-    .content p:last-of-type {
-        margin: 0;
-    }
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+  }
 
-    .footer {
-        border-radius: 10px 10px 0 0;
-        background-color: #52478b;
-        border: 1px solid #332c57;
-        margin-top: 10px;
-        display: flex;
-        height: 105px;
-    }
+  .button {
+    background-color: #2c3e50;
+    border: 1px solid #444;
+    padding: 6px 12px;
+    border-radius: 6px;
+    color: #ecf0f1;
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+    transition: background 0.2s, transform 0.2s;
+    white-space: nowrap;
+    letter-spacing: 0.5px;
+  }
 
-    .footer .buttons {
-        display: flex;
-        flex-direction: column;
-        overflow: auto;
-        padding: 10px 10px 0 10px;
-    }
+  .button:hover {
+    background-color: #34495e;
+    transform: translateY(-1px);
+  }
 
-    .footer .button {
-        background-color: #7f6ed7;
-        border: 1px solid #332c57;
-        padding: 5px 10px;
-        margin: 0 0 10px 10px;
-        text-transform: uppercase;
-        cursor: pointer;
-        display: inline-block;
-        user-select: none;
-    }
+  .button.active {
+    background-color: #f39c12;
+    color: #1c1c1c;
+    border-color: #f1c40f;
+    text-shadow: none;
+  }
 
-    .footer .button.active,
-    .footer .button:hover {
-        background-color: #332c57;
-    }
+  .button.object-button {
+    background-color: #145374;
+    border-color: #0e2a47;
+  }
+
+  .button.object-button:hover {
+    background-color: #1e5c87;
+  }
 `;
 
 /**
@@ -227,19 +258,18 @@ export class CanvasComponent extends HTMLElement {
      */
     private renderFooter(): HTMLElement {
         return html`
-            <div class="footer">
-                <div class="buttons">
-                    <div>
-                        ${this._currentGameState?.actions.map(button => this.renderActionButton(button))}
-                    </div>
-                    <div>
-                        ${this._selectedActionButton
-                            ? this._currentGameState?.objects.map(button => this.renderGameObjectButton(button)) || ""
-                            : ""
-                        }
-                    </div>
-                </div>
+          <div class="footer">
+            ${this._selectedActionButton
+? html`
+              <div class="buttons">
+                ${this._currentGameState?.objects.map(obj => this.renderGameObjectButton(obj))}
+              </div>
+            `
+: ""}
+            <div class="buttons">
+              ${this._currentGameState?.actions.map(action => this.renderActionButton(action))}
             </div>
+          </div>
         `;
     }
 
@@ -290,7 +320,7 @@ export class CanvasComponent extends HTMLElement {
             return document.createElement("div");
         }
 
-        if (currentAction === "ga naar" && ["pen", "muur"].includes(button.name.toLowerCase())) {
+        if (currentAction === "ga naar" && ["bril", "muur"].includes(button.name.toLowerCase())) {
             return document.createElement("div");
         }
         if (currentAction === "oppakken" && button.name.toLowerCase() === "bord") {

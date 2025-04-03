@@ -1,21 +1,24 @@
-import { ActionResult } from "../../game-base/actionResults/ActionResult";
+import { Character } from "../../game-base/gameObjects/Character";
 import { TalkActionResult } from "../../game-base/actionResults/TalkActionResult";
 import { TextActionResult } from "../../game-base/actionResults/TextActionResult";
 import { TalkChoice } from "../../game-base/actions/TalkAction";
-import { Character } from "../../game-base/gameObjects/Character";
+import { ActionResult } from "../../game-base/actionResults/ActionResult";
+import { gameService } from "../../global";
 
 export class EliasCharacter extends Character {
     public static readonly Alias: string = "Elias";
+    private klaarCallback?: () => void;
 
-    public constructor() {
+    public constructor(klaarCallback?: () => void) {
         super(EliasCharacter.Alias);
+        this.klaarCallback = klaarCallback;
     }
 
     public name(): string {
         return "Elias";
     }
 
-    public talk(_choiceId?: number): ActionResult | undefined {
+    public talk(_choiceId?: number): ActionResult {
         if (_choiceId === 1) {
             return new TalkActionResult(
                 this,
@@ -45,11 +48,17 @@ export class EliasCharacter extends Character {
                     "Ik ben slechts een gids in deze vergane wereld van herinneringen. Mijn rol is niet om je antwoorden te geven, maar om je de juiste vragen te laten stellen.",
                     "-Hij glimlacht, maar er schuilt iets melancholisch in zijn uitdrukking.-",
                 ],
-                [new TalkChoice(6, "Wat wil je van me?"), new TalkChoice(7, "Ik vertrouw je niet.")]
+                [new TalkChoice(4, "Ik ben er klaar voor.")]
             );
         }
 
         if (_choiceId === 4) {
+            gameService.getPlayerSession().Flashback9Done = true;
+
+            if (this.klaarCallback) {
+                this.klaarCallback();
+            }
+
             return new TextActionResult([
                 "De waarheid ligt begraven in de mist van je herinneringen. Je moet verder zoeken, verder denken... maar wees gewaarschuwd, niet alles is wat het lijkt.",
             ]);
