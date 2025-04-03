@@ -95,3 +95,69 @@ In de kamer heb je twee objecten: een rekenbord en een rekenmachine. De beschikb
 5. Als je een som fout oplost, krijg je de optie om het opnieuw te proberen.
 6. Je kunt een rekenmachine op het scherm openen die je kunt gebruiken om de sommen op te lossen.
 7. Wanneer je alle sommen correct oplost, krijg je de knop **Volgende kamer** te zien.
+
+---
+
+
+**Kamer 9** 
+
+In kamer 9 bevindt zich een karakter genaamd **Elias**. De beschikbare acties zijn:
+
+- **Onderzoeken**
+- **Praten**
+- **Volgende kamer gaan**
+
+
+### Testscenario:
+
+1. Wanneer je de kamer onderzoekt met **ExamineAction**, krijg je de tekst:  
+   _"Je kijkt om je heen en de kamer voelt nostalgisch aan..."_
+
+2. Wanneer je met Elias praat via **TalkAction**, krijg je dialoogopties te zien:
+   - Bij keuze 1 zegt Elias: _"Je bent verdwaald in je eigen herinneringen... Maar waar leidt dit toe?"_
+   - Bij andere keuzes zegt Elias: _"De herinneringen vormen zich langzaam. Denk goed na."_
+
+3. Na het doorlopen van de dialoog wordt de actie **NextRoom** beschikbaar en kan de speler doorgaan naar **Kamer 10**.
+
+---
+
+### Foutmeldingen:
+
+- Als je **TalkAction** probeert op iets anders dan Elias, krijg je de foutmelding:  
+  _"It doesn’t make sense."_
+
+- Als je een andere actie probeert op Elias die niet ondersteund wordt (zoals Open), krijg je ook de foutmelding:  
+  _"It doesn’t make sense."_
+
+  ---
+
+  **Kamer 10** 
+
+In kamer 10 bevindt zich een karakter genaamd **Viskas**. De beschikbare acties zijn:
+
+- **Praten**
+
+### Testscenario:
+
+1. Wanneer je met **Viskas** praat via **TalkAction**, stelt hij de vraag:  
+   _"Wat was de naam van kamer 1?"_
+
+2. Je krijgt drie antwoordopties te zien:
+   - **De kamer van beslissingen** ✅ (juist antwoord)  
+   - **De mistige gang**  
+   - **De geheime boekenplank**
+
+3. Wanneer je het juiste antwoord kiest, wordt de actie **NextRoom** geactiveerd en kun je doorgaan naar de volgende kamer.
+
+4. Bij een fout antwoord blijf je in de kamer en krijg je de mogelijkheid om het opnieuw te proberen.
+
+
+### Foutmeldingen:
+
+- Als je **TalkAction** probeert op iets anders dan Viskas, krijg je de foutmelding:  
+  _"It doesn’t make sense."_
+
+- Andere acties zoals **Examine**, **Open** of **NextRoom** zijn niet beschikbaar totdat het juiste antwoord is gegeven.
+
+---
+
