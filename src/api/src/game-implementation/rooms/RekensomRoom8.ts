@@ -50,7 +50,7 @@ export class RekensomRoom extends Room implements Simple {
         ];
 
         if (playerSession.RekensomSolved) {
-            actions.push(new SimpleAction("RekensomRoom", "next room"));
+            actions.push(new SimpleAction("RekensomRoom", "Volgende kamer"));
         }
         return actions;
     }
