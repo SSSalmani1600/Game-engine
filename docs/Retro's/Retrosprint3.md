@@ -11,8 +11,6 @@
 – De workflow met branches verliep soepel zonder grote issues.
 - **TMC-documentatie** 
 – Tijdens onze vorige sprint hebben wij onze TMC gemaakt per kamer en niet voor de helegame dit hebben wij verranderd. 
-- **Duidelijkere communicatie** 
-- Deze sprint hebben we actief ingezet op duidelijke communicatie binnen het team. We maakten gebruik van heldere taakverdelingen en check-ins om misverstanden te voorkomen. Hierdoor wist iedereen wat er van hen verwacht werd.
 - **Aanwezigheid bij belangrijke momenten** 
 - Tijdens het mergen en andere cruciale momenten was het hele team beschikbaar. Dit zorgde ervoor dat eventuele problemen snel konden worden opgespoord en opgelost, waardoor het proces veel soepeler verliep.
 - **TMC-documentatie** 
@@ -21,9 +19,11 @@
 ---
 
 ## Wat Kan Beter?
+**communicatie** - Iedereen moet proberen om beter te communiceren.
 - **Aanwezigheid** – Iedereen moet proberen om beter te communiceren met wie aanwezig is.
 - **TMC** - TMC eerder uitvoeren zodat we de kleine dingen er uit kunnen halen.
 - **Game eerder afronden** -  Volgende keer moeten we proberen om de game eerder afteronden zodat we feedback beter kunnen verwerken zodat de game iets vloeiender/kloppend is.
+
 
 ---
 
