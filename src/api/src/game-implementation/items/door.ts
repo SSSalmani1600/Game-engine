@@ -28,7 +28,7 @@ export class Deur extends Item implements Examine, Open, nextRoom {
             return new TextActionResult(["De deur is klaar om geopend te worden. Je kunt nu de deur openen."]);
         }
         else {
-            return new TextActionResult(["Je moet het puzzel afmaken. Praat met de Joker om verder te gaan."]);
+            return new TextActionResult(["Je moet de puzzel afmaken. Praat met de Joker om te beginnen met de puzzel."]);
         }
     }
 

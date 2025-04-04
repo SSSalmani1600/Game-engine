@@ -7,7 +7,7 @@ export class NpcController {
     public CheckCode(req: Request, res: Response): void {
         const code: string = req.params.code;
 
-        if (code === "studiekamer") {
+        if (code === "droom") {
             res.json({
                 correct: true,
                 message: `
@@ -23,7 +23,7 @@ export class NpcController {
                     - Hint: Het is bekend als de stad van de liefde en de Eiffeltoren. 🗼`,
             });
         }
-        else if (code === "RekensomRoom") {
+        else if (code === "rekensom") {
             res.json({
                 correct: true,
                 message: `
