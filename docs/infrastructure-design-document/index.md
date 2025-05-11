@@ -99,7 +99,7 @@ De infrastructuur voor dit project wordt volledig gehost op de HBO-ICT.Cloud, be
 
 2.  Backend: Een API-server, draaiend op Express.js.
 
-3.  Database: Een MySQL-server, die door het team wordt ingericht.
+3.  Database: Is aangemaakt maar wordt niet gebruikt
 
 Teamgegevens
 
@@ -111,7 +111,7 @@ Vul hieronder de specifieke gegevens in die voor jouw team van toepassing zijn:
 
 -   MySQL-server: db.hbo-ict.cloud:3366
 
--   Poorten: 3001 (API), 3000 (WEB), 3366 (MySQL)
+-   Poorten: 443 (API), 443 (WEB), 3366 (MySQL)
 
 ## Communicatie en Sequence Diagram
 Een sequence diagram beschrijft een fetch-verzoek van frontend naar backend en database, inclusief:
